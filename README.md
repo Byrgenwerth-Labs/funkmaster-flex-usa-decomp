@@ -3,8 +3,7 @@
 A byte-matching decompilation of **Funkmaster Flex: Digital Hitz Factory**, PlayStation 2, SLUS-20785: the American version of Music 3000. The executable has full debug info, so types, names, source files and lines are the originals.
 81 of the 93 files with functions were built unoptimised, 11 with `-O2` and one with `-O1`.
 
-**Progress: 2,119 of 2,120 functions** of the game's own code compile to the original's bytes, 99.9% of 1,034,368 bytes, and 92 of the 93 files with functions are complete. The last function, `FX_MoveRG2BA` in `video.c`, differs in 16 of
-its 210 instructions, all by their order: `notes/open/` has the best version, with what was tried.
+**Progress: done.** All 2,120 functions of the game's own code (1,034,368 bytes) compile to the original's bytes, with the constants and variables of all files.
 
 NOTES.md says what differs from Music 3000, how the compiler was found, and which forms in the source are judgements.
 
@@ -59,7 +58,7 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 |---|---|
 | Compiler | SN Systems' `ee-gcc 2.95.3` build 1.36, C, without any workaround |
 | Assembler | the GNU `as.exe` of the same package, `2.9-ee-991111b` |
-| Flags | `-O0 -g -G8 -fno-common`; assembler `-g -G8` |
+| Flags | `-O0 -g -G8 -fno-common`; assembler `-g -G8 -al=/dev/null` |
 | `-O1` in place of `-O0` | dj_supermixer |
 | `-O2` in place of `-O0` | envelope, fft, file, griddraw, humatune, djsound, soundfx, spectrum, sound, soundplay, video |
 | `-G0` in place of `-G8` | main, sound, dj_supermixer, fft, file, humatune, soundfx, soundplay, spectrum, video |
@@ -76,7 +75,6 @@ NOTES.md has the evidence.
 | `config/` | the compiler settings, and generated lists of functions, variables and symbols |
 | `tools/` | extraction, build, comparison, drafts and the rule checker. `tools/game.h` and the top of `tools/stabs.py` have what is particular to this game |
 | `docs/idioms.md` | which C gives which instructions |
-| `notes/open/` | the function that doesn't match, with what was tried |
 | `NOTES.md`, `AGENTS.md` | what is known and open; the source rules |
 
 ## Is the comparison to be trusted?

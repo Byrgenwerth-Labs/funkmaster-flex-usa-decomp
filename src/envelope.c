@@ -267,8 +267,8 @@ int envelope_process_track(ENVELOPE *envelope, ENVELOPE_TRACK_PROCESS *process)
     if (process->status == 2) {
         // These leave no record: the names are ours
         int pos;
-        int valueL;
-        int valueR;
+        short valueL;
+        short valueR;
         int lowval;
         int highval;
 

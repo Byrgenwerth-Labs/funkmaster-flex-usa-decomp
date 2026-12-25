@@ -2,7 +2,7 @@
 
 The rules are those of the [Hard Hitter Tennis project](https://github.com/lemiur/hard-hitter-tennis-decomp/blob/main/AGENTS.md). The most important ones, and what is different here:
 
-- **What counts:** every instruction and every address is the original's (`python tools/compare.py`), and `build/bin/rules` has no [match] finding. A function that differs doesn't stand in `src/`: its best version goes to
+- **What counts:** every instruction and every address is the original's (`python tools/compare.py`), and `build/bin/rules` has no [match] finding. All functions match. One that no longer does leaves `src/` and goes to
   `notes/open/NAME.c`, with what differs and what was tried.
 - **Start from [Music 3000](https://github.com/lemiur/music-3000-europe-decomp):** it is the same game from another compiler, and 2,097 functions have a namesake there. Keep its comments only where they are true here.
 - **Names** are the recorded ones, odd spellings included. 48 locals of the optimised files have no record; their names are ours and marked so. The debug info also has names for the game's numbers (`include/constants.h`):
@@ -10,6 +10,7 @@ The rules are those of the [Hard Hitter Tennis project](https://github.com/lemiu
 - **Generated files:** `include/types.h`, `constants.h`, `functions.h`, `globals.h` and the lists in `config/`. Change `tools/extract.py`, not the files.
 - **The compiler:** SN Systems' ee-gcc 2.95.3 build 1.36 for every file, with the GNU assembler that SN ships beside it. 81 files are built with `-O0`, 11 with `-O2` and dj_supermixer.c with `-O1`; 10 have `-G0`. Compile only through
   `tools/build.py`, `tools/compare.py` or `match`: they apply the settings of `config/toolchain.json`. NOTES.md has the evidence for each.
+  The assembler makes a listing (`-al=/dev/null` in "asflags"): Music 3000 shows it, no function here does.
 - **Texts:** the game's are cp850. `src/` is UTF-8, and the build converts it.
 - **Drafts** (`build/bin/draft NAME`) are a start, not a finished function: read them against `show.py NAME`, and settle every `??` and every `structure:` note. There are none for the optimised files.
 - **Messages:** this release has almost none. Where Music 3000 calls `scePrintf` or an assert, write nothing; in an empty `if` that is left, the comment `// nothing under this test in the release; Music 3000 prints "..."`.

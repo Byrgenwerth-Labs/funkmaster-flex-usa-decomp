@@ -6,19 +6,22 @@ What is said here is about this release. NOTES.md of [Music 3000](https://github
 
 | | Functions | Bytes |
 |---|---|---|
-| **In `src/`** | **2,119 of 2,120** | 1,033,528 of 1,034,368, **99.92%** |
-| In `notes/open/`: FX_MoveRG2BA (video.c) differs | 1 | 840 |
+| **In `src/`** | **2,120 of 2,120** | 1,034,368 of 1,034,368, **100%** |
 
-- 92 of the 93 files with functions are complete, all but video.c. lessons.c has only data, and all of it is right.
-- `compare.py` (no table and no constant differs), `rules` (0 [match] findings) and `build.py --types` all exit with 0.
+- All 93 files with functions are complete. lessons.c has only data, and all of it is right.
+- `compare.py`, `rules` (0 [match] findings) and `build.py --types` all exit with 0. Since all files are complete, `compare.py` also checks that no constant is missing between two files. That showed the alignment of g_SinCosTable
+  (video_vu.c): 128, not 64.
 - 31 of the functions match only in a form that needed a judgement: the trace of the removed messages (26), `volatile` in sound.c (4), and two locals that are never read (process_mix_buffers).
-- FX_MoveRG2BA: 16 of 210 instructions differ, all by their order in one loop. `notes/open/FX_MoveRG2BA.c` has what was tried.
-- **The five functions that differ in Music 3000 match here.** What that means there: "What this game shows about Music 3000".
 
 ## Judgements
 
-Five forms in `src/` are judgements, accepted on 2026-12-25: MESSAGE_GONE(), `volatile` for four variables of sound.c, two locals of process_mix_buffers that are never read, the macros for the squeezed picture, and DEBUG_ONLY() in
-InitSound. The next sections have the evidence for the first four.
+Five forms in `src/` are judgements: MESSAGE_GONE(), `volatile` for four variables of sound.c, the two locals of process_mix_buffers, the macros for the squeezed picture, and DEBUG_ONLY() in InitSound.
+The next sections have the evidence. Two more points, together with Music 3000:
+
+- **The listing:** the assembler gets `-al=/dev/null`, as there. See "The compiler", "The listing".
+- **No `p += 4;` at the end of setLoadImageTagsGeneral** (video.c): Music 3000 has it there, because its code shows it. Here the function matches with it and without it, so it is left out.
+
+About one of the five:
 
 - **DEBUG_ONLY()** in InitSound (sound.c) is taken over from Music 3000, as `do { } while (0)`. The code of this game shows only the first of its 14 places, by the order of two assignments; the others are there because Music 3000 shows
   them.
@@ -100,13 +103,11 @@ The interface is laid out for 480 lines. An NTSC picture has 448, so this releas
 
 ## What this game shows about Music 3000
 
-- **Its open functions.** The forms that match here, tried in a copy of that project on 2026-12-25, when it had 2,105 of 2,110 functions. Two more match with them:
-  - snap_grid_to_cell: `x = 0; y = 0;` stands at the top, and each is set to 0 again in front of its loop. **Matches there.**
-  - process_grid_selection: grid->x and grid->y are copied to two locals after the sums, and the limits use these. **Matches there.**
-  - envelope_process_track: the two values are read into locals first; lowval and highval are read just before the last formula, and both formulas use them. 12 of 129 instructions still differ there, by two registers, as before. Another
-    7,440 forms gave nothing better.
-  - setLoadImageTagsGeneral: the picture's size stands in two locals (`int mbx = 20; int mby = 15;`), and the loops and `eop` use them. It is no better there: 97 of 137 differ.
-  - Load_Video_Library_Riff is another function here, so it shows nothing about the one there.
+What this game shows about it:
+
+- **Taken over there (2026-12-25):** the forms that match here for snap_grid_to_cell, process_grid_selection and setLoadImageTagsGeneral, the steps of `iU1` in FX_MoveRG2BA, and the alignment of g_SinCosTable. In setLoadImageTagsGeneral Music 3000
+  needs one statement more, the last `p += 4;`.
+- **Still open there:** envelope_process_track, by two registers. That source matches here, so this game shows nothing more about it.
 - Its accepted "member assigned to itself" (dj_supermixer.c, griddraw.c, qwerty.c, sample.c) is the macro of the squeezed picture.
 - In process_channels and process_channels_dj_mixer, `"r" (Sgather)` in place of `"0" (Sgather)` gives the right code here.
 - Its `compare.py` and `match` pair the halves of an address in the way that was wrong here, see "Checks".
@@ -145,8 +146,12 @@ The interface is laid out for 480 lines. An NTSC picture has 448, so this releas
 
 - The other two store `$ra` with `sd`, and in another order; the original and 1.36 with `sq`.
 - **Assembler:** the debug info has the text `GNU as v2.9-ee-991111b`. That is the text of `as.exe`, which all three of SN's packages have, with the same contents. `Ps2EeAs.exe` has no such text.
-- **Music 3000 has the same text**, so it was assembled with this `as.exe`, though its compiler is Sony's. Its NOTES.md says so, too, since 2026-12-25. In a copy of that project it gave the same 2,105
-  functions as Sony's 991111a, and the 4 extra `nop` of Load_Video_Library_Riff stay with both.
+- **Music 3000 has the same text**, so it was assembled with this `as.exe`, though its compiler is Sony's. Its NOTES.md says so, too, since 2026-12-25. In a copy of that project it gave the same 2,109 functions as Sony's 991111a.
+
+### The listing
+
+The assembler gets `-al=/dev/null`: it makes a listing, which nobody keeps. Without one it adds four `nop` to a loop of Load_Video_Library_Riff in Music 3000 that the original doesn't have; NOTES.md there has the evidence.
+**Nothing in this game shows it:** all 2,120 functions match with it and without it. It is here because the two games come from the same source and the same assembler. Why the original's build made a listing isn't known.
 
 ### The optimised files
 
@@ -192,6 +197,7 @@ What helped with the optimised files is in `docs/idioms.md`, "Found in Funkmaste
   (main.c, qwerty.c), and `>=` for `>` at the limit of a value that is cut off there (process_allpass).
 - The same for the ten files that changed when the 31 functions came in, with two to four seeds each: 796 that compile, 4 unnoticed, read and harmless: another name of the same size inside `sizeof()` twice (soundfx.c, dj_supermixer.c),
   `while (2)` (tutorial.c), and `<=` for `<` at a limit where the value is cut off (process_allpass).
+- video.c again, with FX_MoveRG2BA in it: 76 that compile, all noticed.
 - What was changed in the tools:
   - `rules.c` knows the forms of "Judgements": `messages_gone` has the functions with MESSAGE_GONE() and how many places each has, `is_dead_local` the two locals of process_mix_buffers.
   - `compare.py` and `match` pair the two halves of an address by the register. A `lui` belongs to the low half that uses its register; before, two addresses in the same variable could be exchanged (PS_check_envelope_tracks was a false

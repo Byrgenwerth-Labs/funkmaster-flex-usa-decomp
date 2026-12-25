@@ -12,6 +12,8 @@ original.
 - **A value set twice at `-O2`.** `x = 0;` at the top and again in front of the loop leaves a `move` from one register that is 0 to another (snap_grid_to_cell).
 - **A member read again and again, or kept in a local.** Other registers at `-O2` with the same instructions often mean a local without a record: grid->x in process_grid_selection, `valueL` and `lowval` in envelope_process_track. The order of
   the loads shows which is read first.
+- **A value worked out in steps at `-O2`.** The same instructions in another order, with two registers exchanged, can mean that a value has a statement for each step: `iU1 = iU + iStripWidth; iU0 = iU << 4; iU1 <<= 4;` and not
+  `iU1 = (iU + iStripWidth) << 4;` (FX_MoveRG2BA).
 - **A constant that is divided by** and stays in a register was set just before the statement, not at the top (draw_spectrum).
 - **`volatile` at the definition only** is accepted by the compiler next to a plain `extern` in the header. Compare the uses in the defining file with those in others: a load or store that stays out of a delay slot, against one inside.
 - **A statement without code** (`__asm__("")`) stops the compiler from moving and joining instructions. This release had one in place of some messages: `MESSAGE_GONE()`. NOTES.md has the evidence.
@@ -44,7 +46,8 @@ original.
 | a table's address + n * 96 - 96 | `t[n - 1]` |
 | `mult1` | `mult` in the second unit: the compiler chooses it by itself |
 | `CONSTANTS`: an address where yours has the next table | the table of pointers is `const` itself: `T *const p[] = ...`, not `const T *p[]` |
-| `CONSTANTS`: zeros in front of a table | it has an alignment: 16 for GIF tags, 64 for g_SinCosTable. Only seen once all functions of a file are there |
+| `CONSTANTS`: zeros in front of a table | it has an alignment, such as 16 for GIF tags. Only seen once all functions of a file are there |
+| `CONSTANTS`: bytes missing between two files | the alignment of the second file's constants, which is the greatest of its tables: 128 for g_SinCosTable. video_vu.c's start at 0x24AF80, those of the file before end at 0x24AF1A, and 64 would give 0x24AF40. Only seen once all files are complete |
 
 ## Found in Super Puzzle Bobble (2026-12-24)
 
@@ -171,7 +174,7 @@ Ten files have `-O2`, dj_supermixer.c has `-O1`. The debug info lists most local
 | `*to++` in all arms, one `addiu` behind them | the same: the compiler joins them |
 | `$v0` is free right behind a call | the function returns nothing |
 | functions in another order | `inline` functions come out at the end of the file |
-| 4 `nop` more before a jump back, in a loop that isn't short | the assembler, not the source (Load_Video_Library_Riff) |
+| 4 `nop` more before a jump back, in a loop that isn't short | not the source: the original's assembler made a listing, `-al` (Load_Video_Library_Riff of Music 3000) |
 
 ### -O1
 
