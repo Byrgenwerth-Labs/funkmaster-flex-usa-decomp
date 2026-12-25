@@ -1,0 +1,2121 @@
+address,size,file,static,name,prototype
+0x00100000,600,asc2sjis.c,,ascii2sjis,int ascii2sjis(unsigned char ascii_code)
+0x00100258,528,asc2sjis.c,,sjis2asc,unsigned char sjis2asc(int sjis_code)
+0x00100468,284,asc2sjis.c,,sjisncpy,"void sjisncpy(unsigned short *dest, unsigned short *src, int number)"
+0x00100588,3892,autogen.c,,Auto_Generate_Video,void Auto_Generate_Video(void)
+0x001014C0,168,autogen.c,,Switch_Foreground_ON,void Switch_Foreground_ON(void)
+0x00101568,168,autogen.c,,Switch_Middleground_ON,void Switch_Middleground_ON(void)
+0x00101610,164,autogen.c,,Switch_Background_ON,void Switch_Background_ON(void)
+0x001016B8,192,autogen.c,,Change_Cat_Left,void Change_Cat_Left(void)
+0x00101778,192,autogen.c,,Change_Cat_Right,void Change_Cat_Right(void)
+0x00101838,896,autogen.c,,init_autogen_icons,void init_autogen_icons(void)
+0x00101BB8,308,autogen.c,,Exit_AutoGen_Mode,void Exit_AutoGen_Mode(void)
+0x00101CF0,108,autogen.c,,Auto_Gen_ok,void Auto_Gen_ok(void)
+0x00101D60,48,autogen.c,,Auto_Gen_Notok,void Auto_Gen_Notok(void)
+0x00101D90,144,autogen.c,,process_Autogen_pad,void process_Autogen_pad(void)
+0x00101E20,100,autogen.c,,process_Autogen_buttons,void process_Autogen_buttons(void)
+0x00101E88,164,autogen.c,,Autogen_Param_Loop,void Autogen_Param_Loop(void)
+0x00101F30,64,autogen.c,,no_video_to_auto_ok,void no_video_to_auto_ok(void)
+0x00101F70,256,autogen.c,,Init_AutoGen_Params,int Init_AutoGen_Params(void)
+0x00102070,172,autochord.c,,auto_chord_slider_undo_redo,"int auto_chord_slider_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x00102120,148,autochord.c,,auto_chord_slider_callback,void auto_chord_slider_callback(int value)
+0x001021B8,500,autochord.c,,over_auto_chord_icon,"int over_auto_chord_icon(int icon, int apply_gravity)"
+0x001023B0,260,autochord.c,,auto_chord_close,void auto_chord_close(void)
+0x001024B8,752,autochord.c,,auto_chord_apply_changes,void auto_chord_apply_changes(void)
+0x001027A8,280,autochord.c,,auto_chord_loop,void auto_chord_loop(void)
+0x001028C0,428,autochord.c,,auto_chord_set_icon,"void auto_chord_set_icon(int icon_nr, int x, int y, int z, int r, int g, int b, int a, int icon_id, int tool_tip)"
+0x00102A70,1100,autochord.c,,auto_chord_init,"void auto_chord_init(int note_nr, int key, int row)"
+0x00102EC0,200,bmpfont.c,static,NeedsNtscFix,"int NeedsNtscFix(int nTable, eIconTypes nIndex)"
+0x00102F88,136,bmpfont.c,static,SetCharToSprite,"void SetCharToSprite(FONTHEADER *pHead, int nX, int nY, int nZ, unsigned int nColour, int nScale, unsigned char nChar, PACKET_SPRITE_TEX *pSpr, int bNtscFix)"
+0x00103010,908,bmpfont.c,static,LoadFile,"int LoadFile(char *pBase, int nExtra, FONTHEADER *pChars, VRAM_ALLOCATION *pImage, SPRITE_LIST_TEX **ppSprite, int nSize)"
+0x001033A0,1104,bmpfont.c,,BF_Init,void BF_Init(void)
+0x001037F0,204,bmpfont.c,,BF_Exit,void BF_Exit(void)
+0x001038C0,120,bmpfont.c,,BF_FntPrint,"int BF_FntPrint(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale)"
+0x00103938,120,bmpfont.c,,BF_FntPrintWide,"int BF_FntPrintWide(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale)"
+0x001039B0,112,bmpfont.c,,BF_FntPrintWordWrap,"void BF_FntPrintWordWrap(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale, int wrapWidth)"
+0x00103A20,116,bmpfont.c,,BF_FntPrintWordWrapCentre,"void BF_FntPrintWordWrapCentre(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale, int wrapWidth)"
+0x00103A98,108,bmpfont.c,,BF_FntWidth,"int BF_FntWidth(char *pString, eFontSizes nScale, int nKerning)"
+0x00103B08,148,bmpfont.c,,BF_FntPrintRight,"int BF_FntPrintRight(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale)"
+0x00103BA0,176,bmpfont.c,,BF_FntPrintCentre,"int BF_FntPrintCentre(char *pString, int nMinX, int nMaxX, int nY, int nZ, unsigned int nColour, eFontSizes nScale)"
+0x00103C50,1944,bmpfont.c,static,BF_IconGetTableInfo,"void BF_IconGetTableInfo(eIconTypes *pIcon, int *pTable)"
+0x001043E8,268,bmpfont.c,static,BF_DoFlip,"void BF_DoFlip(PACKET_SPRITE_TEX *pSpr, int nFlipType)"
+0x001044F8,592,bmpfont.c,,BF_IconChangeSkin,void BF_IconChangeSkin(int nNewSkin)
+0x00104748,924,bmpfont.c,,BF_IconPrint,"int BF_IconPrint(eIconTypes nIcon, int nX, int nY, int nZ, unsigned int nColour, int nFlipType)"
+0x00104AE8,1024,bmpfont.c,,BF_IconUnPrint,void BF_IconUnPrint(int *pId)
+0x00104EE8,232,bmpfont.c,,BF_IconGetSprite,PACKET_SPRITE_TEX *BF_IconGetSprite(int nId)
+0x00104FD0,528,bmpfont.c,,BF_IconEdit,"void BF_IconEdit(int nId, int nX, int nY, int nZ, int nColour, int nFlipType)"
+0x001051E0,508,bmpfont.c,,BF_IconEditXYZ,"void BF_IconEditXYZ(int nId, int nX, int nY, int nZ, int nFlipType)"
+0x001053E0,296,bmpfont.c,,BF_IconEditRGBA,"void BF_IconEditRGBA(int nId, int nColour)"
+0x00105508,636,bmpfont.c,,BF_IconEditIcon,"void BF_IconEditIcon(int nId, eIconTypes nIcon)"
+0x00105788,384,bmpfont.c,,BF_IconGetSize,"void BF_IconGetSize(eIconTypes nIcon, int *pWidth, int *pHeight)"
+0x00105908,324,bmpfont.c,,BF_IconPrintUnManaged,"SPRITE_LIST_TEX *BF_IconPrintUnManaged(eIconTypes nIcon, int nX, int nY, int nZ, unsigned int nColour, int nFlipType)"
+0x00105A50,240,bmpfont.c,,BF_PrintAll,void BF_PrintAll(int bDoIcons)
+0x00105B40,40,bmpfont.c,,BF_SetCachedPrint,void BF_SetCachedPrint(void)
+0x00105B68,92,bmpfont.c,,BF_PrintCached,void BF_PrintCached(void)
+0x00105BC8,992,bmpfont.c,static,_BF_FntPrint,"int _BF_FntPrint(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale, int bDoDraw, int nKerning)"
+0x00105FA8,956,bmpfont.c,static,_BF_FntPrintWordWrap,"int _BF_FntPrintWordWrap(char *pString, int nX, int nY, int nZ, unsigned int nColour, eFontSizes nScale, int bDoDraw, int wrapWidth, int bCentre)"
+0x00106368,476,bmpfont.c,static,SetCharToSpriteXYZUV,"void SetCharToSpriteXYZUV(FONTHEADER *pHead, int nX, int nY, int nZ, int nScale, unsigned char nChar, PACKET_SPRITE_TEX *pSpr, int bNtscFix)"
+0x00106548,260,bmpfont.c,static,SetCharToSpriteRGBA,"void SetCharToSpriteRGBA(unsigned int nColour, PACKET_SPRITE_TEX *pSpr)"
+0x00106650,240,bmpfont.c,static,EditSprite,"void EditSprite(FONTHEADER *pHead, unsigned char nChar, PACKET_SPRITE_TEX *pSpr)"
+0x00106740,680,button.c,,_TT_show_string,void _TT_show_string(void)
+0x001069E8,76,button.c,,TT_show_string,void TT_show_string(char *s)
+0x00106A38,744,button.c,,TT_show_riff_name,"void TT_show_riff_name(int x, int y)"
+0x00106D20,36,button.c,,Button_Reset_Last,void Button_Reset_Last(void)
+0x00106D48,88,button.c,,ToolTip_SetMode,"void ToolTip_SetMode(int rules_nr, int mode_nr)"
+0x00106DA0,356,button.c,,ToolTip_CheckForIndexChange,int ToolTip_CheckForIndexChange(int tip_nr)
+0x00106F08,744,button.c,,show_tool_tip,void show_tool_tip(BUTTON *btn)
+0x001071F0,232,button.c,,Change_Button_Parameters,"int Change_Button_Parameters(BUTTON *button, int x, int y, int width, int height, void (*on_click)(), void (*on_release)(), void (*on_over)(), void (*on_pulloff)(), char is_gravity, void (*on_accept)())"
+0x001072D8,436,button.c,,Create_Button,"BUTTON *Create_Button(int x, int y, int width, int height, void (*on_click)(), void (*on_release)(), void (*on_over)(), void (*on_pulloff)(), char is_gravity, void (*on_accept)(), int tool_tip_index)"
+0x00107490,56,button.c,,Button_Status,"void Button_Status(BUTTON *btn, char enabled)"
+0x001074C8,104,button.c,,Destroy_Button,int Destroy_Button(BUTTON *btn)
+0x00107530,980,button.c,,Process_Button,int Process_Button(BUTTON *btn)
+0x00107908,52,button.c,,set_cursor_over,void set_cursor_over(struct _BUTTON_ *btn)
+0x00107940,48,button.c,,reset_cursor_over,void reset_cursor_over(struct _BUTTON_ *btn)
+0x00107970,36,button.c,,click_fx_dummy,void click_fx_dummy(struct _BUTTON_ *btn)
+0x00107998,528,cconfig.c,,init_config,void init_config(void)
+0x00107BA8,480,cconfig.c,,Set_Btns,void Set_Btns(void)
+0x00107D88,44,comms.c,,intr_func,void intr_func(void *data)
+0x00107DB8,344,comms.c,,comms_start_audio_dma,"void comms_start_audio_dma(int ee_address, int size, int samplerate)"
+0x00107F10,336,comms.c,,comms_get_buffer_position,int comms_get_buffer_position(void)
+0x00108060,312,comms.c,,comms_set_master_volume,void comms_set_master_volume(int master_volume)
+0x00108198,296,comms.c,,comms_stop_audio_dma,void comms_stop_audio_dma(void)
+0x001082C0,296,comms.c,,comms_clear_iop_buffers,void comms_clear_iop_buffers(void)
+0x001083E8,312,comms.c,,comms_set_sound_fx_volume,void comms_set_sound_fx_volume(int volume)
+0x00108520,320,comms.c,,comms_send_vag_to_iop,"void comms_send_vag_to_iop(int ee_address, int size)"
+0x00108660,192,comms.c,,any_channel_used,int any_channel_used(void)
+0x00108720,464,comms.c,,comms_play_vag,void comms_play_vag(int sample_nr)
+0x001088F0,336,comms.c,,comms_play_vag_loop,void comms_play_vag_loop(int sample_nr)
+0x00108A40,296,comms.c,,comms_stop_vag_loop,void comms_stop_vag_loop(void)
+0x00108B68,320,comms.c,,comms_play_vag_pair,"void comms_play_vag_pair(int sample_nr_L, int sample_nr_R)"
+0x00108CA8,296,comms.c,,comms_stop_vag_pair,void comms_stop_vag_pair(void)
+0x00108DD0,296,comms.c,,comms_stop_vag,void comms_stop_vag(void)
+0x00108EF8,296,comms.c,,comms_usbsampler_open,void comms_usbsampler_open(void)
+0x00109020,312,comms.c,,comms_usbsampler_setvolume,void comms_usbsampler_setvolume(int volume)
+0x00109158,296,comms.c,,comms_usbsampler_close,void comms_usbsampler_close(void)
+0x00109280,316,comms.c,,comms_usbsampler_attached,int comms_usbsampler_attached(void)
+0x001093C0,304,comms.c,,comms_cdsampler_open,void comms_cdsampler_open(void)
+0x001094F0,300,comms.c,,comms_cdsampler_close,void comms_cdsampler_close(void)
+0x00109620,296,comms.c,,comms_cdsampler_prev,void comms_cdsampler_prev(void)
+0x00109748,296,comms.c,,comms_cdsampler_rew,void comms_cdsampler_rew(void)
+0x00109870,296,comms.c,,comms_cdsampler_play,void comms_cdsampler_play(void)
+0x00109998,296,comms.c,,comms_cdsampler_pause,void comms_cdsampler_pause(void)
+0x00109AC0,296,comms.c,,comms_cdsampler_record,void comms_cdsampler_record(void)
+0x00109BE8,296,comms.c,,comms_cdsampler_stop,void comms_cdsampler_stop(void)
+0x00109D10,296,comms.c,,comms_cdsampler_fwd,void comms_cdsampler_fwd(void)
+0x00109E38,296,comms.c,,comms_cdsampler_next,void comms_cdsampler_next(void)
+0x00109F60,328,comms.c,,comms_cdsampler_ti,int comms_cdsampler_ti(void)
+0x0010A0A8,328,comms.c,,comms_cdsampler_tl,int comms_cdsampler_tl(void)
+0x0010A1F0,328,comms.c,,comms_cdsampler_tp,int comms_cdsampler_tp(void)
+0x0010A338,328,comms.c,,comms_cdsampler_status,int comms_cdsampler_status(void)
+0x0010A480,60,comms.c,,irq_func,"void *irq_func(unsigned int fno, void *data, int size)"
+0x0010A4C0,124,comms.c,,process_usb_functions,"void *process_usb_functions(unsigned int fno, void *data, int size)"
+0x0010A540,44,comms.c,,set_sampler_callback,void set_sampler_callback(void (*sample_callback)())
+0x0010A570,100,comms.c,,process_usb_big_trans,"void *process_usb_big_trans(unsigned int fno, void *data, int size)"
+0x0010A5D8,896,comms.c,,comms_init,int comms_init(void)
+0x0010A958,184,copybuffer.c,,create_copy_buffer,"COPY_BUFFER *create_copy_buffer(void (*increment_instance)(), void (*decrement_instance)())"
+0x0010AA10,200,copybuffer.c,,destroy_copy_buffer,int destroy_copy_buffer(COPY_BUFFER *copy_buffer)
+0x0010AAD8,488,copybuffer.c,,add_item_to_copy_buffer,"int add_item_to_copy_buffer(COPY_BUFFER *copy_buffer, int offset, int track, int item_nr)"
+0x0010ACC0,80,copybuffer.c,,get_copy_buffer_nr_items,int get_copy_buffer_nr_items(COPY_BUFFER *copy_buffer)
+0x0010AD10,168,copybuffer.c,,get_copy_buffer_item,"int get_copy_buffer_item(COPY_BUFFER *copy_buffer, int index_nr, int *offset, int *track, int *item_nr)"
+0x0010ADB8,176,dj_supermixer.c,,getdjsquare,"void getdjsquare(int c1, int c2, int *x, int *y)"
+0x0010AE68,72,dj_supermixer.c,,djishere,"int djishere(int x, int y)"
+0x0010AEB0,12,dj_supermixer.c,,djmode,int djmode(void)
+0x0010AEC0,1016,dj_supermixer.c,,slide_control,void slide_control(void)
+0x0010B2B8,588,dj_supermixer.c,,supermixer_loop,int supermixer_loop(void)
+0x0010B508,160,dj_supermixer.c,,supermixer_mode_init,int supermixer_mode_init(void)
+0x0010B5A8,3228,dj_supermixer.c,,supermixer_mode_init_really,void supermixer_mode_init_really(void)
+0x0010C248,292,dj_supermixer.c,,dj_deck_group_update,void dj_deck_group_update(int player)
+0x0010C370,92,dj_supermixer.c,,dj_button_switch_deck_group,void dj_button_switch_deck_group(int player)
+0x0010C3D0,52,dj_supermixer.c,,dj_message_box,void dj_message_box(void)
+0x0010C408,3004,dj_supermixer.c,,dj_joypad,void dj_joypad(void)
+0x0010CFC8,152,dj_supermixer.c,,dj_change_value,"void dj_change_value(int *value, int min, int max, int player)"
+0x0010D060,208,dj_supermixer.c,,supermixer_close,int supermixer_close(void)
+0x0010D130,92,dj_supermixer.c,,button_repeat,"int button_repeat(int *repeat_counter, int *speed, int *acceleration, int *max_speed)"
+0x0010D190,124,dj_supermixer.c,,new_button_pressed,int new_button_pressed(int player)
+0x0010D210,1012,dj_supermixer.c,,dj_move_cursor,void dj_move_cursor(int player)
+0x0010D608,8,dj_supermixer.c,,dj_can_close,int dj_can_close(void)
+0x0010D610,104,dj_supermixer.c,,get_actual_volume,"int get_actual_volume(int deck, int player)"
+0x0010D678,104,dj_supermixer.c,,get_actual_effects,"int get_actual_effects(int deck, int player)"
+0x0010D6E0,104,dj_supermixer.c,,get_actual_filter,"int get_actual_filter(int deck, int player)"
+0x0010D748,64,dj_supermixer.c,,get_actual,"int get_actual(int deck, int group, int master)"
+0x0010D788,692,dj_supermixer.c,,set_sound_driver_levels,void set_sound_driver_levels(void)
+0x0010DA40,240,dj_supermixer.c,,update_stick_repeat,void update_stick_repeat(int player)
+0x0010DB30,336,dj_supermixer.c,,new_pulse_cursor,"RGBAQ new_pulse_cursor(int player, int base_r, int base_g, int base_b)"
+0x0010DC80,312,dj_supermixer.c,,pulse_it,"RGBAQ pulse_it(int player, int base_r, int base_g, int base_b)"
+0x0010DDB8,2564,dj_supermixer.c,,update_grid_colour,void update_grid_colour(void)
+0x0010E7C0,496,dj_supermixer.c,,redraw_track_cursor_and_group_maker,void redraw_track_cursor_and_group_maker(int deck)
+0x0010E9B0,1132,dj_supermixer.c,,init_global_graph_triangles,"void init_global_graph_triangles(int x_offset, int y_offset)"
+0x0010EE20,2160,dj_supermixer.c,,process_global_graph_triangles,"void process_global_graph_triangles(int x_offset, int y_offset)"
+0x0010F690,300,dj_supermixer.c,,destroy_global_graph,void destroy_global_graph(void)
+0x0010F7C0,592,dj_supermixer.c,,destroy_player_console,void destroy_player_console(void)
+0x0010FA10,1304,dj_supermixer.c,,render_player_console,"void render_player_console(int x_offset, int y_offset)"
+0x0010FF28,356,dj_supermixer.c,,render_pod,void render_pod(int pod)
+0x00110090,1788,dj_supermixer.c,,init_pod_graph_triangles,void init_pod_graph_triangles(int deck)
+0x00110790,108,dj_supermixer.c,,destroy_pod_graph,void destroy_pod_graph(DJ_GRAPH *graph)
+0x00110800,1408,dj_supermixer.c,,process_pod_graph_triangles,"void process_pod_graph_triangles(int deck, int x_offset)"
+0x00110D80,88,dj_supermixer.c,,move_pod_out,void move_pod_out(int deck)
+0x00110DD8,128,dj_supermixer.c,,move_pod_in,void move_pod_in(int deck)
+0x00110E58,308,dj_supermixer.c,,update_pod_offset,void update_pod_offset(int deck)
+0x00110F90,996,dj_supermixer.c,,move_pod,"void move_pod(int deck, int x)"
+0x00111378,304,dj_supermixer.c,,switch_disc,void switch_disc(int deck)
+0x001114A8,232,dj_supermixer.c,,mixer_load_video,void mixer_load_video(void)
+0x00111590,880,dj_supermixer.c,,dj_init_options,void dj_init_options(void)
+0x00111900,128,dj_supermixer.c,,destroy_options,void destroy_options(void)
+0x00111980,220,dj_supermixer.c,,render_options,"void render_options(int x_offset, int y_offset)"
+0x00111A60,520,dj_supermixer.c,,render_main_top,"void render_main_top(int x_offset, int y_offset)"
+0x00111C68,476,dj_supermixer.c,,render_dj_options,void render_dj_options(void)
+0x00111E48,720,dj_supermixer.c,,process_dj_option_buttons,void process_dj_option_buttons(void)
+0x00112118,48,dj_supermixer.c,,load_defaults,"void load_defaults(int deck, int song, int volume, int effect, int filter, int group)"
+0x00112148,84,dj_supermixer.c,,load_group_defaults,"void load_group_defaults(int group, int mute, int volume)"
+0x001121A0,432,dj_supermixer.c,,int_pod_leds,void int_pod_leds(int deck)
+0x00112350,1900,dj_supermixer.c,,pod_leds,"void pod_leds(int deck, int volume, int x)"
+0x00112AC0,128,dj_supermixer.c,,destroy_pod_leds,void destroy_pod_leds(int deck)
+0x00112B40,156,doughnut.c,,donut_get_tool_tip_index,int donut_get_tool_tip_index(int icon_nr)
+0x00112BE0,312,doughnut.c,,create_doughnut6,"DOUGHNUT *create_doughnut6(int icon_1, void (*option_action_1)(), int icon_2, void (*option_action_2)(), int icon_3, void (*option_action_3)(), int icon_4, void (*option_action_4)(), int icon_5, void (*option_action_5)(), int icon_6, void (*option_action_6)())"
+0x00112D18,1340,doughnut.c,,reset_doughnut,void reset_doughnut(DOUGHNUT *doughnut)
+0x00113258,3968,doughnut.c,,process_doughnut,int process_doughnut(DOUGHNUT *doughnut)
+0x001141D8,328,doughnut.c,,process_doughnut_shortcut_keys,void process_doughnut_shortcut_keys(DOUGHNUT *doughnut)
+0x00114320,96,doughnut.c,,initialise_doughnut,void initialise_doughnut(void)
+0x00114380,2440,editorui.c,static,BuildPackets,"void BuildPackets(modeldata_t *pModels, int nWhich, sceVif1Packet *pPacket, float (*LocalScreen)[4])"
+0x00114D08,708,editorui.c,static,BuildPackets2,"void BuildPackets2(modeldata_t *pModel, sceVif1Packet *pPacket, float (*LocalScreen)[4])"
+0x00114FD0,516,editorui.c,static,BuildScreenMat,"void BuildScreenMat(float (*LocalScreen)[4], sceVu0FMATRIX *pAnim, int nWhich)"
+0x001151D8,504,editorui.c,static,MYsceGifPkRefLoadImage,"void MYsceGifPkRefLoadImage(sceGifPacket *pPacket, u_short bp, u_char psm, u_short bw, u_long128 *image, u_int size, u_int x, u_int y, u_int w, u_int h)"
+0x001153D0,204,editorui.c,static,IntFunc,int IntFunc(void)
+0x001154A0,252,editorui.c,static,DoSizeProfile,"void DoSizeProfile(sceVif1Packet *pPacket, int nNumGif)"
+0x001155A0,384,editorui.c,static,SetShinyMat,"void SetShinyMat(int bReset, int bDoSpec)"
+0x00115720,160,editorui.c,static,UnUseTexture,void UnUseTexture(texdata_t *pData)
+0x001157C0,60,editorui.c,static,UseTexture,void UseTexture(texdata_t *pData)
+0x00115800,504,editorui.c,static,LoadModel,"int LoadModel(jmlfile_t **ppModel, char *pBase, char *pName, int bPrependLang)"
+0x001159F8,348,editorui.c,static,GetLoadBases,"void GetLoadBases(modeldata_t *pModels, int nWhich, char **ppTex, char **ppModel)"
+0x00115B58,196,editorui.c,static,LoadTexture,"int LoadTexture(texdata_t *pData, int bTexDynamic, int *pMapping, char *pBase, char *pName)"
+0x00115C20,328,editorui.c,static,RenderPre,void RenderPre(void)
+0x00115D68,120,editorui.c,,EUI_NeedMainModel,int EUI_NeedMainModel(int nNewMode)
+0x00115DE0,852,editorui.c,static,EUI_InitWads,"void EUI_InitWads(int bNeedMainModel, int *pTex, int *pModel)"
+0x00116138,2836,editorui.c,,EUI_ModeChange,void EUI_ModeChange(int nNewMode)
+0x00116C50,752,editorui.c,,EUI_Init,void EUI_Init(void)
+0x00116F40,1564,editorui.c,static,AddDynamic,"unsigned int *AddDynamic(sceVif1Packet *pPacket, modeldata_t *pModels, int nWhich, int *pCurBuf, texdata_t *pData, int *pMapping)"
+0x00117560,96,editorui.c,,EUI_dma_wait,int EUI_dma_wait(void)
+0x001175C0,1360,editorui.c,,EUI_ShowInterface,void EUI_ShowInterface(unsigned long nBitField)
+0x00117B10,1536,editorui.c,static,EUI_ShowMixer,void EUI_ShowMixer(long nBitField)
+0x00118110,544,editorui.c,,EUI_ShowDoughnut,void EUI_ShowDoughnut(void)
+0x00118330,1072,editorui.c,static,EUI_ShowIntro,void EUI_ShowIntro(void)
+0x00118760,1228,editorui.c,,EUI_Exit,void EUI_Exit(void)
+0x00118C30,60,envelope.c,,clear_envelope_clone_flags,void clear_envelope_clone_flags(void)
+0x00118C70,56,envelope.c,,get_free_envelope_nr,int get_free_envelope_nr(void)
+0x00118CA8,60,envelope.c,,get_nr_free_envelope_slots,int get_nr_free_envelope_slots(void)
+0x00118CE8,56,envelope.c,,delete_envelope,void delete_envelope(int envelope_nr)
+0x00118D20,684,envelope.c,,new_envelope,"int new_envelope(short HighValue, short LowValue, int NrCalls, u_char nrpoints, u_char delay, u_char loop, u_char sustain, ENVELOPE_BD *points)"
+0x00118FD0,56,envelope.c,,find_envelope,int find_envelope(ENVELOPE *envelope)
+0x00119008,52,envelope.c,,init_envelope,void init_envelope(void)
+0x00119040,60,envelope.c,,initialise_envelope_process,"int initialise_envelope_process(ENVELOPE *envelope, ENVELOPE_PROCESS *process)"
+0x00119080,68,envelope.c,,initialise_envelope_track_process,"int initialise_envelope_track_process(ENVELOPE *envelope, ENVELOPE_TRACK_PROCESS *process, int env_pos, int highval, int lowval, int nrcalls)"
+0x001190C8,40,envelope.c,,clear_envelope_process_sustain,"int clear_envelope_process_sustain(ENVELOPE *envelope, ENVELOPE_PROCESS *process)"
+0x001190F0,416,envelope.c,,envelope_process_track,"int envelope_process_track(ENVELOPE *envelope, ENVELOPE_TRACK_PROCESS *process)"
+0x00119290,36,envelope.c,,envelope_scale_value,"int envelope_scale_value(ENVELOPE *envelope, int highest_point_value, int lowest_point_value, int val)"
+0x001192B8,88,envelope.c,,envelope_clear_all,void envelope_clear_all(void)
+0x00119310,372,envelope.c,,CloneEnvelope,int CloneEnvelope(int existing_envelope_nr)
+0x00119488,60,envelope.c,,ChangeEnvelopeProperties,int ChangeEnvelopeProperties(ENVELOPE *new_env)
+0x001194C8,572,envelope.c,,envelope_process,"int envelope_process(ENVELOPE *envelope, ENVELOPE_PROCESS *process)"
+0x00119708,52,envelopeedit.c,,get_vepoint_button,BUTTON *get_vepoint_button(void)
+0x00119740,52,envelopeedit.c,,get_veinctime_button,BUTTON *get_veinctime_button(void)
+0x00119778,52,envelopeedit.c,,get_veloop_button,BUTTON *get_veloop_button(void)
+0x001197B0,52,envelopeedit.c,,get_incpitchscale_button,BUTTON *get_incpitchscale_button(void)
+0x001197E8,960,envelopeedit.c,static,LoadEnvelope,"int LoadEnvelope(char *pFilename, int nEnvType)"
+0x00119BA8,304,envelopeedit.c,static,EnvelopeUR,"int EnvelopeUR(int a, int b, int c, int d, int e, int f)"
+0x00119CD8,236,envelopeedit.c,static,EnvelopeURPrime,void EnvelopeURPrime(int nCurAct)
+0x00119DC8,256,envelopeedit.c,static,GetCurrentEnvelopeIndex,int *GetCurrentEnvelopeIndex(void)
+0x00119EC8,112,envelopeedit.c,static,SetEnvLoopIcon,void SetEnvLoopIcon(int bLoop)
+0x00119F38,232,envelopeedit.c,static,SetEnvelopeOffset,"int SetEnvelopeOffset(ENVELOPE *pEnv, int nIdx, short nOffset)"
+0x0011A020,160,envelopeedit.c,,get_envelope_edit_button_index,int get_envelope_edit_button_index(struct _BUTTON_ *btn)
+0x0011A0C0,176,envelopeedit.c,,process_envelope_edit_button_click,void process_envelope_edit_button_click(struct _BUTTON_ *btn)
+0x0011A170,60,envelopeedit.c,,process_envelope_edit_button_over,void process_envelope_edit_button_over(struct _BUTTON_ *btn)
+0x0011A1B0,44,envelopeedit.c,,process_envelope_edit_button_notover,void process_envelope_edit_button_notover(struct _BUTTON_ *btn)
+0x0011A1E0,212,envelopeedit.c,,envelope_library_click_action,"void envelope_library_click_action(char *fullpath, char *name, int index)"
+0x0011A2B8,516,envelopeedit.c,,envelope_change_pos,void envelope_change_pos(eEnvDrawType nWhich)
+0x0011A4C0,620,envelopeedit.c,,initialise_envelope_edit,void initialise_envelope_edit(void)
+0x0011A730,4568,envelopeedit.c,,envelope_editor_update,"int envelope_editor_update(ENVELOPE *envelope, int edit_or_view, int envelope_type)"
+0x0011B908,204,envelopeedit.c,,render_envelope_edit,void render_envelope_edit(void)
+0x0011B9D8,164,envelopeedit.c,,SetNewEnvelope,void SetNewEnvelope(eEnvelopeTypes nType)
+0x0011BA80,304,envelopeedit.c,static,EnvelopeStatsBuildParams,void EnvelopeStatsBuildParams(void)
+0x0011BBB0,168,envelopeedit.c,static,EnvelopeParamChange,"void EnvelopeParamChange(int nWhich, int nDiff)"
+0x0011BC58,2548,envelopeedit.c,static,EnvGraphButtonClick,void EnvGraphButtonClick(BUTTON *pBtn)
+0x0011C650,64,envelopeedit.c,static,EnvStatButtonClick,void EnvStatButtonClick(BUTTON *pBtn)
+0x0011C690,48,envelopeedit.c,static,EnvGraphButtonOver,void EnvGraphButtonOver(BUTTON *pBtn)
+0x0011C6C0,48,envelopeedit.c,static,EnvGraphButtonNotOver,void EnvGraphButtonNotOver(BUTTON *pBtn)
+0x0011C6F0,2508,envelopeedit.c,static,EnvelopeStats,void EnvelopeStats(int nMode)
+0x0011D0C0,752,envelopeedit.c,,envedit_init,int envedit_init(void)
+0x0011D3B0,392,envelopeedit.c,,envedit_loop,int envedit_loop(void)
+0x0011D538,256,envelopeedit.c,,envedit_close,int envedit_close(void)
+0x0011D638,72,envelopeedit.c,,envedit_can_close,int envedit_can_close(void)
+0x0011D680,848,envelopeedit.c,,envedit_has_changed,int envedit_has_changed(void)
+0x0011D9D0,64,envelopeedit.c,,envedit_top_offs,"int envedit_top_offs(int x, int y, int z, unsigned char alpha)"
+0x0011DA10,396,envelopeedit.c,,envedit_bot_offs,"int envedit_bot_offs(int x, int y, int z, unsigned char alpha)"
+0x0011DBA0,156,envelopeedit.c,static,SampFxUR,"int SampFxUR(int a, int b, int c, int d, int e, int f)"
+0x0011DC40,136,envelopeedit.c,static,SampFxSliderCB,void SampFxSliderCB(int nValue)
+0x0011DCC8,1396,envelopeedit.c,,sampfx_init,int sampfx_init(void)
+0x0011E240,2724,envelopeedit.c,static,RenderSfxDisplay,void RenderSfxDisplay(void)
+0x0011ECE8,600,envelopeedit.c,static,DoSampFxSlider,void DoSampFxSlider(void)
+0x0011EF40,252,envelopeedit.c,,sampfx_loop,int sampfx_loop(void)
+0x0011F040,376,envelopeedit.c,,sampfx_close,int sampfx_close(void)
+0x0011F1B8,44,envelopeedit.c,,sampfx_can_close,int sampfx_can_close(void)
+0x0011F1E8,64,envelopeedit.c,,sampfx_top_offs,"int sampfx_top_offs(int x, int y, int z, unsigned char alpha)"
+0x0011F228,480,envelopeedit.c,,sampfx_bot_offs,"int sampfx_bot_offs(int x, int y, int z, unsigned char alpha)"
+0x0011F408,32,fft.c,,IsPowerOfTwo,int IsPowerOfTwo(unsigned int x)
+0x0011F428,84,fft.c,,NumberOfBitsNeeded,unsigned int NumberOfBitsNeeded(unsigned int PowerOfTwo)
+0x0011F480,236,fft.c,,Index_to_frequency,"float Index_to_frequency(unsigned int NumSamples, unsigned int Index)"
+0x0011F570,44,fft.c,static,CheckPointer,"void CheckPointer(void *p, char *name)"
+0x0011F5A0,908,fft.c,,fft_float,"void fft_float(unsigned int NumSamples, int InverseTransform, float *RealIn, float *ImagIn, float *RealOut, float *ImagOut)"
+0x0011F930,1120,fft.c,,fft_int,"void fft_int(unsigned int NumSamples, int InverseTransform, int *RealIn, int *ImagIn, int *RealOut, int *ImagOut)"
+0x0011FD90,52,fft.c,,ReverseBits,"u_int ReverseBits(unsigned int index, unsigned int NumBits)"
+0x0011FDC8,84,file.c,,leeCdSync,int leeCdSync(void)
+0x0011FE20,8,file.c,,test_callback,void test_callback(int cb_reason)
+0x0011FE28,180,file.c,,memcpy32,"int memcpy32(void *ptr, void *src, int count)"
+0x0011FEE0,468,file.c,,FileSystemInit,int FileSystemInit(void)
+0x001200B8,72,file.c,,FileGetFreeFile,int FileGetFreeFile(void)
+0x00120100,140,file.c,,FileOpen,int FileOpen(char *name)
+0x00120190,208,file.c,,FileSeek,"int FileSeek(int file, int offset, int mode)"
+0x00120260,80,file.c,,FileGetOldestBuffer,int FileGetOldestBuffer(void)
+0x001202B0,224,file.c,,FileGetCachedSector,"int FileGetCachedSector(int sector, char *buffer)"
+0x00120390,776,file.c,,FileCDSector,"void FileCDSector(int sector, int nr_to_read, u_int *buffer)"
+0x00120698,376,file.c,,FileRead,"int FileRead(int file, char *buffer, int len)"
+0x00120810,40,file.c,,FileClose,int FileClose(int file)
+0x00120838,76,file.c,,FileLength,int FileLength(int file)
+0x00120888,164,file.c,,FileReadAlloc,char *FileReadAlloc(char *name)
+0x00120930,28,file.c,,FileWrite,"int FileWrite(int file, char *buffer, int len)"
+0x00120950,80,file.c,,FileOpenWrite,int FileOpenWrite(char *name)
+0x001209A0,116,file.c,,FileFlushCache,void FileFlushCache(void)
+0x00120A18,32,file.c,,memcpy128,"int memcpy128(void *ptr, void *src, int count)"
+0x00120A38,1104,gravity.c,,check_gravity_points,void check_gravity_points(void)
+0x00120E88,656,gravity.c,,check_gravity_point_manual,"void check_gravity_point_manual(int x, int y, int w, int h)"
+0x00121118,656,gravity.c,,update_pointer_gravity,void update_pointer_gravity(void)
+0x001213A8,144,gravity.c,,init_pointer_gravity,void init_pointer_gravity(void)
+0x00121438,536,griddraw.c,,grid_get_screen_coordinates,"int grid_get_screen_coordinates(GRID *grid, int row, int column, int *screen_x1, int *screen_y1, int *screen_x2, int *screen_y2)"
+0x00121650,820,griddraw.c,,process_row_column_at_cursor,"int process_row_column_at_cursor(GRID *grid, int cursor_x, int cursor_y, int *row, int *column, int *x, int *y, int *w, int *h)"
+0x00121988,704,griddraw.c,,process_grid_selection,void process_grid_selection(GRID *grid)
+0x00121C48,4044,griddraw.c,,update_grid_sprites,"void update_grid_sprites(GRID *grid, int proxim_x, int proxim_y)"
+0x00122C18,892,griddraw.c,,initialise_grid,"void initialise_grid(GRID *grid, int default_cell_width, int default_cell_height)"
+0x00122F98,324,griddraw.c,,scroll_grid_position,"void scroll_grid_position(GRID *grid, int x, int y)"
+0x001230E0,284,griddraw.c,,check_grid_bounds,void check_grid_bounds(GRID *grid)
+0x00123200,648,griddraw.c,,snap_grid_to_cell,void snap_grid_to_cell(GRID *grid)
+0x00123488,364,griddraw.c,,render_grid,"void render_grid(GRID *grid, int pointerX, int pointerY)"
+0x001235F8,440,griddraw.c,,create_grid,"GRID *create_grid(int x, int y, int w, int h, int nr_rows, int nr_columns, int max_visible_rows, int max_visible_cols, int default_cell_width, int default_cell_height, int default_z_value, int *pVScroll, char *filename, int line_nr)"
+0x001237B0,88,griddraw.c,,free_grid,void free_grid(GRID *grid)
+0x00123808,8,griddraw.c,,prime_grid_scroll,void prime_grid_scroll(GRID *grid)
+0x00123810,264,griddraw.c,,grid_get_row_column_at_cursor,"int grid_get_row_column_at_cursor(GRID *grid, int cursor_x, int cursor_y, int *row, int *column, int *x, int *y, int *w, int *h)"
+0x00123918,180,griddraw.c,,over_grid,"int over_grid(GRID *grid, int x, int y)"
+0x001239D0,12,griddraw.c,,update_grid,void update_grid(GRID *grid)
+0x001239E0,296,intro.c,,intro_play_credits,void intro_play_credits(void)
+0x00123B08,48,intro.c,static,intro_click_ok,void intro_click_ok(void)
+0x00123B38,168,intro.c,,intro_click,void intro_click(BUTTON *pBtn)
+0x00123BE0,464,intro.c,,intro_load_video,void intro_load_video(void)
+0x00123DB0,124,intro.c,,intro_init,void intro_init(void)
+0x00123E30,128,intro.c,,intro_mode_init,int intro_mode_init(void)
+0x00123EB0,732,intro.c,static,DoStage1,int DoStage1(void)
+0x00124190,120,intro.c,static,DoStage2,int DoStage2(void)
+0x00124208,356,intro.c,static,DoStage3,int DoStage3(void)
+0x00124370,312,intro.c,,intro_loop,int intro_loop(void)
+0x001244A8,140,intro.c,,intro_close,int intro_close(void)
+0x00124538,44,intro.c,,intro_canclose,int intro_canclose(void)
+0x00124568,8,humatune.c,,get_record_mode_button,BUTTON *get_record_mode_button(void)
+0x00124570,12,humatune.c,,get_mode_button,BUTTON *get_mode_button(void)
+0x00124580,12,humatune.c,,get_c_pitch_button,BUTTON *get_c_pitch_button(void)
+0x00124590,12,humatune.c,,get_record_button,BUTTON *get_record_button(void)
+0x001245A0,12,humatune.c,,get_item_button,BUTTON *get_item_button(void)
+0x001245B0,12,humatune.c,,get_add2palette_button,BUTTON *get_add2palette_button(void)
+0x001245C0,8,humatune.c,,get_play_button,BUTTON *get_play_button(void)
+0x001245C8,28,humatune.c,,get_fx_button,BUTTON *get_fx_button(int whichone)
+0x001245E8,48,humatune.c,,FindNearestPowerOf2,int FindNearestPowerOf2(int x)
+0x00124618,192,humatune.c,,findNote,int findNote(float freq)
+0x001246D8,180,humatune.c,,check_index_fix_to_c,"int check_index_fix_to_c(int index, float freq)"
+0x00124790,384,humatune.c,,findNoteFast,int findNoteFast(float freq)
+0x00124910,428,humatune.c,,GetFrequency,"void GetFrequency(int numSamples, float *realD, float *imagD, int samplingRate)"
+0x00124AC0,88,humatune.c,,hum_a_tune_release_buffers,void hum_a_tune_release_buffers(void)
+0x00124B18,80,humatune.c,,hum_get_valid_note,int hum_get_valid_note(int key_nr)
+0x00124B68,2416,humatune.c,,_hum_a_tune_process,"int _hum_a_tune_process(short *pcm_data, int dataSize, int instrument_nr)"
+0x001254D8,48,humatune.c,,hum_spawn_process,int hum_spawn_process(int user_data)
+0x00125508,472,humatune.c,,hum_spawn_finished,int hum_spawn_finished(int result)
+0x001256E0,172,humatune.c,,hum_a_tune_process,"int hum_a_tune_process(short *pcm_data, int dataSize, int instrument_nr)"
+0x00125790,264,humatune.c,,update_instrument,void update_instrument(int riff)
+0x00125898,324,humatune.c,,update_octave,"void update_octave(int octave, int riff)"
+0x001259E0,264,humatune.c,,huma_add_to_palette,int huma_add_to_palette(int riff)
+0x00125AE8,88,humatune.c,,huma_apply_filters,"void huma_apply_filters(int filters, int riff)"
+0x00125B40,216,humatune.c,,sample_callback,"void sample_callback(short *data, int size)"
+0x00125C18,1532,humatune.c,,homo_sampler_control_loop,void homo_sampler_control_loop(void)
+0x00126218,892,humatune.c,,undo_redo_huma_delete_riff,"int undo_redo_huma_delete_riff(int a, int b, int c, int d, int e, int f)"
+0x00126598,176,humatune.c,,undo_redo_huma_effect_flags,"int undo_redo_huma_effect_flags(int a, int b, int c, int d, int e, int f)"
+0x00126648,264,humatune.c,,undo_redo_huma_volume,"int undo_redo_huma_volume(int a, int b, int c, int d, int e, int f)"
+0x00126750,196,humatune.c,,undo_redo_huma_octave,"int undo_redo_huma_octave(int a, int b, int c, int d, int e, int f)"
+0x00126818,652,humatune.c,,undo_redo_huma_add_to_palette,"int undo_redo_huma_add_to_palette(int a, int b, int c, int d, int e, int f)"
+0x00126AA8,160,humatune.c,,undo_redo_huma_rename,"int undo_redo_huma_rename(int a, int b, int c, int d, int e, int f)"
+0x00126B48,192,humatune.c,,huma_rename_riff_confirmed,void huma_rename_riff_confirmed(char *the_text)
+0x00126C08,132,humatune.c,,huma_rename_riff,void huma_rename_riff(BUTTON *btn)
+0x00126C90,52,humatune.c,,huma_samplea_insert_M3_disc_message,void huma_samplea_insert_M3_disc_message(void)
+0x00126CC8,92,humatune.c,,huma_samplea_exit_message,void huma_samplea_exit_message(void)
+0x00126D28,284,humatune.c,,huma_samplea_start_sampler,int huma_samplea_start_sampler(void)
+0x00126E48,480,humatune.c,,Hum_a_riff_loop,int Hum_a_riff_loop(void)
+0x00127028,276,humatune.c,,huma_set_riff_volume,"int huma_set_riff_volume(int riff_nr, int volume)"
+0x00127140,232,humatune.c,,huma_vol_slider_callback,void huma_vol_slider_callback(int value)
+0x00127228,732,humatune.c,,Hum_a_riff_init,void Hum_a_riff_init(struct _BUTTON_ *btn)
+0x00127508,564,humatune.c,,huma_samplea_init,void huma_samplea_init(void)
+0x00127740,20,humatune.c,,Hum_a_riff_can_close,int Hum_a_riff_can_close(void)
+0x00127758,152,humatune.c,,Hum_a_riff_close,int Hum_a_riff_close(void)
+0x001277F0,236,humatune.c,,huma_samplea_destroy,void huma_samplea_destroy(void)
+0x001278E0,92,humatune.c,,huma_button_repeat,"int huma_button_repeat(int *repeat_counter, int *speed, int *acceleration, int *max_speed)"
+0x00127940,60,humatune.c,,clear_humma_kludge,void clear_humma_kludge(void)
+0x00127980,964,humatune.c,,huma_process_specific_buttons,void huma_process_specific_buttons(void)
+0x00127D48,2812,humatune.c,,huma_samplea_process_buttons,void huma_samplea_process_buttons(void)
+0x00128848,268,humatune.c,,Hum_a_riff_xyzaoffset,"int Hum_a_riff_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x00128958,104,humatune.c,,huma_enter_riff_into_hummed_list,int huma_enter_riff_into_hummed_list(void)
+0x001289C0,88,humatune.c,,msg_process_v2m_yes,void msg_process_v2m_yes(void)
+0x00128A18,64,humatune.c,,msg_process_v2m_no,void msg_process_v2m_no(void)
+0x00128A58,1012,humatune.c,,huma_stop_recording,void huma_stop_recording(void)
+0x00128E50,604,humatune.c,,huma_sampler_start_playback,void huma_sampler_start_playback(void)
+0x001290B0,192,humatune.c,,huma_sampler_stop_playback,void huma_sampler_stop_playback(void)
+0x00129170,68,humatune.c,,huma_sound_driver_disable,void huma_sound_driver_disable(void)
+0x001291B8,64,humatune.c,,huma_sound_driver_enable,void huma_sound_driver_enable(void)
+0x001291F8,744,humatune.c,,huma_samplera_render,"void huma_samplera_render(int x_offset, int y_offset, int z_offset)"
+0x001294E0,268,humatune.c,,huma_render_specific,"void huma_render_specific(int x_offset, int y_offset, int z_offset)"
+0x001295F0,864,humatune.c,,huma_samplea_draw_text,"void huma_samplea_draw_text(int x_offset, int z_offset)"
+0x00129950,392,humatune.c,,huma_update_effect_button,void huma_update_effect_button(int effect)
+0x00129AD8,656,humatune.c,,huma_update_text_bar_colour,void huma_update_text_bar_colour(void)
+0x00129D68,484,humatune.c,,huma_update_octave_arrows,void huma_update_octave_arrows(void)
+0x00129F50,228,humatune.c,,huma_alpha_out_vol_oct,void huma_alpha_out_vol_oct(void)
+0x0012A038,312,humatune.c,,pulse_it_rec,"RGBAQ pulse_it_rec(int base_r, int base_g, int base_b)"
+0x0012A170,444,humatune.c,,input_vol_vu_init,void input_vol_vu_init(void)
+0x0012A330,68,humatune.c,,input_vol_vu_destroy,void input_vol_vu_destroy(void)
+0x0012A378,320,humatune.c,,input_vol_vu_update,void input_vol_vu_update(void)
+0x0012A4B8,104,icon_control.c,,reactivate_all_icons_but_savesess,void reactivate_all_icons_but_savesess(void)
+0x0012A520,80,icon_control.c,,deactivate_all_icons_but_savesess,void deactivate_all_icons_but_savesess(void)
+0x0012A570,52,icon_control.c,,set_title_click_action,void set_title_click_action(void (*on_click)())
+0x0012A5A8,68,icon_control.c,,set_scroll_name,void set_scroll_name(char *name)
+0x0012A5F0,656,icon_control.c,,Set_Bpm_Light,void Set_Bpm_Light(int beat)
+0x0012A880,44,icon_control.c,,Set_Bpm_At_Pointer,void Set_Bpm_At_Pointer(int bpm)
+0x0012A8B0,80,icon_control.c,,Remove_icon,"int Remove_icon(int index, int mode)"
+0x0012A900,84,icon_control.c,,Reenstate_icon,"int Reenstate_icon(int index, int mode)"
+0x0012A958,80,icon_control.c,,Deactivate_icon,"int Deactivate_icon(int index, int mode)"
+0x0012A9A8,84,icon_control.c,,Activate_icon,"int Activate_icon(int index, int mode)"
+0x0012AA00,156,icon_control.c,,create_icon,"int create_icon(int index, int x, int y, int z, int r, int g, int b)"
+0x0012AAA0,600,icon_control.c,,create_ic_icon,"void create_ic_icon(int ic_icon_index, int icon_ind, int x, int y, int z, int w, int h, int r, int g, int b, int mode_visible, int mode_active, void (*on_click)(), int tool_tip)"
+0x0012ACF8,556,icon_control.c,,Do_the_swirl,void Do_the_swirl(void)
+0x0012AF28,2044,icon_control.c,,Draw_Title,void Draw_Title(void)
+0x0012B728,648,icon_control.c,,Dont_Draw_Title,void Dont_Draw_Title(void)
+0x0012B9B0,44,icon_control.c,,full_screen_video_on_over,void full_screen_video_on_over(struct _BUTTON_ *btn)
+0x0012B9E0,40,icon_control.c,,full_screen_video_on_not_over,void full_screen_video_on_not_over(struct _BUTTON_ *btn)
+0x0012BA08,760,icon_control.c,,init_icon_control,void init_icon_control(void)
+0x0012BD00,1052,icon_control.c,,Update_icon_control_Pos_in,void Update_icon_control_Pos_in(void)
+0x0012C120,468,icon_control.c,,Update_icon_control_Pos_out,void Update_icon_control_Pos_out(void)
+0x0012C2F8,1344,icon_control.c,,Display_Play_time,void Display_Play_time(void)
+0x0012C838,1032,icon_control.c,,Display_current_data,void Display_current_data(void)
+0x0012CC40,2736,icon_control.c,,icon_control_loop,void icon_control_loop(float fade)
+0x0012D6F0,544,icon_control.c,,memorybar,void memorybar(void)
+0x0012D910,52,instedit.c,,get_volenvelope_button,BUTTON *get_volenvelope_button(void)
+0x0012D948,52,instedit.c,,get_panenvelope_button,BUTTON *get_panenvelope_button(void)
+0x0012D980,52,instedit.c,,get_pitchenvelope_button,BUTTON *get_pitchenvelope_button(void)
+0x0012D9B8,52,instedit.c,,get_vefx1_button,BUTTON *get_vefx1_button(void)
+0x0012D9F0,52,instedit.c,,get_vefx2_button,BUTTON *get_vefx2_button(void)
+0x0012DA28,52,instedit.c,,get_vefx3_button,BUTTON *get_vefx3_button(void)
+0x0012DA60,52,instedit.c,,get_vefx4_button,BUTTON *get_vefx4_button(void)
+0x0012DA98,196,instedit.c,,modecontrol_change_local,void modecontrol_change_local(int nNewMode)
+0x0012DB60,164,instedit.c,,GetCurrentInstMode,int GetCurrentInstMode(void)
+0x0012DC08,548,instedit.c,,CreateGraphBack,void CreateGraphBack(void)
+0x0012DE30,288,instedit.c,,DestroyGraphBack,void DestroyGraphBack(void)
+0x0012DF50,264,instedit.c,,LoadSampleIntoInst,void LoadSampleIntoInst(void)
+0x0012E058,60,instedit.c,static,KeepInstr,void KeepInstr(void)
+0x0012E098,56,instedit.c,static,DontKeepInstr,void DontKeepInstr(void)
+0x0012E0D0,300,instedit.c,static,SamplePalDeleteOk,void SamplePalDeleteOk(void)
+0x0012E200,160,instedit.c,,sample_palette_click_action,"void sample_palette_click_action(char *name, PALETTE *palette, int palette_index)"
+0x0012E2A0,44,instedit.c,,sample_palette_click_accept,"void sample_palette_click_accept(char *name, PALETTE *palette, int palette_index)"
+0x0012E2D0,248,instedit.c,,sample_palette_delete,"void sample_palette_delete(char *name, PALETTE *palette, int palette_index)"
+0x0012E3C8,136,instedit.c,,sample_library_click_action,"void sample_library_click_action(char *fullpath, char *name, int index)"
+0x0012E450,44,instedit.c,,sample_library_click_accept,"void sample_library_click_accept(char *fullpath, char *name, int index)"
+0x0012E480,44,instedit.c,,sampfx_library_click_action,"void sampfx_library_click_action(char *fullpath, char *name, int index)"
+0x0012E4B0,620,instedit.c,,instr_edit_init_icons,void instr_edit_init_icons(void)
+0x0012E720,1156,instedit.c,,instedit_mode_loop,int instedit_mode_loop(void)
+0x0012EBA8,116,instedit.c,static,instedit_rename_confirmed,void instedit_rename_confirmed(char *pText)
+0x0012EC20,128,instedit.c,static,instedit_rename,void instedit_rename(BUTTON *btn)
+0x0012ECA0,104,instedit.c,,instedit_show_inst_name,void instedit_show_inst_name(void)
+0x0012ED08,1440,instedit.c,,prime_instrument_edit,void prime_instrument_edit(int instrument_nr)
+0x0012F2A8,616,instedit.c,,instedit_mode_init,int instedit_mode_init(void)
+0x0012F510,2200,instedit.c,,instedit_mode_close,int instedit_mode_close(void)
+0x0012FDA8,676,instedit.c,static,instedit_has_changed,int instedit_has_changed(void)
+0x00130050,128,instedit.c,,instedit_mode_can_close,int instedit_mode_can_close(void)
+0x001300D0,668,instedit.c,static,PipelineUR,"int PipelineUR(int a, int b, int c, int d, int e, int f)"
+0x00130370,1472,instedit.c,static,pipeline_button_click,void pipeline_button_click(BUTTON *pButton)
+0x00130930,412,instedit.c,,instedit_top_offs,"int instedit_top_offs(int x, int y, int z, unsigned char alpha)"
+0x00130AD0,716,instedit.c,,instedit_bot_offs,"int instedit_bot_offs(int x, int y, int z, unsigned char alpha)"
+0x00130DA0,288,instrument.c,,init_instruments,void init_instruments(void)
+0x00130EC0,368,instrument.c,,check_sample_lengths,void check_sample_lengths(void)
+0x00131030,152,instrument.c,,get_free_instrument_nr,int get_free_instrument_nr(void)
+0x001310C8,152,instrument.c,,get_free_instrument_count,int get_free_instrument_count(void)
+0x00131160,108,instrument.c,,free_instrument,void free_instrument(int instrument_nr)
+0x001311D0,176,instrument.c,,use_instrument,int use_instrument(int instrument_nr)
+0x00131280,48,instrument.c,,unuse_instrument,int unuse_instrument(int instrument_nr)
+0x001312B0,1000,instrument.c,,new_instrument,"int new_instrument(INSTRUMENT *new_inst, int returnExisting)"
+0x00131698,288,instrument.c,,clone_instrument,int clone_instrument(int nSource)
+0x001317B8,196,instrument.c,,instrument_clear_all,void instrument_clear_all(void)
+0x00131880,928,instrument.c,,load_instrument,"int load_instrument(char *filename, char *instrument_name)"
+0x00131C20,196,instrument.c,,check_sample_used,int check_sample_used(int sample_nr)
+0x00131CE8,136,instrument.c,,get_sample_in_instrument,int get_sample_in_instrument(int instrument_nr)
+0x00131D70,196,instrument.c,,set_sample_in_instrument,"int set_sample_in_instrument(int instrument_nr, int sample_nr)"
+0x00131E38,100,jml_core.c,,JML_ReduceByOffset,"void JML_ReduceByOffset(unsigned int *pPointer, int nOffset)"
+0x00131EA0,64,jml_core.c,,JML_UseMalloc,void JML_UseMalloc(MallocFunc pFunc)
+0x00131EE0,64,jml_core.c,,JML_UseFree,void JML_UseFree(FreeFunc pFunc)
+0x00131F20,44,jml_core.c,,JML_NullFree,void JML_NullFree(void *pArg)
+0x00131F50,236,jml_load.c,,JML_LoadFile,"void JML_LoadFile(jmlfile_t **pFile, char *pFilename)"
+0x00132040,288,jml_load.c,,JML_FixupLoadFile,"void JML_FixupLoadFile(jmlfile_t *pCurr, unsigned int nStart)"
+0x00132160,176,jml_load.c,,JML_FixupLoadTexList,"void JML_FixupLoadTexList(texlist_t *pTexList, unsigned int nStart)"
+0x00132210,392,jml_load.c,,JML_FixupLoadObject,"void JML_FixupLoadObject(object_t *pCurr, unsigned int nStart)"
+0x00132398,172,jml_load.c,,JML_FixupLoadMotion,"void JML_FixupLoadMotion(motion_t *pCurr, unsigned int nStart)"
+0x00132448,84,jml_load.c,,JML_FixupLoadMotion2,"void JML_FixupLoadMotion2(eanim_t *pCurr, unsigned int nStart)"
+0x001324A0,280,language.c,,select_language,void select_language(void)
+0x001325B8,676,language.c,,init_Language,void init_Language(int language_nr)
+0x00132860,500,layers.c,,empty_area,"int empty_area(int rfrom, int cfrom, int rto, int cto, int ignorelayer)"
+0x00132A58,1572,layers.c,,update_layer,void update_layer(int log_changes)
+0x00133080,336,layers.c,,delete_area_layer,"void delete_area_layer(int row_start, int row_end, int column_start, int column_end)"
+0x001331D0,696,layers.c,,paste_area_layer,void paste_area_layer(void)
+0x00133488,152,layers.c,,delete_layer,void delete_layer(int l)
+0x00133520,548,layers.c,,update_layer_icon_alpha,void update_layer_icon_alpha(int a)
+0x00133748,484,layers.c,,over_layer_icon,int over_layer_icon(int icon)
+0x00133930,280,layers.c,,get_layer_params,void get_layer_params(int l)
+0x00133A48,616,layers.c,,layer_undo_redo,"int layer_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x00133CB0,84,layers.c,,layer_slider_callback,void layer_slider_callback(void)
+0x00133D08,60,layers.c,,layer_from_slider_callback,void layer_from_slider_callback(int value)
+0x00133D48,60,layers.c,,layer_to_slider_callback,void layer_to_slider_callback(int value)
+0x00133D88,64,layers.c,,layer_change_done,void layer_change_done(void)
+0x00133DC8,96,layers.c,,layer_change_reject,void layer_change_reject(void)
+0x00133E28,4392,layers.c,,layers_loop,int layers_loop(void)
+0x00134F50,64,layers.c,,layers_xyzaoffset,"int layers_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x00134F90,236,layers.c,,layers_close,int layers_close(void)
+0x00135080,80,layers.c,,layers_can_close,int layers_can_close(void)
+0x001350D0,428,layers.c,,layer_set_icon,"void layer_set_icon(int icon_nr, int x, int y, int z, int r, int g, int b, int a, int icon_id, int tool_tip)"
+0x00135280,1144,layers.c,,layers_init,void layers_init(struct _BUTTON_ *btn)
+0x001356F8,192,listbox.c,,TL_Create,textlist_t *TL_Create(int nGranularity)
+0x001357B8,88,listbox.c,,TL_Destroy,void TL_Destroy(textlist_t **ppBase)
+0x00135810,92,listbox.c,,TL_Reset,void TL_Reset(textlist_t *pBase)
+0x00135870,368,listbox.c,,TL_Add,"void TL_Add(textlist_t *pBase, char *pStr)"
+0x001359E0,132,listbox.c,,TL_Get,"onetext_t *TL_Get(textlist_t *pBase, int nNum)"
+0x00135A68,56,listbox.c,,TL_Size,int TL_Size(textlist_t *pBase)
+0x00135AA0,236,listbox.c,static,LB_TextBounds,"void LB_TextBounds(listbox_t *pList, int *pLeft, int *pTop, int *pRight, int *pBottom)"
+0x00135B90,340,listbox.c,,LB_Create,"listbox_t *LB_Create(textlist_t *pText, int nXPos, int nYPos, eFontSizes nSize, int nDispNum, int nYSpace, int nWidth, unsigned int nZVal)"
+0x00135CE8,108,listbox.c,,LB_Destroy,void LB_Destroy(listbox_t **ppList)
+0x00135D58,68,listbox.c,,LB_AddText,"void LB_AddText(listbox_t *pList, char *pStr)"
+0x00135DA0,136,listbox.c,,LB_AddTextList,"void LB_AddTextList(listbox_t *pList, textlist_t *pText)"
+0x00135E28,124,listbox.c,,LB_EditOffset,"void LB_EditOffset(listbox_t *pList, int nDispLine, signed char nOffset)"
+0x00135EA8,576,listbox.c,static,LB_GetDispOffset,"int LB_GetDispOffset(listbox_t *pList, int nWhich, float fTween)"
+0x001360E8,3516,listbox.c,,LB_Print,void LB_Print(listbox_t *pList)
+0x00136EA8,140,listbox.c,,LB_ScrollPrev,void LB_ScrollPrev(listbox_t *pList)
+0x00136F38,208,listbox.c,,LB_ScrollNext,void LB_ScrollNext(listbox_t *pList)
+0x00137008,504,listbox.c,,LB_SmoothScrollPrev,"void LB_SmoothScrollPrev(listbox_t *pList, float fAmt)"
+0x00137200,540,listbox.c,,LB_SmoothScrollNext,"void LB_SmoothScrollNext(listbox_t *pList, float fAmt)"
+0x00137420,532,listbox.c,,LB_SmoothScrollProc,"void LB_SmoothScrollProc(listbox_t *pList, int bStillScrolling)"
+0x00137638,188,listbox.c,,LB_GetCentral,onetext_t *LB_GetCentral(listbox_t *pList)
+0x001376F8,288,listbox.c,,LB_ButtonInit,"void LB_ButtonInit(listbox_t *pList, pButtonFunc OnClick, pButtonFunc OnRelease, pButtonFunc OnOver, pButtonFunc OnOff, pButtonFunc OnAccept, int tool_tip)"
+0x00137818,532,listbox.c,,LB_ButtonProc,void LB_ButtonProc(listbox_t *pList)
+0x00137A30,320,listbox.c,,LB_ButtonGravity,void LB_ButtonGravity(listbox_t *pList)
+0x00137B70,96,listbox.c,,LB_ProcAll,void LB_ProcAll(listbox_t *pList)
+0x00137BD0,52,library.c,,sub_cat_prev,BUTTON *sub_cat_prev(void)
+0x00137C08,52,library.c,,sub_cat_next,BUTTON *sub_cat_next(void)
+0x00137C40,52,library.c,,cat_prev,BUTTON *cat_prev(void)
+0x00137C78,52,library.c,,cat_next,BUTTON *cat_next(void)
+0x00137CB0,52,library.c,,bass_button,BUTTON *bass_button(void)
+0x00137CE8,52,library.c,,melody_button,BUTTON *melody_button(void)
+0x00137D20,52,library.c,,vocals_button,BUTTON *vocals_button(void)
+0x00137D58,52,library.c,,rhythm_button,BUTTON *rhythm_button(void)
+0x00137D90,52,library.c,,user_palette_button,BUTTON *user_palette_button(void)
+0x00137DC8,2288,library.c,,get_library_path,"void get_library_path(char *path, int depth)"
+0x001386B8,256,library.c,,refresh_category_list,void refresh_category_list(void)
+0x001387B8,256,library.c,,refresh_sub_category_list,void refresh_sub_category_list(void)
+0x001388B8,644,library.c,,refresh_items_list,void refresh_items_list(void)
+0x00138B40,1356,library.c,,refresh_palette_list,void refresh_palette_list(void)
+0x00139090,284,library.c,,process_remove_item,void process_remove_item(void)
+0x001391B0,420,library.c,,list_box_items_click,void list_box_items_click(BUTTON *button)
+0x00139358,420,library.c,,list_box_items_click_accept,void list_box_items_click_accept(BUTTON *button)
+0x00139500,104,library.c,,list_box_items_over,void list_box_items_over(BUTTON *button)
+0x00139568,100,library.c,,list_box_items_notover,void list_box_items_notover(BUTTON *button)
+0x001395D0,148,library.c,,library_load_out_of_mem,void library_load_out_of_mem(void)
+0x00139668,412,library.c,,library_stop_preview,void library_stop_preview(void)
+0x00139808,1272,library.c,,library_start_preview,"void library_start_preview(char *filename, int item_nr)"
+0x00139D00,1216,library.c,,process_item_scroll,void process_item_scroll(void)
+0x0013A1C0,608,library.c,,musical_type_change,void musical_type_change(void)
+0x0013A420,108,library.c,,rhythm_button_click,void rhythm_button_click(struct _BUTTON_ *btn)
+0x0013A490,108,library.c,,bass_button_click,void bass_button_click(struct _BUTTON_ *btn)
+0x0013A500,172,library.c,,melody_button_click,void melody_button_click(struct _BUTTON_ *btn)
+0x0013A5B0,108,library.c,,vocals_button_click,void vocals_button_click(struct _BUTTON_ *btn)
+0x0013A620,436,library.c,,palette_button_click,void palette_button_click(struct _BUTTON_ *btn)
+0x0013A7D8,476,library.c,,musical_genre_change,void musical_genre_change(void)
+0x0013A9B8,204,library.c,,category_previous,void category_previous(struct _BUTTON_ *btn)
+0x0013AA88,204,library.c,,category_next,void category_next(struct _BUTTON_ *btn)
+0x0013AB58,324,library.c,,sub_category_previous,void sub_category_previous(struct _BUTTON_ *btn)
+0x0013ACA0,324,library.c,,sub_category_next,void sub_category_next(struct _BUTTON_ *btn)
+0x0013ADE8,72,library.c,,set_library_click_action,"void set_library_click_action(int library_nr, void *click_action)"
+0x0013AE30,72,library.c,,set_palette_click_action,"void set_palette_click_action(int library_nr, void *click_action)"
+0x0013AE78,72,library.c,,set_library_click_accept,"void set_library_click_accept(int library_nr, void *click_action)"
+0x0013AEC0,72,library.c,,set_palette_click_accept,"void set_palette_click_accept(int library_nr, void *click_action)"
+0x0013AF08,72,library.c,,set_palette_delete_action,"void set_palette_delete_action(int library_nr, void *click_action)"
+0x0013AF50,72,library.c,,set_library_palette,"void set_library_palette(int library_nr, PALETTE *palette)"
+0x0013AF98,984,library.c,,draw_category_scroll_bar,void draw_category_scroll_bar(int a)
+0x0013B370,984,library.c,,draw_sub_category_scroll_bar,void draw_sub_category_scroll_bar(int a)
+0x0013B748,2420,library.c,,draw_riff_lengths,void draw_riff_lengths(int a)
+0x0013C0C0,2424,library.c,,actual_library_loop,void actual_library_loop(void)
+0x0013CA38,5940,library.c,,update_library_icon_alpha,void update_library_icon_alpha(int the_mode)
+0x0013E170,1060,library.c,,library_loop,void library_loop(void)
+0x0013E598,460,library.c,,library_set_icon,"void library_set_icon(int icon_nr, int x, int y, int z, int r, int g, int b, int a, int icon_id, void *on_click, int tool_tip)"
+0x0013E768,52,library.c,,library_main_menu,void library_main_menu(void)
+0x0013E7A0,60,library.c,,library_options,void library_options(void)
+0x0013E7E0,48,library.c,,library_memcard,void library_memcard(void)
+0x0013E810,88,library.c,,library_song_video,void library_song_video(BUTTON *btn)
+0x0013E868,496,library.c,,set_default_library,void set_default_library(void)
+0x0013EA58,860,library.c,,library_pos_update,void library_pos_update(int mode)
+0x0013EDB8,56,library.c,,library_pos_in,void library_pos_in(void)
+0x0013EDF0,56,library.c,,library_pos_out,void library_pos_out(void)
+0x0013EE28,3080,library.c,,initialise_library,void initialise_library(void)
+0x0013FA30,80,loadsave.c,,round_up_16,int round_up_16(int size)
+0x0013FA80,820,loadsave.c,,get_load_mem_needed,int get_load_mem_needed(void)
+0x0013FDB8,292,loadsave.c,,orphan_note,int orphan_note(int note_nr)
+0x0013FEE0,7044,loadsave.c,,_save_song_to_mem,"LOAD_SAVE *_save_song_to_mem(int *alloc_size, int get_size)"
+0x00141A68,120,loadsave.c,,save_song_to_mem,char *save_song_to_mem(int *size)
+0x00141AE0,196,loadsave.c,,get_new_note_nr,int get_new_note_nr(int old_note)
+0x00141BA8,192,loadsave.c,,get_new_sample_nr,int get_new_sample_nr(int old_sample)
+0x00141C68,220,loadsave.c,,get_new_envelope_nr,int get_new_envelope_nr(int old_envelope)
+0x00141D48,196,loadsave.c,,get_new_riff_nr,int get_new_riff_nr(int old_riff)
+0x00141E10,196,loadsave.c,,get_new_instrument_nr,int get_new_instrument_nr(int old_instrument)
+0x00141ED8,628,loadsave.c,,reset_old_counters,void reset_old_counters(void)
+0x00142150,832,loadsave.c,,device_open,"int device_open(int device, char *fname, int *len)"
+0x00142490,532,loadsave.c,,device_read,"int device_read(int device, char *buffer, int len, int progress_flag)"
+0x001426A8,300,loadsave.c,,device_close,int device_close(int device)
+0x001427D8,9260,loadsave.c,,load_song_from_device,"int load_song_from_device(int device, char *fname, int append_offset, int progress_flag)"
+0x00144C08,256,loadsave.c,,save_riff_add_item,"int save_riff_add_item(int item_nr, int *item_list, int nr_items)"
+0x00144D08,160,loadsave.c,,save_riff_get_nr_items,"int save_riff_get_nr_items(int *item_list, int nr_items)"
+0x00144DA8,2776,loadsave.c,,load_library_riff,"int load_library_riff(char *filename, char *name)"
+0x00145880,56,main.c,,DI2,void DI2(void)
+0x001458B8,60,main.c,,EI2,void EI2(void)
+0x001458F8,52,main.c,,GET_INTERRUPT_STATUS,int GET_INTERRUPT_STATUS(void)
+0x00145930,380,main.c,,music4wakeupcall,int music4wakeupcall(int val)
+0x00145AB0,196,main.c,,pauls_mem_check,void pauls_mem_check(void)
+0x00145B78,308,main.c,,calculate_playtime,void calculate_playtime(void)
+0x00145CB0,224,main.c,,DBGsceDmaSendN2,"void DBGsceDmaSendN2(sceDmaChan *d, void *addr, int size, int nLine, char *pFile)"
+0x00145D90,208,main.c,,DBGsceDmaSend2,"void DBGsceDmaSend2(sceDmaChan *d, void *addr, int nLine, char *pFile)"
+0x00145E60,844,main.c,,music4thread,int music4thread(void)
+0x001461B0,164,main.c,,aSyncThread,int aSyncThread(void)
+0x00146258,80,main.c,,spawn,"void spawn(int (*func)(), int (*callback_func)(), int user_data)"
+0x001462A8,496,main.c,,main,"int main(int argc, char **argv)"
+0x00146498,32,mem.c,,M3Init,void M3Init(void)
+0x001464B8,48,mem.c,,GetMemAllocated,int GetMemAllocated(void)
+0x001464E8,52,memcard.c,,memcard_save_button,BUTTON *memcard_save_button(void)
+0x00146520,52,memcard.c,,memcard_delete_button,BUTTON *memcard_delete_button(void)
+0x00146558,52,memcard.c,,memcard_dvd_button,BUTTON *memcard_dvd_button(void)
+0x00146590,52,memcard.c,,memcard_card1_button,BUTTON *memcard_card1_button(void)
+0x001465C8,52,memcard.c,,memcard_card2_button,BUTTON *memcard_card2_button(void)
+0x00146600,52,memcard.c,,load_song_button,BUTTON *load_song_button(void)
+0x00146638,56,memcard.c,,loading_song,int loading_song(void)
+0x00146670,316,memcard.c,,over_song_list,int over_song_list(void)
+0x001467B0,184,memcard.c,,over_source_list,int over_source_list(void)
+0x00146868,184,memcard.c,,over_play_list,int over_play_list(void)
+0x00146920,300,memcard.c,,myMcOpen,"int myMcOpen(int p, int s, char *n, int m)"
+0x00146A50,288,memcard.c,,myMcDelete,"int myMcDelete(int p, int s, char *n)"
+0x00146B70,40,memcard.c,,memcard_allow_zap_messages,void memcard_allow_zap_messages(void)
+0x00146B98,288,memcard.c,,memcard_unformat_card,int memcard_unformat_card(void)
+0x00146CB8,368,memcard.c,,memcard_format_card,int memcard_format_card(void)
+0x00146E28,296,memcard.c,,memcard_changed,int memcard_changed(void)
+0x00146F50,2052,memcard.c,,memcard_autoload_config,void memcard_autoload_config(void)
+0x00147758,52,memcard.c,,memcard_autosave_config_done,void memcard_autosave_config_done(void)
+0x00147790,3088,memcard.c,,memcard_autosave_config_doit2,int memcard_autosave_config_doit2(void)
+0x001483A0,236,memcard.c,,memcard_autosave_config_doit,void memcard_autosave_config_doit(void)
+0x00148490,368,memcard.c,,memcard_autosave_format,void memcard_autosave_format(void)
+0x00148600,192,memcard.c,,memcard_autosave_check_format,void memcard_autosave_check_format(void)
+0x001486C0,828,memcard.c,,memcard_autosave_config,void memcard_autosave_config(void)
+0x00148A00,940,memcard.c,,MC_read_file,"char *MC_read_file(int port, int slot, char *fname, int *len, void (*progress_fn)())"
+0x00148DB0,540,memcard.c,,MC_write_file,"int MC_write_file(int port, int slot, char *fname, char *data, int size)"
+0x00148FD0,1596,memcard.c,,MC_write_music_file,"int MC_write_music_file(int port, int slot, char *fname, char *data, int songsize)"
+0x00149610,108,memcard.c,,memcard_cluster,int memcard_cluster(int bytes)
+0x00149680,916,memcard.c,,memcard_dim_icons,void memcard_dim_icons(void)
+0x00149A18,568,memcard.c,,memcard_highlight_device,void memcard_highlight_device(void)
+0x00149C50,112,memcard.c,,memcard_change_device,void memcard_change_device(int new_device)
+0x00149CC0,52,memcard.c,,memcard_change_device_card_1,void memcard_change_device_card_1(void)
+0x00149CF8,52,memcard.c,,memcard_change_device_card_2,void memcard_change_device_card_2(void)
+0x00149D30,52,memcard.c,,memcard_change_device_cd,void memcard_change_device_cd(void)
+0x00149D68,772,memcard.c,,memcard_delete,int memcard_delete(void)
+0x0014A070,56,memcard.c,,memcard_delete_confirmed,void memcard_delete_confirmed(void)
+0x0014A0A8,244,memcard.c,,memcard_delete_pressed,void memcard_delete_pressed(void)
+0x0014A1A0,3592,memcard.c,,memcard_save,int memcard_save(void)
+0x0014AFA8,56,memcard.c,,memcard_save_confirmed,void memcard_save_confirmed(void)
+0x0014AFE0,416,memcard.c,,memcard_save_pressed3,void memcard_save_pressed3(void)
+0x0014B180,56,memcard.c,,memcard_format_confirmed,void memcard_format_confirmed(void)
+0x0014B1B8,60,memcard.c,,memcard_overwrite_confirmed,void memcard_overwrite_confirmed(void)
+0x0014B1F8,48,memcard.c,,memcard_format_aborted,void memcard_format_aborted(void)
+0x0014B228,436,memcard.c,,memcard_save_pressed2,void memcard_save_pressed2(void)
+0x0014B3E0,60,memcard.c,,memcard_different_components_confirmed,void memcard_different_components_confirmed(void)
+0x0014B420,368,memcard.c,,memcard_save_pressed,void memcard_save_pressed(void)
+0x0014B590,64,memcard.c,,load_progress_fn,void load_progress_fn(int value)
+0x0014B5D0,244,memcard.c,,memcard_load_video,int memcard_load_video(char *filename)
+0x0014B6C8,660,memcard.c,,memcard_load,int memcard_load(void)
+0x0014B960,56,memcard.c,,memcard_load_confirmed,void memcard_load_confirmed(void)
+0x0014B998,764,memcard.c,,memcard_load_append_pressed,void memcard_load_append_pressed(void)
+0x0014BC98,56,memcard.c,,memcard_load_pressed,void memcard_load_pressed(void)
+0x0014BCD0,104,memcard.c,,memcard_append_pressed,void memcard_append_pressed(void)
+0x0014BD38,748,memcard.c,,memcard_get_ascii_name,"int memcard_get_ascii_name(char *dname, char *asciiname)"
+0x0014C028,592,memcard.c,,memcard_cd_get_components_and_size,"int memcard_cd_get_components_and_size(char *dname, int *components, int *size)"
+0x0014C278,700,memcard.c,,memcard_get_components_and_size,"int memcard_get_components_and_size(char *dname, int *components, int *size)"
+0x0014C538,2028,memcard.c,,memcard_get_dir,int memcard_get_dir(void)
+0x0014CD28,748,memcard.c,,memcard_get_save_size,int memcard_get_save_size(int components)
+0x0014D018,308,memcard.c,,memcard_components_icon_update,void memcard_components_icon_update(void)
+0x0014D150,212,memcard.c,,memcard_components_left,void memcard_components_left(void)
+0x0014D228,212,memcard.c,,memcard_components_right,void memcard_components_right(void)
+0x0014D300,204,memcard.c,,memcard_set_context_and_components,void memcard_set_context_and_components(int context)
+0x0014D3D0,104,memcard.c,,current_song_select,void current_song_select(void)
+0x0014D438,480,memcard.c,,memcard_select,void memcard_select(int selection)
+0x0014D618,496,memcard.c,,jukebox_select,void jukebox_select(int selection)
+0x0014D808,76,memcard.c,,jukebox_stop_after_delay,void jukebox_stop_after_delay(void)
+0x0014D858,120,memcard.c,,jukebox_stop,void jukebox_stop(void)
+0x0014D8D0,624,memcard.c,,jukebox_play_track_after_delay,void jukebox_play_track_after_delay(void)
+0x0014DB40,96,memcard.c,,jukebox_play_track,void jukebox_play_track(void)
+0x0014DBA0,84,memcard.c,,jukebox_play_next,void jukebox_play_next(void)
+0x0014DBF8,84,memcard.c,,jukebox_play_prev,void jukebox_play_prev(void)
+0x0014DC50,140,memcard.c,,jukebox_play,void jukebox_play(void)
+0x0014DCE0,884,memcard.c,,memcard_loadcomponents_icon_update,"void memcard_loadcomponents_icon_update(int listindex, int status, int components)"
+0x0014E058,604,memcard.c,,memcard_jukecomponents_icon_update,"void memcard_jukecomponents_icon_update(int listindex, int status, int components)"
+0x0014E2B8,2040,memcard.c,,memcard_draw_screen,void memcard_draw_screen(void)
+0x0014EAB0,92,memcard.c,,memcard_list_up,void memcard_list_up(void)
+0x0014EB10,104,memcard.c,,memcard_list_down,void memcard_list_down(void)
+0x0014EB78,92,memcard.c,,jukebox_list_up,void jukebox_list_up(void)
+0x0014EBD8,104,memcard.c,,jukebox_list_down,void jukebox_list_down(void)
+0x0014EC40,256,memcard.c,,jukebox_set_icon_alpha,"void jukebox_set_icon_alpha(int icon_nr, int alpha)"
+0x0014ED40,520,memcard.c,,jukebox_show_icons,void jukebox_show_icons(int alpha)
+0x0014EF48,216,memcard.c,,memcard_up_delay,int memcard_up_delay(void)
+0x0014F020,216,memcard.c,,memcard_down_delay,int memcard_down_delay(void)
+0x0014F0F8,120,memcard.c,,memcard_anything_there,void memcard_anything_there(void)
+0x0014F170,4836,memcard.c,,memcard_jukebox_loop,int memcard_jukebox_loop(void)
+0x00150458,44,memcard.c,,memcard_jukebox_mode_can_close,int memcard_jukebox_mode_can_close(void)
+0x00150488,1224,memcard.c,,memcard_jukebox_mode_close,int memcard_jukebox_mode_close(void)
+0x00150950,80,memcard.c,,memcard_jukebox_top_offs,"int memcard_jukebox_top_offs(int x, int y, int z, unsigned char a)"
+0x001509A0,80,memcard.c,,memcard_jukebox_mid_offs,"int memcard_jukebox_mid_offs(int x, int y, int z, unsigned char a)"
+0x001509F0,80,memcard.c,,memcard_jukebox_bot_offs,"int memcard_jukebox_bot_offs(int x, int y, int z, unsigned char a)"
+0x00150A40,448,memcard.c,,memcard_set_icon,"void memcard_set_icon(int icon_nr, int x, int y, int z, int w, int h, int r, int g, int b, int a, int icon_id, void *on_click, int tool_tip)"
+0x00150C00,44,memcard.c,,memcard_slider_callback,void memcard_slider_callback(int value)
+0x00150C30,44,memcard.c,,jukebox_slider_callback,void jukebox_slider_callback(int value)
+0x00150C60,32,memcard.c,,memcard_dummy_fn,void memcard_dummy_fn(void)
+0x00150C80,6000,memcard.c,,memcard_jukebox_init,void memcard_jukebox_init(void)
+0x001523F0,84,memcard.c,,memcard_init,void memcard_init(void)
+0x00152448,116,memcard.c,,jukebox_init,void jukebox_init(void)
+0x001524C0,300,memcardtext.c,,memcardtext_slot,"void memcardtext_slot(int slot, char *subslot)"
+0x001525F0,252,memcardtext.c,,memcardtext_game_disc,void memcardtext_game_disc(void)
+0x001526F0,232,memcardtext.c,,memcardtext_kb,void memcardtext_kb(void)
+0x001527D8,252,memcardtext.c,,memcardtext_insert_card,void memcardtext_insert_card(void)
+0x001528D8,252,memcardtext.c,,memcardtext_unformatted_card,void memcardtext_unformatted_card(void)
+0x001529D8,252,memcardtext.c,,memcardtext_load_confirm,void memcardtext_load_confirm(void)
+0x00152AD8,252,memcardtext.c,,memcardtext_load_song_confirm,void memcardtext_load_song_confirm(void)
+0x00152BD8,252,memcardtext.c,,memcardtext_load_video_confirm,void memcardtext_load_video_confirm(void)
+0x00152CD8,252,memcardtext.c,,memcardtext_load_song_video_confirm,void memcardtext_load_song_video_confirm(void)
+0x00152DD8,252,memcardtext.c,,memcardtext_save_confirm,void memcardtext_save_confirm(void)
+0x00152ED8,252,memcardtext.c,,memcardtext_save_different_components_confirm,void memcardtext_save_different_components_confirm(void)
+0x00152FD8,252,memcardtext.c,,memcardtext_delete_confirm,void memcardtext_delete_confirm(void)
+0x001530D8,252,memcardtext.c,,memcardtext_overwrite_confirm,void memcardtext_overwrite_confirm(void)
+0x001531D8,252,memcardtext.c,,memcardtext_format_confirm,void memcardtext_format_confirm(void)
+0x001532D8,300,memcardtext.c,,memcardtext_save_config_confirm,"void memcardtext_save_config_confirm(int slot, char *subslot)"
+0x00153408,300,memcardtext.c,,memcardtext_update_config_confirm,"void memcardtext_update_config_confirm(int slot, char *subslot)"
+0x00153538,80,memcardtext.c,,memcardtext_no_save_config_empty_confirm,"void memcardtext_no_save_config_empty_confirm(int slot, char *subslot)"
+0x00153588,88,memcardtext.c,,memcardtext_no_save_config_space_confirm,"void memcardtext_no_save_config_space_confirm(int slot, char *subslot, int space)"
+0x001535E0,252,memcardtext.c,,memcardtext_loading,void memcardtext_loading(void)
+0x001536E0,252,memcardtext.c,,memcardtext_load_wait,void memcardtext_load_wait(void)
+0x001537E0,252,memcardtext.c,,memcardtext_save_wait,void memcardtext_save_wait(void)
+0x001538E0,252,memcardtext.c,,memcardtext_delete_wait,void memcardtext_delete_wait(void)
+0x001539E0,252,memcardtext.c,,memcardtext_format_wait,void memcardtext_format_wait(void)
+0x00153AE0,300,memcardtext.c,,memcardtext_loadconfig_wait,"void memcardtext_loadconfig_wait(int slot, char *subslot)"
+0x00153C10,252,memcardtext.c,,memcardtext_saveconfig_wait,void memcardtext_saveconfig_wait(void)
+0x00153D10,252,memcardtext.c,,memcardtext_autogenerate_wait,void memcardtext_autogenerate_wait(void)
+0x00153E10,252,memcardtext.c,,memcardtext_closejukebox_wait,void memcardtext_closejukebox_wait(void)
+0x00153F10,252,memcardtext.c,,memcardtext_load_successful,void memcardtext_load_successful(void)
+0x00154010,252,memcardtext.c,,memcardtext_save_successful,void memcardtext_save_successful(void)
+0x00154110,252,memcardtext.c,,memcardtext_delete_successful,void memcardtext_delete_successful(void)
+0x00154210,252,memcardtext.c,,memcardtext_format_successful,void memcardtext_format_successful(void)
+0x00154310,276,memcardtext.c,,memcardtext_memcard_required,void memcardtext_memcard_required(int kb)
+0x00154428,324,memcardtext.c,,memcardtext_memcard_min_kb_required,"void memcardtext_memcard_min_kb_required(int slot, char *subslot, int kb)"
+0x00154570,252,memcardtext.c,,memcardtext_failed_memory,void memcardtext_failed_memory(void)
+0x00154670,560,memcardtext.c,,memcardtext_load_failed_corrupt,"void memcardtext_load_failed_corrupt(int slot, char *subslot)"
+0x001548A0,300,memcardtext.c,,memcardtext_load_failed_removed,"void memcardtext_load_failed_removed(int slot, char *subslot)"
+0x001549D0,252,memcardtext.c,,memcardtext_append_failed_timesig,void memcardtext_append_failed_timesig(void)
+0x00154AD0,252,memcardtext.c,,memcardtext_append_failed_memory,void memcardtext_append_failed_memory(void)
+0x00154BD0,560,memcardtext.c,,memcardtext_save_failed_corrupt,"void memcardtext_save_failed_corrupt(int slot, char *subslot)"
+0x00154E00,300,memcardtext.c,,memcardtext_save_failed_removed,"void memcardtext_save_failed_removed(int slot, char *subslot)"
+0x00154F30,260,memcardtext.c,,memcardtext_save_failed_memory,void memcardtext_save_failed_memory(int needed)
+0x00155038,300,memcardtext.c,,memcardtext_format_failed_corrupt,"void memcardtext_format_failed_corrupt(int slot, char *subslot)"
+0x00155168,300,memcardtext.c,,memcardtext_format_failed_removed,"void memcardtext_format_failed_removed(int slot, char *subslot)"
+0x00155298,560,memcardtext.c,,memcardtext_jukebox_load_failed,"void memcardtext_jukebox_load_failed(int slot, char *subslot)"
+0x001554C8,1256,message.c,,Kill_Message,void Kill_Message(int message_nr)
+0x001559B0,184,message.c,,Kill_Messages,void Kill_Messages(void)
+0x00155A68,184,message.c,,message_ok_button,void message_ok_button(BUTTON *btn)
+0x00155B20,176,message.c,,message_canc_button,void message_canc_button(BUTTON *btn)
+0x00155BD0,336,message.c,,Draw_Warning_message,void Draw_Warning_message(int message_nr)
+0x00155D20,336,message.c,,Draw_question_message,void Draw_question_message(int message_nr)
+0x00155E70,344,message.c,,Draw_lesson_message,void Draw_lesson_message(int message_nr)
+0x00155FC8,340,message.c,,Draw_info_message,void Draw_info_message(int message_nr)
+0x00156120,1908,message.c,,draw_large_back,void draw_large_back(int message_nr)
+0x00156898,268,message.c,,Get_The_Button_For,"int Get_The_Button_For(u_int *btn, int *col)"
+0x001569A8,328,message.c,,Draw_ok_button,void Draw_ok_button(int message_nr)
+0x00156AF0,328,message.c,,Draw_cancel_button,void Draw_cancel_button(int message_nr)
+0x00156C38,344,message.c,,create_message_icons,void create_message_icons(int message_nr)
+0x00156D90,2116,message.c,,Display_Message,void Display_Message(void)
+0x001575D8,172,message.c,,Display_Messages,void Display_Messages(void)
+0x00157688,152,message.c,,Find_Free_Message,int Find_Free_Message(void)
+0x00157720,716,message.c,,Create_Message2,"int Create_Message2(int type, int trans_nr, int display_importance, char ok_button, char canc_button, void (*Mess_Ok_CB)(), void (*Mess_Canc_CB)())"
+0x001579F0,368,message.c,,Initialise_Messages,void Initialise_Messages(void)
+0x00157B60,208,modecontrol.c,,initialise_modecontrol,void initialise_modecontrol(void)
+0x00157C30,576,modecontrol.c,static,modecontrol_trans_stack,float modecontrol_trans_stack(float fState)
+0x00157E70,572,modecontrol.c,static,modecontrol_trans_main,float modecontrol_trans_main(float fState)
+0x001580B0,52,modecontrol.c,static,modecontrol_trans_vid,float modecontrol_trans_vid(float fState)
+0x001580E8,156,modecontrol.c,static,modecontrol_trans_opts,float modecontrol_trans_opts(float fState)
+0x00158188,348,modecontrol.c,static,modecontrol_need_trans,int modecontrol_need_trans(int nNewMode)
+0x001582E8,2156,modecontrol.c,static,modecontrol_do_slide,"void modecontrol_do_slide(int nWhich, int nModeA, int nModeB, float fSinVal)"
+0x00158B58,5628,modecontrol.c,,modecontrol_loop,void modecontrol_loop(void)
+0x0015A158,392,modecontrol.c,,modecontrol_initialise_scroll,"void modecontrol_initialise_scroll(int from_mode, int to_mode)"
+0x0015A2E0,1352,modecontrol.c,,modecontrol_change_mode,int modecontrol_change_mode(int mode)
+0x0015A828,48,modecontrol.c,,NewModeActive,int NewModeActive(void)
+0x0015A858,48,modecontrol.c,,GetCurrentMode,int GetCurrentMode(void)
+0x0015A888,36,modecontrol.c,,set_gamemode,void set_gamemode(void *mode)
+0x0015A8B0,44,modecontrol.c,,get_gamemode,void *get_gamemode(void)
+0x0015A8E0,36,modecontrol.c,,set_prevmode,void set_prevmode(void *mode)
+0x0015A908,44,modecontrol.c,,get_prevmode,void *get_prevmode(void)
+0x0015A938,116,newmem.c,,NMF_initialise_adjustment_callback,void NMF_initialise_adjustment_callback(void)
+0x0015A9B0,164,newmem.c,,NMF_add_pointer_adjustment_callback,void NMF_add_pointer_adjustment_callback(void (*NM_callback)())
+0x0015AA58,176,newmem.c,,NMF_process_callbacks,void NMF_process_callbacks(void)
+0x0015AB08,124,newmem.c,,NMF_adjust_pointer,void *NMF_adjust_pointer(void *ptr)
+0x0015AB88,284,newmem.c,,NMF_find_free_block,int NMF_find_free_block(void)
+0x0015ACA8,212,newmem.c,,NMF_update_ptr,"void NMF_update_ptr(void *ptr, void *new)"
+0x0015AD80,460,newmem.c,,NMF_alloc,"void *NMF_alloc(int size, int type, void *ptr)"
+0x0015AF50,32,newmem.c,,NMF_create_checksum,void NMF_create_checksum(void)
+0x0015AF70,32,newmem.c,,NMF_checksum,void NMF_checksum(void)
+0x0015AF90,48,newmem.c,,NMF_get_moved_status,int NMF_get_moved_status(void)
+0x0015AFC0,36,newmem.c,,NMF_clear_moved_status,void NMF_clear_moved_status(void)
+0x0015AFE8,1032,newmem.c,,NMF_move_allocations,"int NMF_move_allocations(void *ptr, int size)"
+0x0015B3F0,340,newmem.c,,NMF_qsort_compare,"int NMF_qsort_compare(void *av, void *bv)"
+0x0015B548,560,newmem.c,,NMF_free,int NMF_free(void *ptr)
+0x0015B778,272,newmem.c,,NM_get_alloc_size,int NM_get_alloc_size(void *ptr)
+0x0015B888,76,newmem.c,,NM_get_alloc_type_size,int NM_get_alloc_type_size(int type)
+0x0015B8D8,872,newmem.c,,NMF_resize_mem,"int NMF_resize_mem(void *ptr, int new_size)"
+0x0015BC40,96,newmem.c,,NMF_newmem_zap_allocations,void NMF_newmem_zap_allocations(void)
+0x0015BCA0,56,newmem.c,,NM_get_free_ram_size,int NM_get_free_ram_size(void)
+0x0015BCD8,172,newmem.c,,NMF_init_new_mem,int NMF_init_new_mem(void)
+0x0015BD88,152,note.c,,get_free_note_nr,int get_free_note_nr(void)
+0x0015BE20,108,note.c,,DeleteNote,void DeleteNote(int note_nr)
+0x0015BE90,44,note.c,,UnUseNote,void UnUseNote(int note_nr)
+0x0015BEC0,196,note.c,,NoteClearAll,void NoteClearAll(void)
+0x0015BF88,132,note.c,,UseNote,void UseNote(int note_nr)
+0x0015C010,568,note.c,,NewNote,int NewNote(NOTE *note)
+0x0015C248,116,note.c,,ChangeNoteProperties,"int ChangeNoteProperties(NOTE *note, int note_nr)"
+0x0015C2C0,108,note.c,,UseNoteAsDefault,void UseNoteAsDefault(int note_nr)
+0x0015C330,124,note.c,,SetNoteToDefault,void SetNoteToDefault(void)
+0x0015C3B0,132,note.c,,InitNote,void InitNote(void)
+0x0015C438,236,note.c,,ChangeNoteInstrument,"void ChangeNoteInstrument(int nPrevInst, int nNewInst)"
+0x0015C528,500,noteovertime.c,,over_not_icon,"int over_not_icon(int icon, int apply_gravity)"
+0x0015C720,324,noteovertime.c,,not_close,void not_close(void)
+0x0015C868,2452,noteovertime.c,,not_apply_changes,void not_apply_changes(void)
+0x0015D200,172,noteovertime.c,,not_pattern_undo_redo,"int not_pattern_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D2B0,148,noteovertime.c,,not_pattern_slider_callback,void not_pattern_slider_callback(int value)
+0x0015D348,172,noteovertime.c,,not_timing_undo_redo,"int not_timing_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D3F8,148,noteovertime.c,,not_timing_slider_callback,void not_timing_slider_callback(int value)
+0x0015D490,164,noteovertime.c,,not_vfrom_undo_redo,"int not_vfrom_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D538,144,noteovertime.c,,not_vfrom_slider_callback,void not_vfrom_slider_callback(int value)
+0x0015D5C8,164,noteovertime.c,,not_vto_undo_redo,"int not_vto_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D670,144,noteovertime.c,,not_vto_slider_callback,void not_vto_slider_callback(int value)
+0x0015D700,164,noteovertime.c,,not_ofrom_undo_redo,"int not_ofrom_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D7A8,144,noteovertime.c,,not_ofrom_slider_callback,void not_ofrom_slider_callback(int value)
+0x0015D838,164,noteovertime.c,,not_oto_undo_redo,"int not_oto_undo_redo(int a, int b, int c, int d, int e, int f)"
+0x0015D8E0,144,noteovertime.c,,not_oto_slider_callback,void not_oto_slider_callback(int value)
+0x0015D970,2552,noteovertime.c,,not_loop,void not_loop(void)
+0x0015E368,428,noteovertime.c,,not_set_icon,"void not_set_icon(int icon_nr, int x, int y, int z, int r, int g, int b, int a, int icon_id, int tool_tip)"
+0x0015E518,2008,noteovertime.c,,not_init,"void not_init(int fromkey, int fromrow, int tokey, int torow)"
+0x0015ECF0,968,noteparams.c,,note_parameters_init,void note_parameters_init(void)
+0x0015F0B8,264,noteparams.c,,note_parameters_destroy,void note_parameters_destroy(void)
+0x0015F1C0,1152,noteparams.c,,parameter_keyboard_get_data,"void parameter_keyboard_get_data(int key_nr, int offset, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x0015F640,220,noteparams.c,,undo_redo_parameter_volume,"int undo_redo_parameter_volume(int a, int b, int c, int d, int e, int f)"
+0x0015F720,152,noteparams.c,,undo_redo_parameter_pitch_bend,"int undo_redo_parameter_pitch_bend(int a, int b, int c, int d, int e, int f)"
+0x0015F7B8,148,noteparams.c,,undo_redo_parameter_sample_offset,"int undo_redo_parameter_sample_offset(int a, int b, int c, int d, int e, int f)"
+0x0015F850,368,noteparams.c,,undo_redo_parameter_paste_note,"int undo_redo_parameter_paste_note(int a, int b, int c, int d, int e, int f)"
+0x0015F9C0,192,noteparams.c,,note_parameters_vol_slider_callback,void note_parameters_vol_slider_callback(int value)
+0x0015FA80,3900,noteparams.c,,edit_note_parameters_switch_mode,"void edit_note_parameters_switch_mode(int old_parmeter_mode, int new_parmeter_mode)"
+0x001609C0,300,noteparams.c,,edit_note_parameters_init,"void edit_note_parameters_init(int note_nr, int col, int row)"
+0x00160AF0,876,noteparams.c,,edit_note_parameters_area_init,void edit_note_parameters_area_init(void)
+0x00160E60,108,noteparams.c,,edit_note_parameters_destroy,void edit_note_parameters_destroy(void)
+0x00160ED0,868,noteparams.c,,edit_note_parameters_msg_apply_changes_yes,void edit_note_parameters_msg_apply_changes_yes(void)
+0x00161238,1712,noteparams.c,,edit_note_parameters_render,void edit_note_parameters_render(void)
+0x001618E8,2236,noteparams.c,,edit_note_parameters_loop,void edit_note_parameters_loop(void)
+0x001621A8,400,noteparams.c,,note_parameters_keyboard_init,void note_parameters_keyboard_init(void)
+0x00162338,100,options.c,,set_master_volume,void set_master_volume(int master_vol)
+0x001623A0,100,options.c,,set_sfx_volume,void set_sfx_volume(int sfx_vol)
+0x00162408,56,options.c,,set_time_sig,void set_time_sig(int time_sig)
+0x00162440,176,options.c,,set_button_defines,void set_button_defines(void)
+0x001624F0,1664,options.c,,set_controller_buttons_from_options,void set_controller_buttons_from_options(void)
+0x00162B70,204,options.c,,set_pointer_movement_from_options,void set_pointer_movement_from_options(void)
+0x00162C40,72,options.c,,opt_sound_vol_slider_callback,void opt_sound_vol_slider_callback(int value)
+0x00162C88,72,options.c,,opt_sfx_vol_slider_callback,void opt_sfx_vol_slider_callback(int value)
+0x00162CD0,140,options.c,,opt_interface_min_slider_callback,void opt_interface_min_slider_callback(int value)
+0x00162D60,140,options.c,,opt_interface_max_slider_callback,void opt_interface_max_slider_callback(int value)
+0x00162DF0,64,options.c,,opt_interface_accel_slider_callback,void opt_interface_accel_slider_callback(int value)
+0x00162E30,268,options.c,,set_memory_levels,void set_memory_levels(void)
+0x00162F40,1200,options.c,,opt_check_settings,int opt_check_settings(void)
+0x001633F0,10888,options.c,,options_switch_mode,"int options_switch_mode(int old_opt_mode, int new_opt_mode)"
+0x00165E78,48,options.c,,options_mode_init,int options_mode_init(void)
+0x00165EA8,7812,options.c,,options_render,void options_render(void)
+0x00167D30,72,options.c,,clear_song_tracks,void clear_song_tracks(void)
+0x00167D78,88,options.c,,clear_video_tracks,void clear_video_tracks(void)
+0x00167DD0,56,options.c,,clear_song,void clear_song(void)
+0x00167E08,56,options.c,,clear_video,void clear_video(void)
+0x00167E40,64,options.c,,clear_song_and_video,void clear_song_and_video(void)
+0x00167E80,128,options.c,,default_controller1,void default_controller1(void)
+0x00167F00,128,options.c,,default_controller2,void default_controller2(void)
+0x00167F80,164,options.c,,opt_switch_skin_message_yes,void opt_switch_skin_message_yes(void)
+0x00168028,60,options.c,,opt_time_sig_message_yes,void opt_time_sig_message_yes(void)
+0x00168068,72,options.c,,msg_video_mode_off_yes,void msg_video_mode_off_yes(void)
+0x001680B0,48,options.c,,msg_move_screen_yes,void msg_move_screen_yes(void)
+0x001680E0,72,options.c,,msg_move_screen_no,void msg_move_screen_no(void)
+0x00168128,5440,options.c,,options_loop,int options_loop(void)
+0x00169668,396,options.c,,options_close,int options_close(void)
+0x001697F8,44,options.c,,options_canclose,int options_canclose(void)
+0x00169828,44,options.c,,options_xyzaoffset,int options_xyzaoffset(void)
+0x00169858,472,options.c,,init_options,void init_options(TYPE_OPTIONS *loaded_options)
+0x00169A30,52,pad.c,,Enable_Buttons,void Enable_Buttons(int port)
+0x00169A68,56,pad.c,,Disable_Buttons,void Disable_Buttons(int port)
+0x00169AA0,52,pad.c,,Enable_Action_Button,void Enable_Action_Button(int port)
+0x00169AD8,56,pad.c,,Disable_Action_Button,void Disable_Action_Button(int port)
+0x00169B10,68,pad.c,,reset_onpress_buffer,void reset_onpress_buffer(void)
+0x00169B58,4780,pad.c,,PadCheck,"void PadCheck(PADDATA *p, int port, int slot)"
+0x0016AE08,164,pad.c,,PadInit,void PadInit(void)
+0x0016AEB0,452,pad.c,,clear_pad,void clear_pad(PADDATA *pad)
+0x0016B078,504,pad.c,,Check_Pad_Status,"int Check_Pad_Status(PADDATA *pad, int port, int slot)"
+0x0016B270,1328,pad.c,,Check_Pad_Type,"int Check_Pad_Type(PADDATA *p, int port, int slot)"
+0x0016B7A0,172,pad.c,,PadRead,"int PadRead(PADDATA *p, int port, int slot)"
+0x0016B850,152,palette.c,,create_palette,PALETTE *create_palette(void)
+0x0016B8E8,160,palette.c,,clear_palette,int clear_palette(PALETTE *palette)
+0x0016B988,1828,palette.c,,add_item_to_palette,"int add_item_to_palette(PALETTE *palette, char *nam, void *data_ptr)"
+0x0016C0B0,252,palette.c,,remove_item_from_palette,"int remove_item_from_palette(PALETTE *palette, int index)"
+0x0016C1B0,192,palette.c,,remove_data_from_palette,"int remove_data_from_palette(PALETTE *palette, void *pData)"
+0x0016C270,196,palette.c,,find_palette_item_by_name,"int find_palette_item_by_name(PALETTE *palette, char *name, int start_index)"
+0x0016C338,164,palette.c,,find_palette_item,"int find_palette_item(PALETTE *palette, void *pData)"
+0x0016C3E0,56,palette.c,,get_palette_nr_items,int get_palette_nr_items(PALETTE *palette)
+0x0016C418,80,palette.c,,get_palette_item_text,"char *get_palette_item_text(PALETTE *palette, int index_nr)"
+0x0016C468,80,palette.c,,get_palette_item_data,"void *get_palette_item_data(PALETTE *palette, int index_nr)"
+0x0016C4B8,176,palette.c,,change_palette_data,"void change_palette_data(PALETTE *palette, void *pOldData, void *pNewData)"
+0x0016C568,160,palette.c,,check_for_dupes,"int check_for_dupes(PALETTE *palette, void *data_ptr)"
+0x0016C608,244,palette.c,,Optimise_Video_Riff_Library,void Optimise_Video_Riff_Library(void)
+0x0016C700,220,palette.c,,Optimise_Video_Library,void Optimise_Video_Library(void)
+0x0016C7E0,236,palette.c,,add_item_list,"int add_item_list(ITEM_LIST *list, int item_nr)"
+0x0016C8D0,1136,palette.c,,Optimise_Riff,void Optimise_Riff(int riff_nr)
+0x0016CD40,424,palette.c,,Optimise_Instrument,void Optimise_Instrument(int instrument_nr)
+0x0016CEE8,204,palette.c,,Optimise_Sample,int Optimise_Sample(int nSample)
+0x0016CFB8,788,palette.c,,palette_optimise,void palette_optimise(void)
+0x0016D2D0,40,pointer.c,,remove_pointer,void remove_pointer(void)
+0x0016D2F8,36,pointer.c,,reenstate_pointer,void reenstate_pointer(void)
+0x0016D320,40,pointer.c,,disable_pointer,void disable_pointer(void)
+0x0016D348,36,pointer.c,,enable_pointer,void enable_pointer(void)
+0x0016D370,388,pointer.c,,BezierForm,"void BezierForm(int NumCtlPoints, POINT *p)"
+0x0016D4F8,784,pointer.c,,BezierCurve,"void BezierCurve(int NumCtlPoints, POINT *pt, double t)"
+0x0016D808,352,pointer.c,,Update_accel_curve,void Update_accel_curve(POINTER *pointer_pass)
+0x0016D968,100,pointer.c,,Draw_pointer,void Draw_pointer(void)
+0x0016D9D0,124,pointer.c,,pointer_auto_move_set,"void pointer_auto_move_set(int x, int y)"
+0x0016DA50,72,pointer.c,,pointer_auto_move_back,void pointer_auto_move_back(void)
+0x0016DA98,1004,pointer.c,,pointer_auto_move_process,void pointer_auto_move_process(void)
+0x0016DE88,1552,pointer.c,,update_pointer,void update_pointer(void)
+0x0016E498,104,pointer.c,,init_pointer,void init_pointer(void)
+0x0016E500,216,pointer.c,,init_pointer_gfx,void init_pointer_gfx(void)
+0x0016E5D8,96,pointer.c,,set_pointer_bounds,"void set_pointer_bounds(int min_x, int min_y, int max_x, int max_y)"
+0x0016E638,72,pointer.c,,set_pointer_bounds_to_default,void set_pointer_bounds_to_default(void)
+0x0016E680,52,qwerty.c,,keyboardactive,int keyboardactive(void)
+0x0016E6B8,52,qwerty.c,,qwerty_get_uppercase_button,BUTTON *qwerty_get_uppercase_button(void)
+0x0016E6F0,52,qwerty.c,,qwerty_get_special_button,BUTTON *qwerty_get_special_button(void)
+0x0016E728,52,qwerty.c,,qwerty_get_space_button,BUTTON *qwerty_get_space_button(void)
+0x0016E760,52,qwerty.c,,qwerty_get_accept_button,BUTTON *qwerty_get_accept_button(void)
+0x0016E798,404,qwerty.c,,qwerty_get_letter_button,BUTTON *qwerty_get_letter_button(int letter)
+0x0016E930,84,qwerty.c,,qwerty_slide_out,void qwerty_slide_out(void)
+0x0016E988,180,qwerty.c,,qwerty_set_text,void qwerty_set_text(char *set_text)
+0x0016EA40,168,qwerty.c,,qwerty_set_text2,"void qwerty_set_text2(char *set_text1, char *set_text2)"
+0x0016EAE8,44,qwerty.c,,qwerty_set_confirm_callback,void qwerty_set_confirm_callback(pQwertyFunc the_qwerty_confirm_callback)
+0x0016EB18,44,qwerty.c,,qwerty_set_confirm_callback2,void qwerty_set_confirm_callback2(pQwertyFunc2 the_qwerty_confirm_callback2)
+0x0016EB48,60,qwerty.c,,qwerty_set_max_chars,void qwerty_set_max_chars(int max_chars)
+0x0016EB88,88,qwerty.c,,qwerty_set_max_chars2,"void qwerty_set_max_chars2(int max_chars1, int max_chars2)"
+0x0016EBE0,44,qwerty.c,,qwerty_set_max_width,void qwerty_set_max_width(int max_width)
+0x0016EC10,1352,qwerty.c,static,QwertyClick,void QwertyClick(struct _BUTTON_ *btn)
+0x0016F158,44,qwerty.c,static,QwertyClickOff,void QwertyClickOff(BUTTON *btn)
+0x0016F188,736,qwerty.c,static,BuildConfirmSprite,void BuildConfirmSprite(void)
+0x0016F468,1176,qwerty.c,static,InitQwerty,void InitQwerty(void)
+0x0016F900,92,qwerty.c,,IsQwertyActive,int IsQwertyActive(void)
+0x0016F960,348,qwerty.c,static,DoDeleteAction,void DoDeleteAction(void)
+0x0016FAC0,3288,qwerty.c,,DoQwerty,void DoQwerty(void)
+0x00170798,544,qwerty.c,static,CloseQwerty,void CloseQwerty(void)
+0x001709B8,428,riff.c,,get_note_index,"int get_note_index(RIFF *riff, int offset, int key_nr, int use_length)"
+0x00170B68,332,riff.c,,get_max_note_length,"int get_max_note_length(RIFF *riff, int offset, int key)"
+0x00170CB8,464,riff.c,,get_max_note_length_back,"int get_max_note_length_back(RIFF *riff, int offset, int key)"
+0x00170E88,164,riff.c,,get_note_number,"int get_note_number(RIFF *riff, int offset, int key_nr, int use_length)"
+0x00170F30,80,riff.c,,get_riff_colour_index,int get_riff_colour_index(int riff_nr)
+0x00170F80,80,riff.c,,get_riff_category,int get_riff_category(int riff_nr)
+0x00170FD0,80,riff.c,,get_riff_nr_bars,int get_riff_nr_bars(int riff_nr)
+0x00171020,152,riff.c,,get_free_riff_nr,int get_free_riff_nr(void)
+0x001710B8,268,riff.c,,delete_riff,"void delete_riff(int riff_nr, int flag)"
+0x001711C8,128,riff.c,,RiffUsePtr,int RiffUsePtr(RIFF *riff)
+0x00171248,96,riff.c,,RiffUse,int RiffUse(int riff_nr)
+0x001712A8,40,riff.c,,RiffUnUse,"void RiffUnUse(int riff_nr, int flag)"
+0x001712D0,136,riff.c,,alloc_riff,RIFF *alloc_riff(int nr_notes)
+0x00171358,232,riff.c,,NewRiff,int NewRiff(void)
+0x00171440,360,riff.c,,resize_riff,"RIFF *resize_riff(RIFF *old_riff_ptr, int new_nr_notes, int *result)"
+0x001715A8,284,riff.c,,calculate_riff_nr_bars,int calculate_riff_nr_bars(RIFF *riff)
+0x001716C8,1140,riff.c,,add_note_to_riff,"int add_note_to_riff(int offset, int note_nr)"
+0x00171B40,372,riff.c,,delete_note_from_stored_riff,"int delete_note_from_stored_riff(int riff_nr, int o)"
+0x00171CB8,368,riff.c,,delete_note_from_riff,"int delete_note_from_riff(int offset, int key_nr, int use_length)"
+0x00171E28,196,riff.c,,RiffClearAll,void RiffClearAll(void)
+0x00171EF0,448,riff.c,,riff_to_work_buffer,int riff_to_work_buffer(int riff_nr)
+0x001720B0,44,riff.c,,abort_work_buffer,int abort_work_buffer(void)
+0x001720E0,1040,riff.c,,work_buffer_to_riff,"int work_buffer_to_riff(int riffnr, int new_riff)"
+0x001724F0,152,riff.c,,init_riff,void init_riff(void)
+0x00172588,724,riff.c,,CloneRiff,int CloneRiff(int existing_riff_nr)
+0x00172860,244,riff.c,,ReColourRiff,void ReColourRiff(int riff_nr)
+0x00172958,48,riffedit.c,,get_keyboard_grid,GRID *get_keyboard_grid(void)
+0x00172988,48,riffedit.c,,get_riff_grid,GRID *get_riff_grid(void)
+0x001729B8,216,riffedit.c,,get_riff_zoom_multiplier,int get_riff_zoom_multiplier(int riff_zoom)
+0x00172A90,968,riffedit.c,,get_smallest_zoom,int get_smallest_zoom(RIFF *pRiff)
+0x00172E58,500,riffedit.c,,create_fast_index,void create_fast_index(void)
+0x00173050,1024,riffedit.c,,keyboard_get_data,"void keyboard_get_data(int key_nr, int offset, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x00173450,404,riffedit.c,,exit_riffedit,void exit_riffedit(void)
+0x001735E8,1704,riffedit.c,,play_preview_sample,"void play_preview_sample(int key_nr, int instrument_nr)"
+0x00173C90,56,riffedit.c,,stop_preview_sample,void stop_preview_sample(void)
+0x00173CC8,96,riffedit.c,,noteoff_preview_sample,void noteoff_preview_sample(void)
+0x00173D28,772,riffedit.c,,process_selection,void process_selection(GRID *grid)
+0x00174030,128,riffedit.c,,riffedit_loop,int riffedit_loop(void)
+0x001740B0,172,riffedit.c,,riff_edit_accept_changes,void riff_edit_accept_changes(void)
+0x00174160,120,riffedit.c,,riff_edit_reject_changes,void riff_edit_reject_changes(void)
+0x001741D8,504,riffedit.c,,delete_the_fuckin_note,"void delete_the_fuckin_note(int row, int column, int note_nr)"
+0x001743D0,372,riffedit.c,static,ScrollAndSync,"void ScrollAndSync(int x, int y)"
+0x00174548,8656,riffedit.c,,riffedit_normal,int riffedit_normal(void)
+0x00176718,44,riffedit.c,,riff_init_draw,void riff_init_draw(struct _grid_ *grid)
+0x00176748,2876,riffedit.c,,riff_get_data,"void riff_get_data(int cell_x, int cell_y, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x00177288,1668,riffedit.c,,draw_riff_copy_buffer,void draw_riff_copy_buffer(void)
+0x00177910,64,riffedit.c,,riff_render_data,void riff_render_data(struct _grid_ *grid)
+0x00177950,88,riffedit.c,,riffedit_rename_confirmed,void riffedit_rename_confirmed(char *the_text)
+0x001779A8,104,riffedit.c,,riffedit_rename,void riffedit_rename(BUTTON *btn)
+0x00177A10,80,riffedit.c,,riffedit_show_riff_name,void riffedit_show_riff_name(void)
+0x00177A60,2204,riffedit.c,,prime_riffedit,"int prime_riffedit(int riff_nr, int max_riff_length, int row, int column)"
+0x00178300,316,riffedit.c,,bar_count_add_string,"void bar_count_add_string(int x, int y, char *s)"
+0x00178440,40,riffedit.c,,bar_count_reset_strings,void bar_count_reset_strings(struct _grid_ *grid)
+0x00178468,236,riffedit.c,,bar_count_render_strings,void bar_count_render_strings(struct _grid_ *grid)
+0x00178558,404,riffedit.c,,bar_count_numbers,"void bar_count_numbers(int cell_x, int cell_y, int cell_w, int cell_h, int physical_x, int physical_y, int sprite, struct _grid_ *grid)"
+0x001786F0,244,riffedit.c,,octave_count_add_string,"void octave_count_add_string(int x, int y, char *s)"
+0x001787E8,40,riffedit.c,,octave_count_reset_strings,void octave_count_reset_strings(struct _grid_ *grid)
+0x00178810,240,riffedit.c,,octave_count_render_strings,void octave_count_render_strings(struct _grid_ *grid)
+0x00178900,288,riffedit.c,,octave_count_numbers,"void octave_count_numbers(int cell_x, int cell_y, int cell_w, int cell_h, int physical_x, int physical_y, int sprite, struct _grid_ *grid)"
+0x00178A20,352,riffedit.c,,octave_count_set_colours,void octave_count_set_colours(GRID *grid)
+0x00178B80,196,riffedit.c,,instrument_library_click_action,"void instrument_library_click_action(char *fullpath, char *name, int index)"
+0x00178C48,212,riffedit.c,,instrument_library_click_accept,"void instrument_library_click_accept(char *fullpath, char *name, int index)"
+0x00178D20,156,riffedit.c,,instrument_palette_click_action,"void instrument_palette_click_action(char *name, PALETTE *palette, int palette_index)"
+0x00178DC0,216,riffedit.c,,instrument_palette_click_accept,"void instrument_palette_click_accept(char *name, PALETTE *palette, int palette_index)"
+0x00178E98,988,riffedit.c,,instrument_palette_delete_ok,void instrument_palette_delete_ok(void)
+0x00179278,208,riffedit.c,,instrument_palette_delete,"void instrument_palette_delete(char *name, PALETTE *palette, int palette_index)"
+0x00179348,60,riffedit.c,,riffedit_mode_init,int riffedit_mode_init(void)
+0x00179388,324,riffedit.c,,riffedit_close,int riffedit_close(void)
+0x001794D0,72,riffedit.c,,riffedit_can_close,int riffedit_can_close(void)
+0x00179518,396,riffedit.c,,riffedit_xyzaoffset,"int riffedit_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x001796A8,36,riffedit.c,,buffer_increment_note_instance,void buffer_increment_note_instance(int item_nr)
+0x001796D0,36,riffedit.c,,buffer_decrement_note_instance,void buffer_decrement_note_instance(int item_nr)
+0x001796F8,380,riffedit.c,,undo_redo_resize_note,"int undo_redo_resize_note(int a, int b, int c, int d, int e, int f)"
+0x00179878,216,riffedit.c,,undo_redo_UseNoteAsDefault,"int undo_redo_UseNoteAsDefault(int a, int b, int c, int d, int e, int f)"
+0x00179950,576,riffedit.c,,undo_redo_SetNoteToDefault,"int undo_redo_SetNoteToDefault(int a, int b, int c, int d, int e, int f)"
+0x00179B90,248,riffedit.c,,undo_redo_delete_riff_area,"int undo_redo_delete_riff_area(int a, int b, int c, int d, int e, int f)"
+0x00179C88,1172,riffedit.c,,delete_area_riff,"void delete_area_riff(int row_start, int row_end, int column_start, int column_end, int paste_undo)"
+0x0017A120,824,riffedit.c,,copy_area_riff,"void copy_area_riff(int row_start, int row_end, int column_start, int column_end)"
+0x0017A458,972,riffedit.c,,paste_area_riff,"void paste_area_riff(int col, int row)"
+0x0017A828,1628,riffedit.c,,doughnut_instrument_action,void doughnut_instrument_action(int action_nr)
+0x0017AE88,944,riffedit.c,,doughnut_area_action,void doughnut_area_action(int action_nr)
+0x0017B238,2188,riffedit.c,,doughnut_action,void doughnut_action(int action_nr)
+0x0017BAC8,1684,riffedit.c,,riffedit_init,void riffedit_init(void)
+0x0017C160,492,riffedit.c,,startrealtimerecord,void startrealtimerecord(void)
+0x0017C350,132,riffedit.c,,record_position,"void record_position(int *row, int *column)"
+0x0017C3D8,676,riffedit.c,,record_stop,void record_stop(void)
+0x0017C680,288,riffedit.c,,record_startnote,void record_startnote(void)
+0x0017C7A0,2028,riffedit.c,,riffedit_record,int riffedit_record(void)
+0x0017CF90,240,riffedit.c,,render_riff_grids,void render_riff_grids(void)
+0x0017D080,1460,riffedit.c,static,OnZoomClick,void OnZoomClick(BUTTON *pBtn)
+0x0017D638,36,sampedit.c,static,PF_Null,void PF_Null(eSliderFuncParam i)
+0x0017D660,60,sampedit.c,,doingbigbutton,int doingbigbutton(void)
+0x0017D6A0,256,sampedit.c,,getsliderdata,"void getsliderdata(int whichone, SLIDERDATA *sd)"
+0x0017D7A0,52,sampedit.c,,get_zoom_button,BUTTON *get_zoom_button(void)
+0x0017D7D8,52,sampedit.c,,get_loop_button,BUTTON *get_loop_button(void)
+0x0017D810,52,sampedit.c,,get_semaximize_button,BUTTON *get_semaximize_button(void)
+0x0017D848,52,sampedit.c,,get_tool_button,BUTTON *get_tool_button(void)
+0x0017D880,364,sampedit.c,static,SampSliderUR,"int SampSliderUR(int a, int b, int c, int d, int e, int f)"
+0x0017D9F0,628,sampedit.c,static,InitSliders,void InitSliders(void)
+0x0017DC68,340,sampedit.c,static,Show1Slider,"void Show1Slider(int nWhichSlider, char *pText)"
+0x0017DDC0,844,sampedit.c,static,PF_NSliders,void PF_NSliders(eSliderFuncParam nType)
+0x0017E110,172,sampedit.c,static,PF_ReSample,void PF_ReSample(eSliderFuncParam nType)
+0x0017E1C0,48,sampedit.c,static,SliderCB0,void SliderCB0(int nValue)
+0x0017E1F0,48,sampedit.c,static,SliderCB1,void SliderCB1(int nValue)
+0x0017E220,48,sampedit.c,static,SliderCB2,void SliderCB2(int nValue)
+0x0017E250,148,sampedit.c,static,SampleUR_UnUseSampMem,"int SampleUR_UnUseSampMem(int a, int b, int c, int d, int e, int f)"
+0x0017E2E8,80,sampedit.c,static,SampleUR_UseSampMem,"int SampleUR_UseSampMem(int a, int b, int c, int d, int e, int f)"
+0x0017E338,204,sampedit.c,static,PutSampleIntoInst,"void PutSampleIntoInst(int nOldSamp, int nNewSamp)"
+0x0017E408,720,sampedit.c,static,SampleUR,"int SampleUR(int a, int b, int c, int d, int e, int f)"
+0x0017E6D8,4148,sampedit.c,static,CurToolClick,void CurToolClick(BUTTON *pButton)
+0x0017F710,1576,sampedit.c,static,HideEffectIcons,void HideEffectIcons(int nFunc)
+0x0017FD38,400,sampedit.c,static,ShowEffectIcons,void ShowEffectIcons(void)
+0x0017FEC8,108,sampedit.c,static,ResetLoopIcon,void ResetLoopIcon(void)
+0x0017FF38,156,sampedit.c,static,get_sample_edit_button_index,int get_sample_edit_button_index(struct _BUTTON_ *btn)
+0x0017FFD8,604,sampedit.c,static,GetSliderX,int GetSliderX(int nIdx)
+0x00180238,224,sampedit.c,static,GetSliderColour,"unsigned int GetSliderColour(int nIdx, int nAlpha)"
+0x00180318,176,sampedit.c,static,GetSliderZ,unsigned int GetSliderZ(int nIdx)
+0x001803C8,660,sampedit.c,static,PushSampleState,void PushSampleState(void)
+0x00180660,520,sampedit.c,static,PopSampleState,void PopSampleState(void)
+0x00180868,824,sampedit.c,static,marker_edit_button_click,void marker_edit_button_click(struct _BUTTON_ *btn)
+0x00180BA0,124,sampedit.c,static,ConvSliderToSampSpace,int ConvSliderToSampSpace(long nSliderX)
+0x00180C20,124,sampedit.c,static,ConvSampToSliderSpace,int ConvSampToSliderSpace(long nSampPos)
+0x00180CA0,84,sampedit.c,,SampEditPreviewStop,void SampEditPreviewStop(void)
+0x00180CF8,116,sampedit.c,,SampEditPreviewPlay,"void SampEditPreviewPlay(int nColumn, int bUseMarkers)"
+0x00180D70,872,sampedit.c,static,SampRecordEvent,void SampRecordEvent(void)
+0x001810D8,172,sampedit.c,static,SampUSBClick,void SampUSBClick(BUTTON *pButton)
+0x00181188,124,sampedit.c,static,SampUSBClose,void SampUSBClose(void)
+0x00181208,280,sampedit.c,static,SampMemInit,int SampMemInit(void)
+0x00181320,76,sampedit.c,static,SampMemClose,void SampMemClose(void)
+0x00181370,280,sampedit.c,static,SampCallback,"void SampCallback(short *pData, int nSize)"
+0x00181488,2252,sampedit.c,static,sample_edit_button_click,void sample_edit_button_click(struct _BUTTON_ *btn)
+0x00181D58,92,sampedit.c,static,SampEditButtonRelease,void SampEditButtonRelease(BUTTON *pBtn)
+0x00181DB8,68,sampedit.c,static,SampFXApply,void SampFXApply(void)
+0x00181E00,60,sampedit.c,static,SampFXCancel,void SampFXCancel(void)
+0x00181E40,2732,sampedit.c,static,process_sample_edit_buttons,void process_sample_edit_buttons(void)
+0x001828F0,52,sampedit.c,,movingsliders,int movingsliders(void)
+0x00182928,2072,sampedit.c,static,process_sample_edit_pad,void process_sample_edit_pad(void)
+0x00183140,388,sampedit.c,static,DrawSampleText,void DrawSampleText(void)
+0x001832C8,716,sampedit.c,,sampedit_loop,int sampedit_loop(void)
+0x00183598,212,sampedit.c,,sample_edit_initialise,"void sample_edit_initialise(int x, int y, int w, int h)"
+0x00183670,200,sampedit.c,,sample_edit_get_sample,void sample_edit_get_sample(int nSampNum)
+0x00183738,200,sampedit.c,,sample_edit_update_line_list,void sample_edit_update_line_list(void)
+0x00183800,372,sampedit.c,static,sample_edit_reset,"void sample_edit_reset(int bResetSliders, int bUR)"
+0x00183978,80,sampedit.c,,sample_edit_reset_ur_markers,void sample_edit_reset_ur_markers(void)
+0x001839C8,2460,sampedit.c,,sampedit_init,int sampedit_init(void)
+0x00184368,1000,sampedit.c,,sampedit_close,int sampedit_close(void)
+0x00184750,1252,sampedit.c,,sampedit_bot_offs,"int sampedit_bot_offs(int x, int y, int z, unsigned char alpha)"
+0x00184C38,64,sampedit.c,,sampedit_top_offs,"int sampedit_top_offs(int x, int y, int z, unsigned char alpha)"
+0x00184C78,104,sampedit.c,,sampedit_can_close,int sampedit_can_close(void)
+0x00184CE0,504,sampedit.c,,sampedit_has_changed,int sampedit_has_changed(void)
+0x00184ED8,152,sample.c,,get_free_sample_nr,int get_free_sample_nr(void)
+0x00184F70,136,sample.c,,new_sample,int new_sample(void)
+0x00184FF8,124,sample.c,,free_sample,void free_sample(int sample_nr)
+0x00185078,160,sample.c,,use_sample,int use_sample(int sample_nr)
+0x00185118,48,sample.c,,unuse_sample,int unuse_sample(int sample_nr)
+0x00185148,204,sample.c,,FindText,"char *FindText(char *bin, char *text, int max)"
+0x00185218,192,sample.c,,update_sample_locations,void update_sample_locations(void)
+0x001852D8,80,sample.c,,init_samples,void init_samples(void)
+0x00185328,2512,sample.c,,load_sample,int load_sample(char *filename)
+0x00185CF8,212,sample.c,,sample_clear_all,void sample_clear_all(void)
+0x00185DD0,352,sample.c,,hermite3,"float hermite3(float x, float y0, float y1, float y2, float y3)"
+0x00185F30,104,sample.c,,linear,"float linear(float frac_pos, float xm1, float x0, float x1, float x2)"
+0x00185F98,576,sample.c,,resample,"int resample(short *src, short *dest, int nr, int sr_from, int sr_to)"
+0x001861D8,400,sample.c,,upsample,"int upsample(short *source, short *dest, int sourceSize, int sourceFreq, int destFreq)"
+0x00186368,496,sample.c,,downsample,"int downsample(short *source, short *dest, int sourceSize, int sourceFreq, int destFreq)"
+0x00186558,284,sample.c,,SE_trim_sample,"short *SE_trim_sample(SE_RETURN *se_return, short *sample_data, int start, int end)"
+0x00186678,392,sample.c,,SE_delete_from_sample,"short *SE_delete_from_sample(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end)"
+0x00186800,560,sample.c,,SE_normalise,"short *SE_normalise(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end)"
+0x00186A30,588,sample.c,,SE_dc_offset,"short *SE_dc_offset(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end)"
+0x00186C80,428,sample.c,,SE_volume,"short *SE_volume(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int volume)"
+0x00186E30,1008,sample.c,,SE_compress,"short *SE_compress(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int threshold, int ratio)"
+0x00187220,1720,sample.c,,SE_low_pass_filter,"short *SE_low_pass_filter(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int freq, int sampleRate, int resonanceWidth)"
+0x001878D8,1404,sample.c,,SE_high_pass_filter,"short *SE_high_pass_filter(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int freq, int sampleRate, int resonanceWidth)"
+0x00187E58,812,sample.c,,SE_band_pass_filter,"short *SE_band_pass_filter(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int freq, int sampleRate, int bandWidth)"
+0x00188188,408,sample.c,,SE_reverse,"short *SE_reverse(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end)"
+0x00188320,252,sample.c,,SE_resample,"short *SE_resample(SE_RETURN *se_return, short *sample_data, int sample_size, int current_sample_rate, int new_sample_rate)"
+0x00188420,1004,sample.c,,SE_timestretch,"short *SE_timestretch(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int percent)"
+0x00188810,524,sample.c,,SE_mix,"short *SE_mix(SE_RETURN *se_return, short *sample_data, int sample_size, int start, short *mix_sample, int mix_length, int original, int copy)"
+0x00188A20,1840,sample.c,,SE_reverb,"short *SE_reverb(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int reverb_size, int wet_ratio)"
+0x00189150,1040,sample.c,,SE_delay,"short *SE_delay(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int sample_rate, int delay_time, int wet_ratio_percent)"
+0x00189560,1100,sample.c,,SE_chorus,"short *SE_chorus(SE_RETURN *se_return, short *sample_data, int sample_size, int start, int end, int sample_rate, int wet_ratio_percent, int lfo_depth, int lfo_time)"
+0x001899B0,52,sampleariff.c,,get_sample_rate_button,BUTTON *get_sample_rate_button(void)
+0x001899E8,52,sampleariff.c,,get_maximize_button,BUTTON *get_maximize_button(void)
+0x00189A20,608,sampleariff.c,,samplea_change_sample_rate,"void samplea_change_sample_rate(int sampling_rate, int riff_nr)"
+0x00189C80,220,sampleariff.c,,undo_redo_huma_start_end,"int undo_redo_huma_start_end(int a, int b, int c, int d, int e, int f)"
+0x00189D60,116,sampleariff.c,,undo_redo_huma_normalize_destroy,int undo_redo_huma_normalize_destroy(void)
+0x00189DD8,492,sampleariff.c,,undo_redo_huma_normalize,"int undo_redo_huma_normalize(int a, int b, int c, int d, int e, int f)"
+0x00189FC8,312,sampleariff.c,,undo_redo_huma_change_sample_rate,"int undo_redo_huma_change_sample_rate(int a, int b, int c, int d, int e, int f)"
+0x0018A100,556,sampleariff.c,,sample_a_riff_loop,int sample_a_riff_loop(void)
+0x0018A330,220,sampleariff.c,,sampler_vol_slider_callback,void sampler_vol_slider_callback(int value)
+0x0018A410,224,sampleariff.c,,sampler_pitch_slider_callback,void sampler_pitch_slider_callback(int value)
+0x0018A4F0,1092,sampleariff.c,,sample_a_riff_init,void sample_a_riff_init(struct _BUTTON_ *btn)
+0x0018A938,660,sampleariff.c,,sample_a_riff_close,int sample_a_riff_close(void)
+0x0018ABD0,44,sampleariff.c,,sample_a_riff_can_close,int sample_a_riff_can_close(void)
+0x0018AC00,432,sampleariff.c,,sample_a_riff_xyzaoffset,"int sample_a_riff_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x0018ADB0,1740,sampleariff.c,,samplea_process_buttons,void samplea_process_buttons(void)
+0x0018B480,484,sampleariff.c,,samplea_render_specific,"void samplea_render_specific(int x_offset, int y_offset, int z_offset)"
+0x0018B668,688,sampleariff.c,,sampler_alpha_out_buttons,void sampler_alpha_out_buttons(void)
+0x0018B918,148,sampleariff.c,,samplea_start_end_markers_pulse,int samplea_start_end_markers_pulse(void)
+0x0018B9B0,612,sampleariff.c,,samplea_start_end_markers_init,void samplea_start_end_markers_init(void)
+0x0018BC18,3552,sampleariff.c,,samplea_start_end_markers_render,"void samplea_start_end_markers_render(int x, int y)"
+0x0018C9F8,1132,sampleariff.c,,samplea_start_end_markers_move,void samplea_start_end_markers_move(void)
+0x0018CE68,196,sampleariff.c,,samplea_start_end_markers_destroy,void samplea_start_end_markers_destroy(void)
+0x0018CF30,1848,sampledraw.c,,update_line_list,"int update_line_list(short *address, int start_range, int end_range, sampdraw_t *pSampDraw)"
+0x0018D668,84,sampledraw.c,,draw_sample_data,int draw_sample_data(sampdraw_t *pSampDraw)
+0x0018D6C0,488,sampledraw.c,,initialise_sample_draw,"sampdraw_t *initialise_sample_draw(int x, int y, int width, int height, unsigned int nZ, int r, int g, int b)"
+0x0018D8A8,480,sampledraw.c,,sample_draw_select_region,"void sample_draw_select_region(PACKET_SPRITE *pSpr, sampdraw_t *pSampDraw)"
+0x0018DA88,104,sampledraw.c,,destroy_sample_draw,void destroy_sample_draw(sampdraw_t **ppSampDraw)
+0x0018DAF0,88,sampler.c,,WaitForTransferComplete,void WaitForTransferComplete(void)
+0x0018DB48,224,sampler.c,,SS_comms_send_data,"void SS_comms_send_data(unsigned int *data, int length, int wait_for_completion)"
+0x0018DC28,148,sampler.c,,SS_process_comms_data,void SS_process_comms_data(int command)
+0x0018DCC0,184,sampler.c,,sampler_is_attached,int sampler_is_attached(void)
+0x0018DD78,180,sampler.c,,sampler_start_sample,void sampler_start_sample(int ee_addr)
+0x0018DE30,120,sampler.c,,sampler_close_sampler,void sampler_close_sampler(void)
+0x0018DEA8,140,samplerifffunc.c,,get_new_size,"int get_new_size(int current_size, int from_rate, int to_rate)"
+0x0018DF38,404,samplerifffunc.c,,convert_sample_rate,"int convert_sample_rate(short *source_sample, short *dest_sample, int nr_samples, int sample_rate_from, int sample_rate_to)"
+0x0018E0D0,2148,samplerifffunc.c,,sample_a_riff_process,"int sample_a_riff_process(char *name, short *pcm_data, int samplerate, int start, int end, int volume, int pitch, int loop, int effect_nr)"
+0x0018E938,352,samplerifffunc.c,,undo_sample_a_riff_process,int undo_sample_a_riff_process(int riff_nr)
+0x0018EA98,1532,samplerifffunc.c,,play_sample_data,"int play_sample_data(short *sample_address, int start, int end, int sample_rate, int volume, int pitch, int effect_nr)"
+0x0018F098,32,samplerifffunc.c,,init_c_tone,void init_c_tone(void)
+0x0018F0B8,56,samplerifffunc.c,,start_c_tone,void start_c_tone(int usb_or_cd)
+0x0018F0F0,52,samplerifffunc.c,,stop_c_tone,void stop_c_tone(int usb_or_cd)
+0x0018F128,36,samplerifffunc.c,,destroy_c_tone,void destroy_c_tone(int usb_or_cd)
+0x0018F150,816,scaler.c,,riff_grids_setpos,void riff_grids_setpos(void)
+0x0018F480,1832,scaler.c,,track_grids_setpos,void track_grids_setpos(void)
+0x0018FBA8,788,scaler.c,,resize_grid,"void resize_grid(GRID *grid, int default_cell_width, int default_cell_height)"
+0x0018FEC0,364,scaler.c,,riff_grids_resize,void riff_grids_resize(void)
+0x00190030,472,scaler.c,,track_grids_resize,void track_grids_resize(void)
+0x00190208,56,scaler.c,,adjust_riff_grids,void adjust_riff_grids(void)
+0x00190240,56,scaler.c,,adjust_track_grids,void adjust_track_grids(void)
+0x00190278,56,scaler.c,,adjustgrids,void adjustgrids(void)
+0x001902B0,372,scaler.c,,scaler_loop,int scaler_loop(void)
+0x00190428,64,scaler.c,,scaler_close,int scaler_close(void)
+0x00190468,44,scaler.c,,scaler_can_close,int scaler_can_close(void)
+0x00190498,124,scaler.c,,scaler_xyzaoffset,"int scaler_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x00190518,284,scaler.c,,scaler_init,void scaler_init(BUTTON *btn)
+0x00190638,116,screen.c,,InitDrawImage,void InitDrawImage(void)
+0x001906B0,272,screen.c,,ClearVRAM,void ClearVRAM(void)
+0x001907C0,156,screen.c,,InitGraphics,void InitGraphics(char mode)
+0x00190860,120,screen.c,,ScreenSetDoClear,void ScreenSetDoClear(int bDoClear)
+0x001908D8,88,screen.c,,GetDrawNormalFrame,sceGsFrame *GetDrawNormalFrame(int iCtx)
+0x00190930,128,screen.c,,ResetDisplayDelta,void ResetDisplayDelta(void)
+0x001909B0,448,screen.c,,SetAlphaBlend,void SetAlphaBlend(int pixel)
+0x00190B70,696,screen.c,,FeedBackRect,"void FeedBackRect(int addr, int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b, int u0, int v0, int u1, int v1, int Zval, int a0, int a1)"
+0x00190E28,280,screen.c,,SetGsRegister,"void SetGsRegister(u_long gsregister, u_long value)"
+0x00190F40,40,screen.c,,ClearHalfFrameForFX,void ClearHalfFrameForFX(void)
+0x00190F68,92,screen.c,static,PushScreenForFX,void PushScreenForFX(void)
+0x00190FC8,284,screen.c,,PushVRAMForFMV,void PushVRAMForFMV(void)
+0x001910E8,276,screen.c,,PopVRAMForFMV,void PopVRAMForFMV(void)
+0x00191200,256,screen.c,,FullScreenDetails,void FullScreenDetails(void)
+0x00191300,952,screen.c,static,SetDrawEnv,void SetDrawEnv(void)
+0x001916B8,240,screen.c,,FrameBegin,void FrameBegin(void)
+0x001917A8,436,screen.c,,FrameEnd,void FrameEnd(void)
+0x00191960,248,screen.c,,SetScissor,"void SetScissor(int x1, int y1, int x2, int y2)"
+0x00191A58,48,screen.c,static,GrabVRAM,int GrabVRAM(char *pFileName)
+0x00191A88,48,screen.c,static,GrabPreviewWindow,int GrabPreviewWindow(char *pFileName)
+0x00191AB8,48,screen.c,static,GrabZBUF,int GrabZBUF(char *pFileName)
+0x00191AE8,104,slider.c,,slider_button,"BUTTON *slider_button(int id, int whichone)"
+0x00191B50,228,slider.c,,slider_button_delay,int slider_button_delay(void)
+0x00191C38,396,slider.c,,update_slider_blob,"void update_slider_blob(int id, int x, int y)"
+0x00191DC8,1528,slider.c,,update_slider_blob_from_value,void update_slider_blob_from_value(int id)
+0x001923C0,792,slider.c,,set_slider_pos,"void set_slider_pos(int id, int x1, int y1, int x2, int y2)"
+0x001926D8,240,slider.c,,set_slider_min_max_value,"void set_slider_min_max_value(int id, int min, int max, int value)"
+0x001927C8,160,slider.c,,set_slider_value,"void set_slider_value(int id, int value)"
+0x00192868,420,slider.c,,set_slider_default,"void set_slider_default(int id, int defaultvalue)"
+0x00192A10,152,slider.c,,get_slider_value,int get_slider_value(int id)
+0x00192AA8,152,slider.c,,get_slider_locked,int get_slider_locked(int id)
+0x00192B40,408,slider.c,,set_slider_enabledyn,"void set_slider_enabledyn(int id, int enabledyn)"
+0x00192CD8,404,slider.c,,set_slider_visibleyn,"void set_slider_visibleyn(int id, int visibleyn)"
+0x00192E70,160,slider.c,,unlock_slider,void unlock_slider(int id)
+0x00192F10,224,slider.c,,check_to_unlock_sliders,void check_to_unlock_sliders(void)
+0x00192FF0,564,slider.c,,print_slider_value,void print_slider_value(int id)
+0x00193228,6124,slider.c,,process_slider,void process_slider(int id)
+0x00194A18,104,slider.c,,process_sliders,void process_sliders(void)
+0x00194A80,484,slider.c,,destroy_slider,void destroy_slider(int *id)
+0x00194C68,1664,slider.c,,create_slider,"int create_slider(int x1, int y1, int x2, int y2, int z, int orientation, int min, int max, int defaultvalue, void (*valuecallback)(), int icondec, int ttdec, int iconinc, int ttinc, int iconblob, int ttblob, int flags)"
+0x001952E8,64,slider.c,,init_slider,void init_slider(void)
+0x00195328,68,song.c,,song_track_mute,void song_track_mute(int track_nr)
+0x00195370,64,song.c,,song_track_unmute,void song_track_unmute(int track_nr)
+0x001953B0,76,song.c,,get_song_track_mute_status,int get_song_track_mute_status(int track_nr)
+0x00195400,188,song.c,,init_song,void init_song(void)
+0x001954C0,128,song.c,,toggle_bookmark,int toggle_bookmark(int offset)
+0x00195540,144,song.c,,get_next_bookmark,int get_next_bookmark(int offset)
+0x001955D0,964,song.c,,set_label,"char *set_label(int offset, char *text)"
+0x00195998,144,song.c,,clear_label,void clear_label(int offset)
+0x00195A28,216,song.c,,first_song_riff,int first_song_riff(void)
+0x00195B00,1036,song.c,,paste_riff_in_track,"int paste_riff_in_track(int riff_nr, int offset, int track_nr)"
+0x00195F10,688,song.c,,paste_riff_in_track_fast_as_f__k,"int paste_riff_in_track_fast_as_f__k(int riff_nr, int offset, int track_nr)"
+0x001961C0,652,song.c,,delete_riff_from_track,"int delete_riff_from_track(int offset, int track_nr)"
+0x00196450,96,song.c,,get_song_info,"int get_song_info(int offset, int track_nr)"
+0x001964B0,1248,song.c,,get_last_song_pos,"int get_last_song_pos(char song, char video, char volbpm)"
+0x00196990,680,song.c,,song_clear_all,void song_clear_all(void)
+0x00196C38,256,song.c,,reset_song_name,void reset_song_name(void)
+0x00196D38,1060,song.c,,wipe_entire_song,void wipe_entire_song(void)
+0x00197160,660,song.c,,get_max_riff_length,"int get_max_riff_length(int row, int column)"
+0x001973F8,248,song.c,,RiffUsed,int RiffUsed(int riff_nr)
+0x001974F0,508,song.c,,InstrumentUsed,int InstrumentUsed(int instrument_nr)
+0x001976F0,192,song.c,,SampleUsed,int SampleUsed(int sample_nr)
+0x001977B0,144,song.c,,song_replace_riff_nr,"void song_replace_riff_nr(int old_riff_nr, int new_riff_nr)"
+0x00197840,168,song.c,,song_any_data,int song_any_data(void)
+0x001978E8,132,song.c,,update_song_data,void update_song_data(int riff_nr)
+0x00197970,72,djsound.c,,dj_set_song_info,"void dj_set_song_info(int song_nr, int start_track, int end_track, char *song_name)"
+0x001979B8,268,djsound.c,,dj_initialise_sound,void dj_initialise_sound(char *song_name)
+0x00197AC8,152,djsound.c,,dj_close_sound,void dj_close_sound(void)
+0x00197B60,252,djsound.c,,dj_set_deck_song,"void dj_set_deck_song(int deck_nr, int song_nr)"
+0x00197C60,268,djsound.c,,dj_set_deck_mute,"void dj_set_deck_mute(int deck_nr, int mute)"
+0x00197D70,8,djsound.c,,dj_get_nr_song_names,int dj_get_nr_song_names(void)
+0x00197D78,8,djsound.c,,dj_set_nr_song_names,void dj_set_nr_song_names(int nr_songs)
+0x00197D80,24,djsound.c,,dj_get_song_name,char *dj_get_song_name(int song_nr)
+0x00197D98,8,djsound.c,,dj_set_deck_levels,"void dj_set_deck_levels(int deck_nr, int vol_level, int lopass_level, int chorus_level)"
+0x00197DA0,2008,djsound.c,,dj_set_deck_level,"void dj_set_deck_level(int level_nr, int deck_nr, int level)"
+0x00198578,24,soundfx.c,,printfixed,void printfixed(FIX x)
+0x00198590,92,soundfx.c,,initialise_low_pass,int initialise_low_pass(SOUND_FX *sound_fx)
+0x001985F0,96,soundfx.c,,checkproduct,"void checkproduct(float a, float b)"
+0x00198650,1148,soundfx.c,,process_low_pass,"int process_low_pass(SOUND_FX *sound_fx, int nr_samples)"
+0x00198AD0,180,soundfx.c,,initdelays,void initdelays(void)
+0x00198B88,100,soundfx.c,,process_allpass,"int process_allpass(SOUND_FX *sound_fx, int nr_samples)"
+0x00198BF0,940,soundfx.c,,process_chorus,"int process_chorus(SOUND_FX *sound_fx, int nr_samples)"
+0x00198FA0,164,soundfx.c,,init_chorus,void init_chorus(SOUND_FX *sound_fx)
+0x00199048,100,soundfx.c,,init_delay,void init_delay(SOUND_FX *sound_fx)
+0x001990B0,780,soundfx.c,,process_delay,"int process_delay(SOUND_FX *sound_fx, int nr_samples)"
+0x001993C0,240,soundfx.c,,process_fx_chain,void process_fx_chain(int nr_samples)
+0x001994B0,224,soundfx.c,,initialise_dj_mixer_fx,void initialise_dj_mixer_fx(void)
+0x00199590,112,soundfx.c,,process_fx_chain_dj_mixer,void process_fx_chain_dj_mixer(int nr_samples)
+0x00199600,300,soundfx.c,,set_process_chain,"void set_process_chain(int chain_nr, short *input, short *output, int (*process)(), float *params, int nrparams, int output_level)"
+0x00199730,260,soundfx.c,,clear_comb_filters,void clear_comb_filters(void)
+0x00199838,92,soundfx.c,,clear_fx_buffers,void clear_fx_buffers(int nr_samples)
+0x00199898,512,soundfx.c,,initialise_normal_mixer_fx,void initialise_normal_mixer_fx(void)
+0x00199A98,312,soundfx.c,,initialise_fx,void initialise_fx(void)
+0x00199BD0,24,soundfx.c,,allpass,"float allpass(float sample, float *allpassmem, float gain)"
+0x00199BE8,76,soundfx.c,,comb,"float comb(float sample, float *buf, float gain, int *step, float delay)"
+0x00199C38,1200,soundfx.c,,process_reverb,"int process_reverb(SOUND_FX *sound_fx, int nr_samples)"
+0x0019A0E8,28,soundfx.c,,float2fix,FIX float2fix(float x)
+0x0019A108,8,soundfx.c,,fix2int,int fix2int(FIX x)
+0x0019A110,32,soundfx.c,,short2fix,FIX short2fix(short x)
+0x0019A130,24,soundfx.c,,fix2float,float fix2float(FIX x)
+0x0019A148,12,soundfx.c,,fixmul,"FIX fixmul(FIX a, FIX b)"
+0x0019A158,28,soundfx.c,,fixdiv,"FIX fixdiv(FIX a, FIX b)"
+0x0019A178,88,soundfx.c,,LOWPASSLFO,"float LOWPASSLFO(float *cycleCount, float cycleAdd, float cycleLimit)"
+0x0019A1D0,112,soundfx.c,,LFO,"float LFO(float *cycleCount, float cycleAdd, float cycleLimit)"
+0x0019A240,716,soundfx.c,,chorus,"void chorus(SOUND_FX *sound_fx, short *sampleL, short *sampleR)"
+0x0019A510,316,soundfx.c,,delay,"void delay(SOUND_FX *sound_fx, short *sampleL, short *sampleR)"
+0x0019A650,28,soundfx.c,,allpassxx,"FIX allpassxx(FIX sample, FIX *allpassmem, FIX gain)"
+0x0019A670,64,soundfx.c,,combxx,"FIX combxx(FIX sample, FIX *buf, FIX gain, int *step, FIX delay)"
+0x0019A6B0,532,soundfx.c,,reverb_l,"void reverb_l(SOUND_FX *sound_fx, FIX *sampleL)"
+0x0019A8C8,532,soundfx.c,,reverb_r,"void reverb_r(SOUND_FX *sound_fx, FIX *sample)"
+0x0019AAE0,324,songplay.c,,init_song_play,void init_song_play(int pos)
+0x0019AC28,180,songplay.c,,stop_song_play,void stop_song_play(int stop_sound_driver)
+0x0019ACE0,112,songplay.c,,song_play_loop,void song_play_loop(void)
+0x0019AD50,96,songplay.c,,Go_full_screen,void Go_full_screen(void)
+0x0019ADB0,44,songplay.c,,fullscr_mode_init,int fullscr_mode_init(void)
+0x0019ADE0,604,songplay.c,,fullscr_mode_loop,int fullscr_mode_loop(void)
+0x0019B040,68,songplay.c,,fullscr_mode_close,int fullscr_mode_close(void)
+0x0019B088,48,songplay.c,,fullscr_mode_can_close,int fullscr_mode_can_close(void)
+0x0019B0B8,116,soundlayer.c,,InitLayer,void InitLayer(void)
+0x0019B130,152,soundlayer.c,,get_free_layer_nr,int get_free_layer_nr(void)
+0x0019B1C8,248,soundlayer.c,,NewLayer,int NewLayer(VOLUME_LAYER *layer)
+0x0019B2C0,372,soundlayer.c,,OptimiseLayers,void OptimiseLayers(void)
+0x0019B438,316,soundlayer.c,,LayerClearAll,void LayerClearAll(void)
+0x0019B578,788,soundlayer.c,,paste_layer_into_track,int paste_layer_into_track(int layer_nr)
+0x0019B890,468,soundlayer.c,,delete_layer_from_track,int delete_layer_from_track(int layer_nr)
+0x0019BA68,272,soundlayer.c,,get_layer_pos,"int get_layer_pos(int layer_nr, int *row, int *col)"
+0x0019BB78,108,soundlayer.c,,get_layer,"int get_layer(int row, int column)"
+0x0019BBE8,1240,soundlayer.c,,get_layer_info,"int get_layer_info(int row, int col)"
+0x0019C0C0,136,spectrum.c,,init_spectrum,void init_spectrum(void)
+0x0019C148,12,spectrum.c,,spectrum_change_alpha,void spectrum_change_alpha(int a)
+0x0019C158,1312,spectrum.c,,set_equalizer_xy,"void set_equalizer_xy(int x, int y)"
+0x0019C678,600,spectrum.c,,spectrum_change_Block_col,"void spectrum_change_Block_col(int r0, int g0, int b0, int r1, int g1, int b1, int r2, int g2, int b2, int r3, int g3, int b3)"
+0x0019C8D0,936,spectrum.c,,set_spectrum_colours,void set_spectrum_colours(void)
+0x0019CC78,1988,spectrum.c,,create_equalizer,"void create_equalizer(int x, int y, int z, int w, int h, int style, int nr_channels, int nr_steps, int Hspacing, int Vspacing, int fall_rate, int peak_fall_delay, int peak_fall_rate, char block_bground)"
+0x0019D440,24,spectrum.c,,spectrum_change_line_col,"void spectrum_change_line_col(int r, int g, int b)"
+0x0019D458,24,spectrum.c,,spectrum_change_peak_col,"void spectrum_change_peak_col(int r, int g, int b)"
+0x0019D470,24,spectrum.c,,spectrum_change_back_col,"void spectrum_change_back_col(int r, int g, int b)"
+0x0019D488,12,spectrum.c,,spectrum_change_style,void spectrum_change_style(int style)
+0x0019D498,956,spectrum.c,,Hartley_In_Fast_InPlace,"void Hartley_In_Fast_InPlace(float *outb, int Len)"
+0x0019D858,80,spectrum.c,,Hartley_In_Fast,"void Hartley_In_Fast(float *inb, float *outb, int Len)"
+0x0019D8A8,172,spectrum.c,,update_spectrum_buffer,"void update_spectrum_buffer(short *sample_data, int nsample_data)"
+0x0019D958,2480,spectrum.c,,draw_spectrum,void draw_spectrum(int gnsample_data)
+0x0019E308,56,spectrum.c,,vumodedown,void vumodedown(struct _BUTTON_ *btn)
+0x0019E340,56,spectrum.c,,vumodeup,void vumodeup(struct _BUTTON_ *btn)
+0x0019E378,52,spectrum.c,,vumodereset,void vumodereset(struct _BUTTON_ *btn)
+0x0019E3B0,12,sound.c,,set_channel_process_fn,void set_channel_process_fn(void (*process_fn)())
+0x0019E3C0,12,sound.c,,set_fx_chain_process_fn,void set_fx_chain_process_fn(void (*process_fn)())
+0x0019E3D0,120,sound.c,,init_channels,void init_channels(void)
+0x0019E448,12,sound.c,,set_ctrl_sleep_function,void set_ctrl_sleep_function(int (*function)())
+0x0019E458,56,sound.c,,check_ctrl_sleep,void check_ctrl_sleep(void)
+0x0019E490,136,sound.c,,get_free_channel,int get_free_channel(void)
+0x0019E518,1180,sound.c,,initialise_sound_channel,int initialise_sound_channel(int ch)
+0x0019E9B8,76,sound.c,,stop_a_channel,void stop_a_channel(int ch)
+0x0019EA08,28,sound.c,,get_channel_status,int get_channel_status(int ch)
+0x0019EA28,884,sound.c,,process_channels_dj_mixer,"void process_channels_dj_mixer(int nr_samples, int offset)"
+0x0019EDA0,56,sound.c,,ch_comp,"int ch_comp(void *a, void *b)"
+0x0019EDD8,792,sound.c,,process_channels,"void process_channels(int nr_samples, int offset)"
+0x0019F0F0,96,sound.c,,stop_all_channels,void stop_all_channels(void)
+0x0019F150,1360,sound.c,,process_envelopes,void process_envelopes(void)
+0x0019F6A0,172,sound.c,,music4timer,int music4timer(int val)
+0x0019F750,176,sound.c,,music4vb,int music4vb(int val)
+0x0019F800,108,sound.c,,init_irq,void init_irq(void)
+0x0019F870,116,sound.c,,init_audio_dma,void init_audio_dma(void)
+0x0019F8E8,176,sound.c,,process_mix_buffers,"void process_mix_buffers(int audio_buf_pos, int nr)"
+0x0019F998,44,sound.c,,clear_audio_buffer,void clear_audio_buffer(void)
+0x0019F9C8,140,sound.c,,disable_sound_mixer,void disable_sound_mixer(void)
+0x0019FA58,176,sound.c,,enable_sound_mixer,void enable_sound_mixer(void)
+0x0019FB08,8,sound.c,,ctrl_some,void ctrl_some(void)
+0x0019FB10,324,sound.c,,ctrl_thread,int ctrl_thread(void)
+0x0019FC58,140,sound.c,,init_ctrl_thread,void init_ctrl_thread(void)
+0x0019FCE8,152,sound.c,,SimpleLoadFX,void SimpleLoadFX(char *filename)
+0x0019FD80,236,sound.c,,InitSimpleFX,void InitSimpleFX(void)
+0x0019FE70,384,sound.c,,InitSound,int InitSound(void)
+0x0019FFF0,1296,sound.c,,process_channel_envelope,void process_channel_envelope(int ch)
+0x001A0500,976,sound.c,,set_channel_levels,"void set_channel_levels(int ch, int volume, int pitch, int pan)"
+0x001A08D0,60,soundplay.c,,PS_reset_timer_counters,void PS_reset_timer_counters(void)
+0x001A0910,32,soundplay.c,,PS_set_beats_per_bar,void PS_set_beats_per_bar(int beats)
+0x001A0930,80,soundplay.c,,set_bpm,void set_bpm(int bpm)
+0x001A0980,12,soundplay.c,,PS_get_current_bpm,int PS_get_current_bpm(void)
+0x001A0990,204,soundplay.c,,PS_init,void PS_init(void)
+0x001A0A60,12,soundplay.c,,PS_get_song_position,int PS_get_song_position(void)
+0x001A0A70,12,soundplay.c,,PS_get_notes_per_bar,int PS_get_notes_per_bar(void)
+0x001A0A80,12,soundplay.c,,PS_set_loop,void PS_set_loop(int loop)
+0x001A0A90,620,soundplay.c,,PS_check_envelope_tracks,void PS_check_envelope_tracks(int song_position)
+0x001A0D00,1080,soundplay.c,,PS_set_track_envelopes,void PS_set_track_envelopes(int song_pos)
+0x001A1138,576,soundplay.c,,PS_process_soundplay_envelopes,void PS_process_soundplay_envelopes(void)
+0x001A1378,164,soundplay.c,,PS_stop_song,void PS_stop_song(void)
+0x001A1420,600,soundplay.c,,PS_start_song,void PS_start_song(int start_position)
+0x001A1678,1084,soundplay.c,,PS_trigger_note,"void PS_trigger_note(NOTE *note, int channel)"
+0x001A1AB8,440,soundplay.c,,PS_update_riff_postion,"int PS_update_riff_postion(RIFF *riff, int riff_nr, int channel, int *note_index, int *riff_counter, int *last_pos, int *last_note)"
+0x001A1C70,184,soundplay.c,,PS_update_riff_positions,void PS_update_riff_positions(void)
+0x001A1D28,12,soundplay.c,,PS_get_song_mode,int PS_get_song_mode(void)
+0x001A1D38,36,soundplay.c,,PS_get_the_beat,int PS_get_the_beat(void)
+0x001A1D60,288,soundplay.c,,PS_song_play,void PS_song_play(void)
+0x001A1E80,192,soundplay.c,,PS_start_riff_edit_play,"void PS_start_riff_edit_play(int offset, int end_offset)"
+0x001A1F40,36,soundplay.c,,PS_stop_riff_edit_play,void PS_stop_riff_edit_play(void)
+0x001A1F68,156,soundplay.c,,PS_riff_editor_play,void PS_riff_editor_play(void)
+0x001A2008,12,soundplay.c,,PS_get_riff_edit_play_position,int PS_get_riff_edit_play_position(void)
+0x001A2018,104,soundplay.c,,PS_update_song_position,void PS_update_song_position(void)
+0x001A2080,272,soundplay.c,,PS_update_song_notes,void PS_update_song_notes(void)
+0x001A2190,352,soundplay.c,,PS_play,void PS_play(void)
+0x001A22F0,100,soundplay.c,,PS_demo_riff,int PS_demo_riff(int riff_nr)
+0x001A2358,36,soundplay.c,,PS_stop_demo_riff,void PS_stop_demo_riff(void)
+0x001A2380,496,sprite.c,,intialise_line_list,void intialise_line_list(LINE_LIST *line_list)
+0x001A2570,216,sprite.c,,create_line_list,LINE_LIST *create_line_list(int nr_lines)
+0x001A2648,300,sprite.c,,render_line_list,void render_line_list(LINE_LIST *line_list)
+0x001A2778,140,sprite.c,,free_line_list,int free_line_list(LINE_LIST *line_list)
+0x001A2808,656,sprite.c,,intialise_sprite_list_tex,void intialise_sprite_list_tex(SPRITE_LIST_TEX *sprite_list)
+0x001A2A98,736,sprite.c,,intialise_sprite_list,"void intialise_sprite_list(SPRITE_LIST *sprite_list, int w, int h)"
+0x001A2D78,232,sprite.c,,create_sprite_list_tex,"SPRITE_LIST_TEX *create_sprite_list_tex(TIM2_FILE *tim2File, int nr_sprites)"
+0x001A2E60,228,sprite.c,,create_sprite_list,"SPRITE_LIST *create_sprite_list(int nr_sprites, int w, int h)"
+0x001A2F48,140,sprite.c,,free_sprite_list_tex,int free_sprite_list_tex(SPRITE_LIST_TEX *sprite_list)
+0x001A2FD8,140,sprite.c,,free_sprite_list,int free_sprite_list(SPRITE_LIST *sprite_list)
+0x001A3068,344,sprite.c,,render_sprite_list_tex,void render_sprite_list_tex(SPRITE_LIST_TEX *sprite_list)
+0x001A31C0,308,sprite.c,,render_sprite_list,void render_sprite_list(SPRITE_LIST *sprite_list)
+0x001A32F8,532,sprite.c,,intialise_tri_list,void intialise_tri_list(TRI_LIST *tri_list)
+0x001A3510,216,sprite.c,,create_tri_list,TRI_LIST *create_tri_list(int nr_tris)
+0x001A35E8,132,sprite.c,,free_tri_list,int free_tri_list(TRI_LIST *tri_list)
+0x001A3670,316,sprite.c,,render_tri_list,void render_tri_list(TRI_LIST *tri_list)
+0x001A37B0,616,sprite.c,,intialise_tri_list_tex,void intialise_tri_list_tex(TRI_LIST_TEX *tri_list)
+0x001A3A18,232,sprite.c,,create_tri_list_tex,"TRI_LIST_TEX *create_tri_list_tex(TIM2_FILE *tim2File, int nr_tris)"
+0x001A3B00,132,sprite.c,,free_tri_list_tex,int free_tri_list_tex(TRI_LIST_TEX *tri_list)
+0x001A3B88,328,sprite.c,,render_tri_list_tex,void render_tri_list_tex(TRI_LIST_TEX *tri_list)
+0x001A3CD0,628,sprite.c,,intialise_tri_list_smooth,void intialise_tri_list_smooth(TRI_LIST_SMOOTH *tri_list)
+0x001A3F48,216,sprite.c,,create_tri_list_smooth,TRI_LIST_SMOOTH *create_tri_list_smooth(int nr_tris)
+0x001A4020,132,sprite.c,,free_tri_list_smooth,int free_tri_list_smooth(TRI_LIST_SMOOTH *tri_list)
+0x001A40A8,296,sprite.c,,render_tri_list_smooth,void render_tri_list_smooth(TRI_LIST_SMOOTH *tri_list)
+0x001A41D0,1016,system.c,,Load_irx,void Load_irx(int mode)
+0x001A45C8,360,system.c,,system_vb_update,void system_vb_update(void)
+0x001A4730,312,system.c,,ProductScreen,void ProductScreen(void)
+0x001A4868,420,system.c,,InitSystem,void InitSystem(void)
+0x001A4A10,580,texture.c,,allocate_vram,"int allocate_vram(VRAM_ALLOCATION *new_alloc, int type, int size)"
+0x001A4C58,112,texture.c,,free_vram_allocation,int free_vram_allocation(VRAM_ALLOCATION *free_alloc)
+0x001A4CC8,212,texture.c,,Release_image,int Release_image(VRAM_ALLOCATION *free_alloc)
+0x001A4DA0,96,texture.c,,free_main_ram,int free_main_ram(VRAM_ALLOCATION *free_alloc)
+0x001A4E00,1432,texture.c,,load_image,"int load_image(VRAM_ALLOCATION *new_alloc, char *tim2FileName, int type, eTransPrep nPrep)"
+0x001A5398,1808,texture.c,,DMAselectTIM2,"void DMAselectTIM2(TIM2_FILE *tim2File, int _bUseSPR, int number, int loadClut, int clutOffset)"
+0x001A5AA8,2916,texture.c,,SetupRegisters,"int SetupRegisters(TIM2_FILE *tim2File, int *texAddr, int clutAddr, int number, int Auto)"
+0x001A6610,2304,texture.c,,SendTIM2toVRAM,"int SendTIM2toVRAM(TIM2_FILE *tim2File, u_int *texAddr, u_int clutAddr, int number, int useInternal, int Auto)"
+0x001A6F10,1204,texture.c,,LoadTIM2,"int LoadTIM2(char *tim2FileName, TIM2_FILE *tim2File)"
+0x001A73C8,372,texture.c,,CloseTIM2,void CloseTIM2(TIM2_FILE *tim2File)
+0x001A7540,376,texture.c,,GetLog,int GetLog(int number)
+0x001A76B8,36,texture.c,,DebugPrint,void DebugPrint(TIM2_FILE *tim2File)
+0x001A76E0,136,texture.c,,DebugPrintMip,"void DebugPrintMip(TIM2_FILE *tim2File, int number)"
+0x001A7768,40,texture.c,,DebugPrintPic,"void DebugPrintPic(TIM2_FILE *tim2File, int number)"
+0x001A7790,140,track.c,,init_track,void init_track(TRACK *track)
+0x001A7820,104,track.c,,init_track_header,void init_track_header(TRACK_HEADER *track_header)
+0x001A7888,372,track.c,,assign_riff_in_track,"void assign_riff_in_track(TRACK *track, int offset, int riff_nr)"
+0x001A7A00,160,track.c,,unassign_riff_in_track,"void unassign_riff_in_track(TRACK *track, int offset, int riff_nr)"
+0x001A7AA0,380,track.c,,track_replace_riff,"void track_replace_riff(TRACK *track, int old_riff_nr, int new_riff_nr)"
+0x001A7C20,148,track.c,,track_any_data,int track_any_data(TRACK *track)
+0x001A7CB8,224,track.c,,track_update_data,"void track_update_data(TRACK *track, int riff_nr)"
+0x001A7D98,48,trackedit.c,,debugon,int debugon(void)
+0x001A7DC8,44,trackedit.c,,setdebug,void setdebug(int x)
+0x001A7DF8,236,trackedit.c,,find_song_riff_head,"void find_song_riff_head(int *row, int column)"
+0x001A7EE8,236,trackedit.c,,find_video_riff_head,"void find_video_riff_head(int *row, int column)"
+0x001A7FD8,200,trackedit.c,,undo_redo_unuse_action,"int undo_redo_unuse_action(int a, int b, int c, int d, int e, int f)"
+0x001A80A0,88,trackedit.c,,undo_redo_use_action,"int undo_redo_use_action(int a, int b, int c, int d, int e, int f)"
+0x001A80F8,188,trackedit.c,,undo_redo_paste_riff_in_track,"int undo_redo_paste_riff_in_track(int a, int b, int c, int d, int e, int f)"
+0x001A81B8,184,trackedit.c,,undo_redo_delete_riff_from_track,"int undo_redo_delete_riff_from_track(int a, int b, int c, int d, int e, int f)"
+0x001A8270,284,trackedit.c,,trackedit_undo_label_change,int trackedit_undo_label_change(void)
+0x001A8390,260,trackedit.c,,trackedit_label_confirmed,void trackedit_label_confirmed(char *the_text)
+0x001A8498,84,trackedit.c,,trackedit_rename_confirmed,void trackedit_rename_confirmed(char *the_text)
+0x001A84F0,116,trackedit.c,,trackedit_rename,void trackedit_rename(BUTTON *btn)
+0x001A8568,72,trackedit.c,,trackedit_show_song_name,void trackedit_show_song_name(void)
+0x001A85B0,688,trackedit.c,,initialise_bpm_vol_paste,"void initialise_bpm_vol_paste(int start_point, int column, BPM_TRACK *previous_bpm_track, int new_entry)"
+0x001A8860,1228,trackedit.c,,process_trackedit_selection,void process_trackedit_selection(GRID *grid)
+0x001A8D30,208,trackedit.c,static,DoGravityOnGrid,void DoGravityOnGrid(GRID *pGrid)
+0x001A8E00,232,trackedit.c,,trackedit_process_grid_gravity,void trackedit_process_grid_gravity(void)
+0x001A8EE8,48,trackedit.c,,get_song_grid,GRID *get_song_grid(void)
+0x001A8F18,48,trackedit.c,,get_song_mute_grid,GRID *get_song_mute_grid(void)
+0x001A8F48,48,trackedit.c,,get_video_mute_grid,GRID *get_video_mute_grid(void)
+0x001A8F78,428,trackedit.c,,update_grid_playlines,void update_grid_playlines(void)
+0x001A9128,296,trackedit.c,,deletevideocolumn_doit,void deletevideocolumn_doit(void)
+0x001A9250,88,trackedit.c,,deletevideocolumn,void deletevideocolumn(void)
+0x001A92A8,148,trackedit.c,,deletenumbercolumn_doit,void deletenumbercolumn_doit(void)
+0x001A9340,88,trackedit.c,,deletenumbercolumn,void deletenumbercolumn(void)
+0x001A9398,284,trackedit.c,,deletefxcolumn_doit,void deletefxcolumn_doit(void)
+0x001A94B8,88,trackedit.c,,deletefxcolumn,void deletefxcolumn(void)
+0x001A9510,296,trackedit.c,,deletesongcolumn_doit,void deletesongcolumn_doit(void)
+0x001A9638,88,trackedit.c,,deletesongcolumn,void deletesongcolumn(void)
+0x001A9690,284,trackedit.c,,find_begining_of_video_riff,"int find_begining_of_video_riff(int column, int row, int riff_nr)"
+0x001A97B0,284,trackedit.c,,find_begining_of_song_riff,"int find_begining_of_song_riff(int column, int row, int riff_nr)"
+0x001A98D0,588,trackedit.c,,finish_bpm_vol,void finish_bpm_vol(void)
+0x001A9B20,16176,trackedit.c,,trackedit_loop,int trackedit_loop(void)
+0x001ADA50,264,trackedit.c,,render_track_grids,void render_track_grids(void)
+0x001ADB58,44,trackedit.c,,video_init_data,void video_init_data(struct _grid_ *grid)
+0x001ADB88,1216,trackedit.c,,video_get_data,"void video_get_data(int track_nr, int offset, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x001AE048,1776,trackedit.c,,draw_video_copy_buffer,void draw_video_copy_buffer(void)
+0x001AE738,64,trackedit.c,,video_render_data,void video_render_data(struct _grid_ *grid)
+0x001AE778,40,trackedit.c,,number_init_data,void number_init_data(struct _grid_ *grid)
+0x001AE7A0,680,trackedit.c,,number_get_data,"void number_get_data(int cell_x, int cell_y, int cell_w, int cell_h, int physical_x, int physical_y, int sprite, struct _grid_ *grid)"
+0x001AEA48,1316,trackedit.c,,number_render_data,void number_render_data(struct _grid_ *grid)
+0x001AEF70,44,trackedit.c,,fx_init_data,void fx_init_data(struct _grid_ *grid)
+0x001AEFA0,4244,trackedit.c,,fx_get_data,"void fx_get_data(int track_nr, int offset, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x001B0038,56,trackedit.c,,fx_render_data,void fx_render_data(struct _grid_ *grid)
+0x001B0070,44,trackedit.c,,song_init_data,void song_init_data(struct _grid_ *grid)
+0x001B00A0,4756,trackedit.c,,song_get_data,"void song_get_data(int track_nr, int offset, int width, int height, int screen_x, int screen_y, int sprite_nr, struct _grid_ *grid)"
+0x001B1338,1856,trackedit.c,,draw_song_copy_buffer,void draw_song_copy_buffer(void)
+0x001B1A78,64,trackedit.c,,song_render_data,void song_render_data(struct _grid_ *grid)
+0x001B1AB8,60,trackedit.c,,trackedit_mode_init,int trackedit_mode_init(void)
+0x001B1AF8,72,trackedit.c,,trackedit_close,int trackedit_close(void)
+0x001B1B40,120,trackedit.c,,trackedit_can_close,int trackedit_can_close(void)
+0x001B1BB8,96,trackedit.c,,trackedit_xyzaoffset,"int trackedit_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x001B1C18,472,trackedit.c,,trackedit_song_xyzaoffset,"int trackedit_song_xyzaoffset(int x, int y, int z, unsigned char alpha)"
+0x001B1DF0,544,trackedit.c,,riff_library_click_action,"void riff_library_click_action(char *fullpath, char *name, int index)"
+0x001B2010,80,trackedit.c,,riff_palette_click_action,"void riff_palette_click_action(char *name, PALETTE *palette, int palette_index)"
+0x001B2060,116,trackedit.c,,riff_palette_delete_ok,void riff_palette_delete_ok(void)
+0x001B20D8,128,trackedit.c,,riff_palette_delete,"void riff_palette_delete(char *name, PALETTE *palette, int palette_index)"
+0x001B2158,440,trackedit.c,,buffer_add_fx_riff,void buffer_add_fx_riff(int row)
+0x001B2310,68,trackedit.c,,buffer_destroy_fx_riff,void buffer_destroy_fx_riff(void)
+0x001B2358,36,trackedit.c,,buffer_increment_riff_instance,void buffer_increment_riff_instance(int item_nr)
+0x001B2380,36,trackedit.c,,buffer_decrement_riff_instance,void buffer_decrement_riff_instance(int item_nr)
+0x001B23A8,32,trackedit.c,,buffer_increment_layer_instance,void buffer_increment_layer_instance(void)
+0x001B23C8,32,trackedit.c,,buffer_decrement_layer_instance,void buffer_decrement_layer_instance(void)
+0x001B23E8,448,trackedit.c,,paste_area_song,"void paste_area_song(int col, int row)"
+0x001B25A8,448,trackedit.c,,paste_area_video,"void paste_area_video(int col, int row)"
+0x001B2768,480,trackedit.c,,paste_area_fx,"void paste_area_fx(int col, int row)"
+0x001B2948,808,trackedit.c,,copy_area_layer,"void copy_area_layer(int row_start, int row_end, int column_start, int column_end)"
+0x001B2C70,804,trackedit.c,,copy_area_song,"void copy_area_song(int row_start, int row_end, int column_start, int column_end)"
+0x001B2F98,332,trackedit.c,,copy_area_fx,"void copy_area_fx(int row_start, int row_end, int column_start, int column_end)"
+0x001B30E8,32,trackedit.c,,buffer_increment_video_riff_instance,void buffer_increment_video_riff_instance(void)
+0x001B3108,32,trackedit.c,,buffer_decrement_video_riff_instance,void buffer_decrement_video_riff_instance(void)
+0x001B3128,440,trackedit.c,,undo_redo_clone_riff,"int undo_redo_clone_riff(int a, int b, int c, int d, int e, int f)"
+0x001B32E0,448,trackedit.c,,undo_redo_clone_video_riff,"int undo_redo_clone_video_riff(int a, int b, int c, int d, int e, int f)"
+0x001B34A0,780,trackedit.c,,copy_area_video,"void copy_area_video(int row_start, int row_end, int column_start, int column_end)"
+0x001B37B0,220,trackedit.c,,undo_redo_delete_song_area,"int undo_redo_delete_song_area(int a, int b, int c, int d, int e, int f)"
+0x001B3890,220,trackedit.c,,undo_redo_delete_video_area,"int undo_redo_delete_video_area(int a, int b, int c, int d, int e, int f)"
+0x001B3970,220,trackedit.c,,undo_redo_delete_fx_area,"int undo_redo_delete_fx_area(int a, int b, int c, int d, int e, int f)"
+0x001B3A50,1032,trackedit.c,,delete_area_song,"void delete_area_song(int row_start, int row_end, int column_start, int column_end, int paste_undo)"
+0x001B3E58,684,trackedit.c,,delete_area_fx,"void delete_area_fx(int row_start, int row_end, int column_start, int column_end, int paste_undo)"
+0x001B4108,1008,trackedit.c,,delete_area_video,"void delete_area_video(int row_start, int row_end, int column_start, int column_end, int paste_undo)"
+0x001B44F8,1468,trackedit.c,,trackedit_doughnut_area_action,void trackedit_doughnut_area_action(int action_nr)
+0x001B4AB8,3540,trackedit.c,,trackedit_doughnut_action,void trackedit_doughnut_action(int action_nr)
+0x001B5890,3108,trackedit.c,,trackedit_init,int trackedit_init(void)
+0x001B64B8,36,trackedit.c,,song_mute_init_data,void song_mute_init_data(struct _grid_ *grid)
+0x001B64E0,64,trackedit.c,,song_mute_get_data,"void song_mute_get_data(int cell_x, int cell_y, int cell_w, int cell_h, int physical_x, int physical_y, int sprite, struct _grid_ *grid)"
+0x001B6520,36,trackedit.c,,song_mute_render_data,void song_mute_render_data(struct _grid_ *grid)
+0x001B6548,52,trackedit.c,,get_ramp1_button,BUTTON *get_ramp1_button(void)
+0x001B6580,52,trackedit.c,,get_ramp2_button,BUTTON *get_ramp2_button(void)
+0x001B65B8,52,trackedit.c,,get_ramp3_button,BUTTON *get_ramp3_button(void)
+0x001B65F0,52,trackedit.c,,get_left1_button,BUTTON *get_left1_button(void)
+0x001B6628,52,trackedit.c,,get_left2_button,BUTTON *get_left2_button(void)
+0x001B6660,52,trackedit.c,,get_right1_button,BUTTON *get_right1_button(void)
+0x001B6698,52,trackedit.c,,get_right2_button,BUTTON *get_right2_button(void)
+0x001B66D0,420,trackedit.c,,undo_redo_bpm_env_resize,"int undo_redo_bpm_env_resize(int a, int b, int c, int d, int e, int f)"
+0x001B6878,392,trackedit.c,,undo_redo_bpm_env_delete,"int undo_redo_bpm_env_delete(int a, int b, int c, int d, int e, int f)"
+0x001B6A00,168,trackedit.c,,undo_redo_bpm_env_from,"int undo_redo_bpm_env_from(int a, int b, int c, int d, int e, int f)"
+0x001B6AA8,168,trackedit.c,,undo_redo_bpm_env_to,"int undo_redo_bpm_env_to(int a, int b, int c, int d, int e, int f)"
+0x001B6B50,196,trackedit.c,,undo_redo_vol_env_from,"int undo_redo_vol_env_from(int a, int b, int c, int d, int e, int f)"
+0x001B6C18,196,trackedit.c,,undo_redo_vol_env_to,"int undo_redo_vol_env_to(int a, int b, int c, int d, int e, int f)"
+0x001B6CE0,148,trackedit.c,,undo_redo_bpm_vol_ramp,"int undo_redo_bpm_vol_ramp(int a, int b, int c, int d, int e, int f)"
+0x001B6D78,176,trackedit.c,,bpm_from_slider_callback,void bpm_from_slider_callback(int value)
+0x001B6E28,176,trackedit.c,,bpm_to_slider_callback,void bpm_to_slider_callback(int value)
+0x001B6ED8,212,trackedit.c,,vol_from_slider_callback,void vol_from_slider_callback(int value)
+0x001B6FB0,212,trackedit.c,,vol_to_slider_callback,void vol_to_slider_callback(int value)
+0x001B7088,1972,trackedit.c,,bpm_vol_parameters_init,"void bpm_vol_parameters_init(int index, int column)"
+0x001B7840,396,trackedit.c,,bpm_vol_parameters_destroy_icons,void bpm_vol_parameters_destroy_icons(void)
+0x001B79D0,88,trackedit.c,,bpm_vol_parameters_destroy,void bpm_vol_parameters_destroy(void)
+0x001B7A28,300,trackedit.c,,bpm_vol_msg_apply_changes_yes,void bpm_vol_msg_apply_changes_yes(void)
+0x001B7B58,488,trackedit.c,,bpm_vol_parameters_render,"void bpm_vol_parameters_render(int x, int y, int z, int alpha)"
+0x001B7D40,504,trackedit.c,,bpm_vol_parameters_loop,void bpm_vol_parameters_loop(void)
+0x001B7F38,236,trackedit.c,,global_fx,BUTTON *global_fx(int whichone)
+0x001B8028,72,trackedit.c,,get_fx_slider,int get_fx_slider(int whichone)
+0x001B8070,296,trackedit.c,,undo_redo_fx_slider,"int undo_redo_fx_slider(int a, int b, int c, int d, int e, int f)"
+0x001B8198,216,trackedit.c,,fx_from_slider_callback,void fx_from_slider_callback(int value)
+0x001B8270,216,trackedit.c,,fx_to_slider_callback,void fx_to_slider_callback(int value)
+0x001B8348,1160,trackedit.c,,fx_parameters_update,void fx_parameters_update(void)
+0x001B87D0,140,trackedit.c,,fx_parameters_set_values,void fx_parameters_set_values(void)
+0x001B8860,1204,trackedit.c,,fx_parameters_editor_init,void fx_parameters_editor_init(void)
+0x001B8D18,456,trackedit.c,,fx_parameters_editor_destroy,void fx_parameters_editor_destroy(void)
+0x001B8EE0,76,trackedit.c,,fx_parameters_msg_apply_changes_no,void fx_parameters_msg_apply_changes_no(void)
+0x001B8F30,420,trackedit.c,,fx_parameters_editor_render,"void fx_parameters_editor_render(int x, int y, int z, int alpha)"
+0x001B90D8,724,trackedit.c,,fx_parameters_editor_loop,void fx_parameters_editor_loop(void)
+0x001B93B0,2456,trackenv.c,,init_track_envelopes,void init_track_envelopes(void)
+0x001B9D48,240,trackenv.c,,bpm_vol_find_riff_head,"int bpm_vol_find_riff_head(int column, int row)"
+0x001B9E38,204,trackenv.c,,bpm_update_fast_lookup,void bpm_update_fast_lookup(void)
+0x001B9F08,76,trackenv.c,,get_bpm_fast_lookup,int get_bpm_fast_lookup(int song_pos)
+0x001B9F58,96,trackenv.c,,trackenv_clear_all,void trackenv_clear_all(void)
+0x001B9FB8,556,trackenv.c,,new_bpm_vol_track_env,"int new_bpm_vol_track_env(int offset, int length, int from_bpm, int to_bpm, int ramp_id, int column)"
+0x001BA1E8,424,trackenv.c,,delete_bpm_vol_track_env,"void delete_bpm_vol_track_env(int offset, int column, int force_deletion, int update_fast_lookup)"
+0x001BA390,812,trackenv.c,,get_bpm_at_cursor,int get_bpm_at_cursor(int offset)
+0x001BA6C0,440,undoredo.c,,undoredo_add_item,"int undoredo_add_item(int action_type, int a, int b, int c, int d, int e, int f, int (*construct_action)(), int (*destruct_action)(), int (*use_action)(), int (*unuse_action)())"
+0x001BA878,176,undoredo.c,,release_buffer,void release_buffer(UNDO_REDO_ITEM *buffer)
+0x001BA928,116,undoredo.c,,free_buffer,void free_buffer(UNDO_REDO_ITEM *buffer)
+0x001BA9A0,408,undoredo.c,,undo_action,void undo_action(void)
+0x001BAB38,360,undoredo.c,,redo_action,void redo_action(void)
+0x001BACA0,2692,undoredo.c,,reset_undo_buffer,void reset_undo_buffer(void)
+0x001BB728,176,undoredo.c,,Undo_Redo,void Undo_Redo(void)
+0x001BB7D8,48,undoredo.c,,initialise_undoredo,void initialise_undoredo(void)
+0x001BB808,380,vecfont.c,static,OpenFile,"void OpenFile(char *pName, vecpacket_t **ppPacket)"
+0x001BB988,100,vecfont.c,,VF_Init,void VF_Init(void)
+0x001BB9F0,96,vecfont.c,,VF_Exit,void VF_Exit(void)
+0x001BBA50,812,vecfont.c,static,VF_FntPrintLine,"int VF_FntPrintLine(sceVif1Packet *pPacket, char *pString, int x, int y, unsigned int nColour, int nScale, unsigned int nZVal, float *pWin, int nContext)"
+0x001BBD80,708,vecfont.c,static,VF_PrintAsBmp,"void VF_PrintAsBmp(char *pString, int nScale, unsigned int nColour)"
+0x001BC048,1124,vecfont.c,,VF_FntPrint,"void VF_FntPrint(char *pString, unsigned int nColour, int nScale, int nWhere)"
+0x001BC4B0,1820,vecfont.c,,VF_PrintKeyboard,"void VF_PrintKeyboard(GRID *pGrid, int bNoteP)"
+0x001BCBD0,140,video_vu.c,,VV_Init,void VV_Init(void)
+0x001BCC60,532,video_vu.c,static,BuildFXMat,"void BuildFXMat(float fLeft, float fTop, float fRight, float fBottom, int nRotZ)"
+0x001BCE78,1228,video_vu.c,static,VV_DoTile,"void VV_DoTile(int nAmtX, int nAmtY, unsigned int nColour)"
+0x001BD348,912,video_vu.c,static,VV_GeneralPack,"void VV_GeneralPack(sceVif1Packet *pPacket, int nCode, unsigned int nBaseAddr, float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ)"
+0x001BD6D8,552,video_vu.c,static,VV_DrawMorphSphere,"void VV_DrawMorphSphere(float fLeft, float fTop, float fRight, float fBottom, int nDummy1, int nDummy2, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fMorphVal, float fDummy1, int bTex)"
+0x001BD900,468,video_vu.c,static,VV_DrawLens,"void VV_DrawLens(float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fRadius, float fScale, int bTex)"
+0x001BDAD8,556,video_vu.c,static,VV_DrawExplodeGrav,"void VV_DrawExplodeGrav(float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fExpAmt, float fGravity, int bTex)"
+0x001BDD08,188,video_vu.c,static,VV_DrawSprites,"void VV_DrawSprites(float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fExpAmt, float fDummy1, int bTex)"
+0x001BDDC8,1368,video_vu.c,static,VV_DrawMosaic,"void VV_DrawMosaic(float fLeft, float fTop, float fRight, float fBottom, int nDummy1, int nDummy2, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fMosU, float fMosV, int bTex)"
+0x001BE320,748,video_vu.c,static,VV_DrawTwirl,"void VV_DrawTwirl(float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fRadius, float fRotate, int bTex)"
+0x001BE610,548,video_vu.c,static,VV_DrawWave,"void VV_DrawWave(float fLeft, float fTop, float fRight, float fBottom, int nWidth, int nHeight, float fBaseU, float fBaseV, float fCornerU, float fCornerV, int nTileU, int nTileV, unsigned int nColour, unsigned int nZVal, int nRotZ, float fAmpX, float fAmpY, int bTex)"
+0x001BE838,348,video_vu.c,,VV_Screen,void VV_Screen(void)
+0x001BE998,3144,vid_track.c,,save_video_to_mem,"char *save_video_to_mem(int *size, int get_size_only)"
+0x001BF5E0,1116,vid_track.c,,Clean_up_failed_load,void Clean_up_failed_load(void)
+0x001BFA40,5332,vid_track.c,,load_video_from_mem,"int load_video_from_mem(int size, char *data, int pos)"
+0x001C0F18,160,vid_track.c,,video_track_replace_riff,"void video_track_replace_riff(VID_TRACK *track, int old_riff_nr, int new_riff_nr)"
+0x001C0FB8,80,vid_track.c,,get_video_riff_category,int get_video_riff_category(int riff_nr)
+0x001C1008,80,vid_track.c,,get_video_riff_nr_bars,int get_video_riff_nr_bars(int riff_nr)
+0x001C1058,152,vid_track.c,,get_free_video_riff_nr,int get_free_video_riff_nr(void)
+0x001C10F0,560,vid_track.c,,delete_video,"void delete_video(int video_nr, int flag)"
+0x001C1320,700,vid_track.c,,delete_video_riff,"void delete_video_riff(int riff_nr, int flag)"
+0x001C15E0,132,vid_track.c,,alloc_video_riff,VIDEO_RIFF *alloc_video_riff(void)
+0x001C1668,136,vid_track.c,,video_set_to_default,void video_set_to_default(VIDEO_RIFF *vid_riff)
+0x001C16F0,152,vid_track.c,,get_free_movie_slot,int get_free_movie_slot(void)
+0x001C1788,268,vid_track.c,,New_Video_data,int New_Video_data(int riff_nr)
+0x001C1898,216,vid_track.c,,New_Effect_data,int New_Effect_data(int riff_nr)
+0x001C1970,536,vid_track.c,,New_video_Riff,int New_video_Riff(int type)
+0x001C1B88,96,vid_track.c,,change_riff_colour,void change_riff_colour(int riff_nr)
+0x001C1BE8,1408,vid_track.c,,clone_video_riff,int clone_video_riff(int riff_nr)
+0x001C2168,80,vid_track.c,,get_video_riff_colour_index,int get_video_riff_colour_index(int riff_nr)
+0x001C21B8,128,vid_track.c,,init_video_track,void init_video_track(VID_TRACK *track)
+0x001C2238,172,vid_track.c,,init_video,void init_video(void)
+0x001C22E8,1216,vid_track.c,,paste_video_riff_in_track,"int paste_video_riff_in_track(int riff_nr, int offset, int track_nr)"
+0x001C27A8,660,vid_track.c,,delete_video_riff_from_track,"int delete_video_riff_from_track(int offset, int track_nr)"
+0x001C2A40,96,vid_track.c,,get_video_info,"int get_video_info(int offset, int track_nr)"
+0x001C2AA0,696,vid_track.c,,get_video_riff_length,"int get_video_riff_length(int row, int column)"
+0x001C2D58,308,vid_track.c,,assign_video_riff_in_track,"void assign_video_riff_in_track(VID_TRACK *track, int offset, int riff_nr)"
+0x001C2E90,152,vid_track.c,,unassign_video_riff_in_track,"void unassign_video_riff_in_track(VID_TRACK *track, int offset, int riff_nr)"
+0x001C2F28,204,vid_track.c,,Clear_Video_Track_Data,void Clear_Video_Track_Data(void)
+0x001C2FF8,224,vid_track.c,,video_track_update_data,"void video_track_update_data(VID_TRACK *track, int riff_nr)"
+0x001C30D8,144,vid_track.c,,video_replace_riff_nr,"void video_replace_riff_nr(int old_riff_nr, int new_riff_nr)"
+0x001C3168,132,vid_track.c,,update_video_data,void update_video_data(int riff_nr)
+0x001C31F0,52,vid_track.c,,Get_curr_riff_frames,"int Get_curr_riff_frames(int pos, int riff_nr)"
+0x001C3228,920,vid_track.c,,Draw_video_preview,"void Draw_video_preview(int pos, int ed_column, int x, int y, int w, int h, int z, char play)"
+0x001C35C0,96,vid_track.c,,video_mute_track,void video_mute_track(int track_nr)
+0x001C3620,2476,vid_track.c,,init_video_play,void init_video_play(int song_pos)
+0x001C3FD0,216,vid_track.c,,VideoUsed,"int VideoUsed(int video_nr, int riff_nr)"
+0x001C40A8,232,vid_track.c,,VideoRiffUsed,int VideoRiffUsed(int riff_nr)
+0x001C4190,152,vid_track.c,,Video_Auto_Generate,void Video_Auto_Generate(void)
+0x001C4228,792,vid_track.c,,Clear_all_video,void Clear_all_video(void)
+0x001C4540,68,vid_track.c,,undo_redo_VIDEO_use_action,"int undo_redo_VIDEO_use_action(int a, int b, int c, int d, int e, int f)"
+0x001C4588,68,vid_track.c,,undo_redo_VIDEO_unuse_action,"int undo_redo_VIDEO_unuse_action(int a, int b, int c, int d, int e, int f)"
+0x001C45D0,208,vid_track.c,,undo_redo_video_paste_riff_in_track,"int undo_redo_video_paste_riff_in_track(int a, int b, int c, int d, int e, int f)"
+0x001C46A0,204,vid_track.c,,undo_redo_video_delete_riff_from_track,"int undo_redo_video_delete_riff_from_track(int a, int b, int c, int d, int e, int f)"
+0x001C4770,504,video.c,,Video_frame_sprite,"void Video_frame_sprite(int texbp, int x, int y, int w, int h, int Zval)"
+0x001C4968,208,video.c,,GrabVRAM_VIDEO,void GrabVRAM_VIDEO(void)
+0x001C4A38,840,video.c,,FX_MoveRG2BA,"int FX_MoveRG2BA(int iDstFBP, int iSrcFBP)"
+0x001C4D80,68,video.c,,FX_FillRGB,void FX_FillRGB(void)
+0x001C4DC8,188,video.c,static,setToIPUtags,"void setToIPUtags(u_int *tag, u_char *p, int size)"
+0x001C4E88,100,video.c,static,setDMAtoIPU,void setDMAtoIPU(u_int *tag)
+0x001C4EF0,116,video.c,static,setDMAfromIPU,"void setDMAfromIPU(sceIpuRGB32 *rgb32, int count)"
+0x001C4F68,180,video.c,,getFlags,u_int getFlags(void)
+0x001C5020,100,video.c,,load_IPU_Image,void load_IPU_Image(u_int *tags)
+0x001C5088,44,video.c,static,setGIFad,"void setGIFad(u_int *p, u_int reg, u_long value)"
+0x001C50B8,48,video.c,static,setTRXPOS,"void setTRXPOS(u_int *p, u_int dir, u_int dsax, u_int dsay)"
+0x001C50E8,44,video.c,static,setTRXREG,"void setTRXREG(u_int *p, u_int rrw, u_int rrh)"
+0x001C5118,36,video.c,static,setTRXDIR,"void setTRXDIR(u_int *p, u_int xdir)"
+0x001C5140,48,video.c,static,setBITBLTBUF,"void setBITBLTBUF(u_int *p, u_int dbp, u_int dbw, u_int dpsm)"
+0x001C5170,80,video.c,static,setDMAscTag,"void setDMAscTag(u_int *p, u_int spr, void *addr, u_int irq, u_int id, u_int pce, u_int qwc)"
+0x001C51C0,80,video.c,static,setGIFtag,"void setGIFtag(u_int *p, u_long regs, u_int nreg, u_int flg, u_int prim, u_int pre, u_int eop, u_int nloop)"
+0x001C5210,548,video.c,static,setLoadImageTagsGeneral,"void setLoadImageTagsGeneral(u_int *tags, void *image, int skip, int texbp)"
+0x001C5438,32,video.c,,setLoadImageTags,"void setLoadImageTags(u_int *tags, void *image, int texbp)"
+0x001C5458,96,video.c,,Fixup_Stray_Riffs,void Fixup_Stray_Riffs(void)
+0x001C54B8,264,video.c,,Rebuild_Tags,void Rebuild_Tags(void)
+0x001C55C0,32,video.c,,wait_for_decode,int wait_for_decode(void)
+0x001C55E0,1760,video.c,,DecodeMovieToMem,"void DecodeMovieToMem(VIDEO_RIFF *video_riff, MOVIE_DATA *video, char mode, int frame_nr, char alpha)"
+0x001C5CC0,172,video.c,,IPUhandler,int IPUhandler(int riff_nr)
+0x001C5D70,300,video.c,,VideoSetAlphaBlend,void VideoSetAlphaBlend(void)
+0x001C5EA0,640,video.c,,TexturedVideoSprite,"void TexturedVideoSprite(int riff_nr, int storeMode, int Video_texbp, int x, int y, int x1, int y1, int z, int r, int g, int b, int alpha, int u0, int v0, int u1, int v1, VID_DRAW_EFFECTS *draw_fx, char draw_sprite)"
+0x001C6120,344,video.c,,Draw_Video,"void Draw_Video(int riff_nr, int mode, VID_DRAW_EFFECTS *draw_fx, int x, int y, int w, int h, int base_z)"
+0x001C6278,632,video.c,,Play_Video_IPU,"void Play_Video_IPU(VIDEO_RIFF *video, int riff_nr)"
+0x001C64F0,712,video.c,,Load_Video_to_mem,"int Load_Video_to_mem(VIDEO_RIFF *video_riff, MOVIE_DATA *movie, char mode, char *filename)"
+0x001C67B8,252,video.c,,cleanup_riff_data,void cleanup_riff_data(void)
+0x001C68B8,28,video.c,,out_of_video_memory,void out_of_video_memory(void)
+0x001C68D8,16,video.c,,video_riff_palette_delete_cancel,void video_riff_palette_delete_cancel(void)
+0x001C68E8,308,video.c,,video_riff_palette_delete_ok,void video_riff_palette_delete_ok(void)
+0x001C6A20,100,video.c,,video_riff_palette_delete,"int video_riff_palette_delete(char *name, PALETTE *palette, int palette_index)"
+0x001C6A88,828,video.c,,VS_trim_video,void VS_trim_video(int m)
+0x001C6DC8,2052,video.c,,Load_Video_Library_Riff,"int Load_Video_Library_Riff(char *fullpath, char *tname, int index)"
+0x001C75D0,40,video.c,,Load_Video_User_Riff,"void Load_Video_User_Riff(char *fullpath, char *name, int index)"
+0x001C75F8,44,video.c,,disable_video_system,void disable_video_system(void)
+0x001C7628,56,video.c,,enable_video_system,void enable_video_system(void)
+0x001C7660,140,video.c,,init_video_system,void init_video_system(void)
+0x001C76F0,1040,video.c,,display_fullScreen_info,void display_fullScreen_info(int track_pos)
+0x001C7B00,1208,video.c,,VS_Play_Routine,"int VS_Play_Routine(int track_pos, int x, int y, int w, int h, int base_z, int edit_column, char draw_second, int x_2, int y_2, int w_2, int h_2, int base_z_2)"
+0x001C7FB8,128,video.c,,VS_Preview_Stop,void VS_Preview_Stop(void)
+0x001C8038,308,video.c,,VS_Preview_Play,void VS_Preview_Play(void)
+0x001C8170,132,video.c,,VS_Preview_Riff,"void VS_Preview_Riff(char *filename, int lib_mode, int index)"
+0x001C81F8,52,video.c,,IPUDmaAddr,void *IPUDmaAddr(void *val)
+0x001C8230,36,video.c,,scTag,"void scTag(u_int *p, void *addr, u_int id, u_int qwc)"
+0x001C8258,108,vid_text.c,,VT_Delete_text,void VT_Delete_text(int index_nr)
+0x001C82C8,152,vid_text.c,,VT_get_free_slot,int VT_get_free_slot(void)
+0x001C8360,348,vid_text.c,,New_Text_data,int New_Text_data(int riff_nr)
+0x001C84C0,348,vid_text.c,,Change_Text_Size,void Change_Text_Size(char *name)
+0x001C8620,1148,vid_text.c,,Draw_Video_Text,"void Draw_Video_Text(int texbp, VID_DRAW_EFFECTS *draw_fx, char draw_sprite, char mode, int x, int y, int w, int h, int z)"
+0x001C8AA0,372,vid_text.c,,Process_Video_Text,"void Process_Video_Text(int riff_nr, int x, int y, int w, int h, int z, VID_DRAW_EFFECTS *draw_fx, int mode)"
+0x001C8C18,1016,vid_text.c,,update_icons_text_ed,void update_icons_text_ed(void)
+0x001C9010,384,vid_text.c,,video_text_confirm,"void video_text_confirm(char *the_text1, char *the_text2)"
+0x001C9190,216,vid_text.c,,bring_out_the_keyboard_for_text_editing,void bring_out_the_keyboard_for_text_editing(void)
+0x001C9268,76,vid_text.c,,cancel_text_ok,void cancel_text_ok(void)
+0x001C92B8,72,vid_text.c,,confirm_text_ok,void confirm_text_ok(void)
+0x001C9300,440,vid_text.c,,process_buttons_text_ed,void process_buttons_text_ed(void)
+0x001C94B8,432,vid_text.c,,draw_in_start_end_frame,void draw_in_start_end_frame(void)
+0x001C9668,212,vid_text.c,,text_edit_loop,void text_edit_loop(void)
+0x001C9740,80,vid_effect.c,,get_blob_button,BUTTON *get_blob_button(int x)
+0x001C9790,52,vid_effect.c,,get_track1_button,BUTTON *get_track1_button(void)
+0x001C97C8,52,vid_effect.c,,get_track2_button,BUTTON *get_track2_button(void)
+0x001C9800,52,vid_effect.c,,get_track3_button,BUTTON *get_track3_button(void)
+0x001C9838,52,vid_effect.c,,get_track4_button,BUTTON *get_track4_button(void)
+0x001C9870,52,vid_effect.c,,get_scrollr_left_button,BUTTON *get_scrollr_left_button(void)
+0x001C98A8,52,vid_effect.c,,get_scrollr_right_button,BUTTON *get_scrollr_right_button(void)
+0x001C98E0,52,vid_effect.c,,get_scrollg_left_button,BUTTON *get_scrollg_left_button(void)
+0x001C9918,52,vid_effect.c,,get_scrollg_right_button,BUTTON *get_scrollg_right_button(void)
+0x001C9950,52,vid_effect.c,,get_scrollb_left_button,BUTTON *get_scrollb_left_button(void)
+0x001C9988,52,vid_effect.c,,get_scrollb_right_button,BUTTON *get_scrollb_right_button(void)
+0x001C99C0,52,vid_effect.c,,get_len2_button,BUTTON *get_len2_button(void)
+0x001C99F8,52,vid_effect.c,,get_len4_button,BUTTON *get_len4_button(void)
+0x001C9A30,52,vid_effect.c,,get_layer_fx_icon_button,BUTTON *get_layer_fx_icon_button(void)
+0x001C9A68,52,vid_effect.c,,get_ramp1_top_button,BUTTON *get_ramp1_top_button(void)
+0x001C9AA0,52,vid_effect.c,,get_point_1_button,BUTTON *get_point_1_button(void)
+0x001C9AD8,52,vid_effect.c,,get_point_2_button,BUTTON *get_point_2_button(void)
+0x001C9B10,52,vid_effect.c,,get_point_3_button,BUTTON *get_point_3_button(void)
+0x001C9B48,52,vid_effect.c,,get_point_4_button,BUTTON *get_point_4_button(void)
+0x001C9B80,52,vid_effect.c,,get_masterfx_kaleidoscope_button,BUTTON *get_masterfx_kaleidoscope_button(void)
+0x001C9BB8,52,vid_effect.c,,get_videoslider_red,int get_videoslider_red(void)
+0x001C9BF0,48,vid_effect.c,,get_option_slider_1,int get_option_slider_1(void)
+0x001C9C20,48,vid_effect.c,,get_option_slider_2,int get_option_slider_2(void)
+0x001C9C50,48,vid_effect.c,,get_master_slider_1,int get_master_slider_1(void)
+0x001C9C80,48,vid_effect.c,,get_master_slider_2,int get_master_slider_2(void)
+0x001C9CB0,152,vid_effect.c,,effect_riffs_created,int effect_riffs_created(void)
+0x001C9D48,64,vid_effect.c,,vfx_init_proc_ptr,void vfx_init_proc_ptr(void)
+0x001C9D88,152,vid_effect.c,,vfx_get_proc_index,int vfx_get_proc_index(void)
+0x001C9E20,216,vid_effect.c,,vfx_new_proc_effect,int vfx_new_proc_effect(void)
+0x001C9EF8,144,vid_effect.c,,vfx_proc_index_free,void vfx_proc_index_free(int fx_nr)
+0x001C9F88,128,vid_effect.c,,vfx_toggle_full_screen,void vfx_toggle_full_screen(void)
+0x001CA008,248,vid_effect.c,,slider2target,int slider2target(int slider)
+0x001CA100,304,vid_effect.c,,target2slider,int target2slider(int target)
+0x001CA230,584,vid_effect.c,,vfx_constraint,"float vfx_constraint(int constraint, int edit_track, int option)"
+0x001CA478,2728,vid_effect.c,,vfx_update_riff,void vfx_update_riff(void)
+0x001CAF20,552,vid_effect.c,,vfx_update_edit_track,void vfx_update_edit_track(void)
+0x001CB148,384,vid_effect.c,,vfx_update_length,void vfx_update_length(void)
+0x001CB2C8,1072,vid_effect.c,,vfx_update_option,void vfx_update_option(void)
+0x001CB6F8,576,vid_effect.c,,vfx_update_points,void vfx_update_points(void)
+0x001CB938,3552,vid_effect.c,,vfx_update_ramp_polys,void vfx_update_ramp_polys(void)
+0x001CC718,252,vid_effect.c,,vfx_update_mute_track,void vfx_update_mute_track(void)
+0x001CC818,500,vid_effect.c,,over_vfx_icon,"int over_vfx_icon(int icon, int apply_gravity)"
+0x001CCA10,676,vid_effect.c,,vfx_draw_video,void vfx_draw_video(void)
+0x001CCCB8,180,vid_effect.c,,vfx_accept_changes,void vfx_accept_changes(void)
+0x001CCD70,1416,vid_effect.c,,vfx_reject_changes,void vfx_reject_changes(void)
+0x001CD2F8,132,vid_effect.c,,vfx_option_slider_1_callback,void vfx_option_slider_1_callback(int value)
+0x001CD380,132,vid_effect.c,,vfx_option_slider_2_callback,void vfx_option_slider_2_callback(int value)
+0x001CD408,92,vid_effect.c,,vfx_master_slider_1_callback,void vfx_master_slider_1_callback(int value)
+0x001CD468,92,vid_effect.c,,vfx_master_slider_2_callback,void vfx_master_slider_2_callback(int value)
+0x001CD4C8,9080,vid_effect.c,,vfx_loop,int vfx_loop(void)
+0x001CF840,280,vid_effect.c,,vfx_close,int vfx_close(void)
+0x001CF958,84,vid_effect.c,,vfx_can_close,int vfx_can_close(void)
+0x001CF9B0,640,vid_effect.c,,vfx_top_offset,"int vfx_top_offset(int x, int y, int z, unsigned char alpha)"
+0x001CFC30,356,vid_effect.c,,vfx_bot_offset,"int vfx_bot_offset(int x, int y, int z, unsigned char alpha)"
+0x001CFD98,1788,vid_effect.c,,vfx_set_icon,"void vfx_set_icon(int icon_nr, int x, int y, int z, int r, int g, int b, int a, int icon_id, int tool_tip)"
+0x001D0498,1372,vid_effect.c,,vfx_library_click_action,"void vfx_library_click_action(char *fullpath, char *name, int index)"
+0x001D09F8,88,vid_effect.c,,vfx_rename_confirmed,void vfx_rename_confirmed(char *the_text)
+0x001D0A50,96,vid_effect.c,,vfx_rename,void vfx_rename(BUTTON *btn)
+0x001D0AB0,232,vid_effect.c,,vfx_perform_undo_redo,int vfx_perform_undo_redo(void)
+0x001D0B98,132,vid_effect.c,,vfx_set_undo_breakpoint,void vfx_set_undo_breakpoint(void)
+0x001D0C20,500,vid_effect.c,,vfx_fixup_frames,void vfx_fixup_frames(void)
+0x001D0E18,216,vid_effect.c,,vfx_find_max_length_by_pos,"int vfx_find_max_length_by_pos(int track, int offset)"
+0x001D0EF0,468,vid_effect.c,,vfx_find_max_length,int vfx_find_max_length(int riff_nr)
+0x001D10C8,9788,vid_effect.c,,vfx_init,"int vfx_init(int riff_nr, int column, int row)"
+0x001D3708,688,vid_fxproc.c,,FX_feedback_sprite,"void FX_feedback_sprite(int storeMode, int addr, int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b, int u0, int v0, int u1, int v1, int Zval, int a0, int a1)"
+0x001D39B8,356,vid_fxproc.c,,FX_set_sliders_to_default,void FX_set_sliders_to_default(VID_PROC_FX *proc_fx)
+0x001D3B20,1232,vid_fxproc.c,,FX_initialise_video_riff,void FX_initialise_video_riff(VID_PROC_EFFECTS_RIFF *vid_fx_riff)
+0x001D3FF0,276,vid_fxproc.c,,FX_initialise_vidfx_default,void FX_initialise_vidfx_default(void)
+0x001D4108,228,vid_fxproc.c,,FX_set_vidfx_default,"void FX_set_vidfx_default(int video_nr, VID_DRAW_EFFECTS *vid_draw_fx)"
+0x001D41F0,860,vid_fxproc.c,,FX_evaluate_target_variable,"float FX_evaluate_target_variable(TARGET_VARIABLE *target_variable, VID_CONSTRAINTS *vid_constraint, float slider_value)"
+0x001D4550,376,vid_fxproc.c,,FX_evaluate_target,"float FX_evaluate_target(VID_PROC_FX *procfx, int target_nr, int sub_nr)"
+0x001D46C8,1140,vid_fxproc.c,,FX_reset_fx,"void FX_reset_fx(int song_pos, int preview)"
+0x001D4B40,40,vid_fxproc.c,,FX_reset_video_fx,void FX_reset_video_fx(void)
+0x001D4B68,5188,vid_fxproc.c,,FX_process_video_fx,"int FX_process_video_fx(int video_nr, int song_position, VID_DRAW_EFFECTS *vid_draw_fx)"
+0x001D5FB0,56,vid_fxproc.c,,FX_reset_clamp,void FX_reset_clamp(void)
+0x001D5FE8,2120,vid_fxproc.c,,Kaleidoscope,"void Kaleidoscope(int storeMode, int texLoc, int xpos, int ypos, int w, int h, int Zval)"
+0x001D6830,208,vid_fxproc.c,,FX_save_video_preview,void FX_save_video_preview(void)
+0x001D6900,1048,vid_fxproc.c,,FX_load_video_preview,void FX_load_video_preview(int bFrameEnd)
+0x001D6D18,436,vid_fxproc.c,,FX_process_global_fx,"void FX_process_global_fx(int song_pos, int x, int y, int w, int h)"
+0x001D6ED0,140,vid_fxproc.c,,FX_save_fx,void FX_save_fx(VIDEO_RIFF *riff)
+0x001D6F60,168,vid_fxproc.c,,FX_load_fx,int FX_load_fx(char *filename)
+0x001D7008,160,vid_fxproc.c,,FX_initialise,void FX_initialise(void)
+0x001D70A8,84,vid_fxfunc.c,,getsine,float getsine(float v)
+0x001D7100,136,vid_fxfunc.c,,gethalfsine,float gethalfsine(float v)
+0x001D7188,84,vid_fxfunc.c,,getcos,float getcos(float v)
+0x001D71E0,136,vid_fxfunc.c,,gethalfcos,float gethalfcos(float v)
+0x001D7268,456,vid_fxfunc.c,,gettri,float gettri(float x)
+0x001D7430,140,vid_fxfunc.c,,gethalftri,float gethalftri(float x)
+0x001D74C0,504,vid_fxfunc.c,,getcotri,float getcotri(float x)
+0x001D76B8,140,vid_fxfunc.c,,gethalfcotri,float gethalfcotri(float x)
+0x001D7748,584,vid_fxfunc.c,,getramp,float getramp(float x)
+0x001D7990,140,vid_fxfunc.c,,gethalframp,float gethalframp(float x)
+0x001D7A20,632,vid_fxfunc.c,,getcoramp,float getcoramp(float x)
+0x001D7C98,140,vid_fxfunc.c,,gethalfcoramp,float gethalfcoramp(float x)
+0x001D7D28,428,vid_fxfunc.c,,getsquare,float getsquare(float x)
+0x001D7ED8,140,vid_fxfunc.c,,gethalfsquare,float gethalfsquare(float x)
+0x001D7F68,476,vid_fxfunc.c,,getcosquare,float getcosquare(float x)
+0x001D8148,140,vid_fxfunc.c,,gethalfcosquare,float gethalfcosquare(float x)
+0x001D81D8,428,vid_fxfunc.c,,getpulse25,float getpulse25(float x)
+0x001D8388,140,vid_fxfunc.c,,gethalfpulse25,float gethalfpulse25(float x)
+0x001D8418,476,vid_fxfunc.c,,getcopulse25,float getcopulse25(float x)
+0x001D85F8,140,vid_fxfunc.c,,gethalfcopulse25,float gethalfcopulse25(float x)
+0x001D8688,428,vid_fxfunc.c,,getpulse75,float getpulse75(float x)
+0x001D8838,140,vid_fxfunc.c,,gethalfpulse75,float gethalfpulse75(float x)
+0x001D88C8,476,vid_fxfunc.c,,getcopulse75,float getcopulse75(float x)
+0x001D8AA8,140,vid_fxfunc.c,,gethalfcopulse75,float gethalfcopulse75(float x)
+0x001D8B38,132,vid_fxfunc.c,,getnoise,float getnoise(float x)
+0x001D8BC0,64,vid_fxfunc.c,,getdefault,float getdefault(float x)
+0x001D8C00,448,vid_fxfunc.c,,initialise_fx_func,void initialise_fx_func(void)
+0x001D8DC0,436,vstills.c,,draw_in_start_end_frame_still,void draw_in_start_end_frame_still(void)
+0x001D8F78,1016,vstills.c,,update_icons_stills_ed,void update_icons_stills_ed(void)
+0x001D9370,76,vstills.c,,cancel_still_ok,void cancel_still_ok(void)
+0x001D93C0,72,vstills.c,,confirm_still_ok,void confirm_still_ok(void)
+0x001D9408,424,vstills.c,,process_buttons_stills_ed,void process_buttons_stills_ed(void)
+0x001D95B0,300,vstills.c,,Still_edit_loop,void Still_edit_loop(void)
+0x001D96E0,228,video_ed.c,,zap_video_now,void zap_video_now(void)
+0x001D97C8,336,video_ed.c,,grab_slider,void grab_slider(BUTTON *btn)
+0x001D9918,2168,video_ed.c,,Sort_out_srart_end_slider,void Sort_out_srart_end_slider(void)
+0x001DA190,404,video_ed.c,,Get_alloc_percentage,int Get_alloc_percentage(void)
+0x001DA328,496,video_ed.c,,out_of_video_memory_editor,void out_of_video_memory_editor(void)
+0x001DA518,500,video_ed.c,,set_play_speed_icon,void set_play_speed_icon(int frame_kick)
+0x001DA710,2168,video_ed.c,,undo_redo_video_load_video,"int undo_redo_video_load_video(int a, int b, int c, int d, int e, int f)"
+0x001DAF88,116,video_ed.c,,video_add_undo_redo,void video_add_undo_redo(int undo_type)
+0x001DB000,740,video_ed.c,,change_play_type,void change_play_type(BUTTON *btn)
+0x001DB2E8,192,video_ed.c,,video_edit_full_screen_preview,void video_edit_full_screen_preview(void)
+0x001DB3A8,40,video_ed.c,,remove_full_screen_icon,void remove_full_screen_icon(void)
+0x001DB3D0,44,video_ed.c,,display_full_screen_icon,void display_full_screen_icon(void)
+0x001DB400,244,video_ed.c,,full_screen_preview,void full_screen_preview(BUTTON *btn)
+0x001DB4F8,1256,video_ed.c,,Check_the_lengths,void Check_the_lengths(void)
+0x001DB9E0,1036,video_ed.c,,video_library_click_action,"void video_library_click_action(char *fullpath, char *name, int index)"
+0x001DBDF0,556,video_ed.c,,Go_to_video_ed,void Go_to_video_ed(BUTTON *btn)
+0x001DC020,1208,video_ed.c,,Go_to_stills_ed,void Go_to_stills_ed(BUTTON *btn)
+0x001DC4D8,1244,video_ed.c,,Go_to_text_ed,void Go_to_text_ed(BUTTON *btn)
+0x001DC9B8,3296,video_ed.c,,Save_riff_to_track,void Save_riff_to_track(void)
+0x001DD698,3288,video_ed.c,,Setup_edit_riff,"void Setup_edit_riff(int riff_nr, int row, int column)"
+0x001DE370,536,video_ed.c,,setup_sprite,"void setup_sprite(int index, int x, int y, int z, int w, int h, int r, int g, int b)"
+0x001DE588,548,video_ed.c,,setup_line_markers,"void setup_line_markers(int index, int x, int y, int z, int w, int h, int r, int g, int b)"
+0x001DE7B0,452,video_ed.c,,workout_riff_pos,void workout_riff_pos(void)
+0x001DE978,872,video_ed.c,,work_out_gauge_length,"void work_out_gauge_length(int x, int y)"
+0x001DECE0,92,video_ed.c,,riff_name_accept,void riff_name_accept(char *the_text)
+0x001DED40,132,video_ed.c,,rename_video_riff,void rename_video_riff(BUTTON *btn)
+0x001DEDC8,44,video_ed.c,,video_palette_delete_cancel,void video_palette_delete_cancel(void)
+0x001DEDF8,752,video_ed.c,,video_palette_delete_ok,void video_palette_delete_ok(void)
+0x001DF0E8,140,video_ed.c,,video_palette_delete,"void video_palette_delete(char *name, PALETTE *palette, int palette_index)"
+0x001DF178,1176,video_ed.c,,video_palette_click_action,"void video_palette_click_action(char *name, PALETTE *palette, int palette_index)"
+0x001DF610,2308,video_ed.c,,Frame_start_end_change_over_picture,void Frame_start_end_change_over_picture(void)
+0x001DFF18,592,video_ed.c,,Draw_Start_and_End_Frames,void Draw_Start_and_End_Frames(void)
+0x001E0168,384,video_ed.c,,change_play_mode,void change_play_mode(BUTTON *btn)
+0x001E02E8,1296,video_ed.c,,display_video_ed_text,void display_video_ed_text(void)
+0x001E07F8,556,video_ed.c,,set_alpha_mode,void set_alpha_mode(BUTTON *btn)
+0x001E0A28,236,video_ed.c,,change_play_direction,void change_play_direction(BUTTON *btn)
+0x001E0B18,416,video_ed.c,,set_riff_length,void set_riff_length(BUTTON *btn)
+0x001E0CB8,420,video_ed.c,,set_visible_layer,void set_visible_layer(BUTTON *btn)
+0x001E0E60,636,video_ed.c,,process_vedit_buttons,void process_vedit_buttons(void)
+0x001E10E0,288,video_ed.c,,setup_icon,"int setup_icon(int index, int x, int y, int z, int w, int h, unsigned char r, unsigned char g, unsigned char b, int alpha_d, int flip, BUTTON **btn, void (*on_click)(), int tool_tip)"
+0x001E1200,44,video_ed.c,,videoedit_can_close,int videoedit_can_close(void)
+0x001E1230,1836,video_ed.c,,videoedit_close,int videoedit_close(void)
+0x001E1960,2316,video_ed.c,,videoedit_xyzaoffset_bottom,"int videoedit_xyzaoffset_bottom(int x, int y, int z, unsigned char alpha_d)"
+0x001E2270,1792,video_ed.c,,videoedit_xyzaoffset,"int videoedit_xyzaoffset(int x, int y, int z, unsigned char alpha_d)"
+0x001E2970,84,video_ed.c,,cancel_ok,void cancel_ok(void)
+0x001E29C8,68,video_ed.c,,confirm_ok,void confirm_ok(void)
+0x001E2A10,244,video_ed.c,,process_pad,void process_pad(void)
+0x001E2B08,5580,video_ed.c,,init_Video_Riff_Edit,"void init_Video_Riff_Edit(int riff_nr, int column, int row)"
+0x001E40D8,404,video_ed.c,,videoedit_mode_init,int videoedit_mode_init(void)
+0x001E4270,1824,video_ed.c,,update_icons,void update_icons(void)
+0x001E4990,316,video_ed.c,,video_edit_mode_loop,void video_edit_mode_loop(void)
+0x001E4AD0,252,video_ed.c,,Video_Edit_Loop,int Video_Edit_Loop(void)
+0x001E4BD0,168,video_ed.c,,VS_Preview_video_Stop,void VS_Preview_video_Stop(void)
+0x001E4C78,308,video_ed.c,,VS_Preview_video_Play,void VS_Preview_video_Play(void)
+0x001E4DB0,956,video_ed.c,,VS_Preview_video,"void VS_Preview_video(char *filename, int lib_mode, int index)"
+0x001E5170,108,vu1man.c,,VU1_Init,void VU1_Init(void)
+0x001E51E0,1380,vu1man.c,,VU1_AddCode,"void VU1_AddCode(u_int *pBegin, int nId)"
+0x001E5748,164,wadload.c,,AsyncInit,int AsyncInit(int MaxItems)
+0x001E57F0,100,wadload.c,,ASyncFree,int ASyncFree(void)
+0x001E5858,92,wadload.c,,ASyncClose,int ASyncClose(void)
+0x001E58B8,396,wadload.c,,AsyncAdd,"int AsyncAdd(int type, int userId, char *filename, char *name, void (*CallBack)())"
+0x001E5A48,132,wadload.c,,ASyncIsEmpty,int ASyncIsEmpty(void)
+0x001E5AD0,696,wadload.c,,ASyncProcessQueue,int ASyncProcessQueue(void)
+0x001E5D88,648,wadload.c,static,WadMiniMemUpdate,void WadMiniMemUpdate(void)
+0x001E6010,392,wadload.c,,WadInit,"void WadInit(int wad_nr, char *wad_data, char *wad_index)"
+0x001E6198,1408,wadload.c,,WadMiniInit,int WadMiniInit(char *pFilename)
+0x001E6718,424,wadload.c,,WadMiniExit,void WadMiniExit(int *pId)
+0x001E68C0,156,wadload.c,,WadPos,"int WadPos(char *s1, char *s2)"
+0x001E6960,108,wadload.c,,WadFixName,void WadFixName(char *pName)
+0x001E69D0,924,wadload.c,,WadFindFile,"int WadFindFile(int wad_nr, char *name)"
+0x001E6D70,192,wadload.c,,WadGetLogicalSectorNr,"int WadGetLogicalSectorNr(int wad_nr, char *name)"
+0x001E6E30,344,wadload.c,,WadReadAlloc,"char *WadReadAlloc(int wad_nr, char *name)"
+0x001E6F88,520,wadload.c,,WadReadAllocProgress,"char *WadReadAllocProgress(int wad_nr, char *name, void (*progress_fn)())"
+0x001E7190,688,wadload.c,,WadPositionFile,"int WadPositionFile(int wad_nr, char *name)"
+0x001E7440,200,wadload.c,,WadFileLen,"int WadFileLen(int wad_nr, char *name)"
+0x001E7508,196,wadload.c,,WadReadFile,"int WadReadFile(int wad_nr, char *buffer, int nrbytes)"
+0x001E75D0,804,wadload.c,,WadFindFirst,"int WadFindFirst(int wad_nr, char *name, FINDFILE *ff)"
+0x001E78F8,148,wadload.c,,WadFindNext,int WadFindNext(FINDFILE *ff)
+0x001E7990,208,wadload.c,,WadFindPrev,"int WadFindPrev(int wad_nr, FINDFILE *ff)"
+0x001E7A60,256,wadload.c,,DirectoryRead,"void DirectoryRead(int wad_nr, DIRECTORYINFO *directoryinfo, char *subdir)"
+0x001E7B60,56,wadload.c,,DirectoryCount,int DirectoryCount(DIRECTORYINFO *directoryinfo)
+0x001E7B98,96,wadload.c,,DirectoryItem,"void DirectoryItem(DIRECTORYINFO *directoryinfo, int index, char *outbuffer)"
+0x001E7BF8,80,wadload.c,,DirectoryItemSize,"int DirectoryItemSize(DIRECTORYINFO *directoryinfo, int index)"
+0x001E7C48,420,wadload.c,,DirectoryGetPath,"void DirectoryGetPath(int wad_nr, DIRECTORYINFO *directoryinfo, char *outbuffer)"
+0x001E7DF0,608,wadload.c,,game_disc_in,int game_disc_in(void)
+0x001E8050,904,wadload.c,,WadGetFileLoadSize,"int WadGetFileLoadSize(int wad_nr, char *name)"
+0x001E83D8,196,soundconv.c,,oldpcm2vagSize,int oldpcm2vagSize(int size)
+0x001E84A0,172,soundconv.c,,pcm2vagSize,int pcm2vagSize(int size)
+0x001E8550,128,soundconv.c,,vag2pcmSize,int vag2pcmSize(int size)
+0x001E85D0,704,soundconv.c,,pack,"int pack(int **workSpace, unsigned char *dest, int predict_nr, int shift_factor, char clear)"
+0x001E8890,1096,soundconv.c,,find_predict,"int find_predict(short *samples, int **buffer, int *predict_nr, int *shift_factor, char clear)"
+0x001E8CD8,584,soundconv.c,,pcm2vag,"int pcm2vag(u_char *source, u_char *dest, int nr_samples, int mark_last_block)"
+0x001E8F20,936,soundconv.c,,vag2pcm,"int vag2pcm(u_char *source, u_char *dest, int nr_samples)"
+0x001E92C8,7392,progress.c,,create_progress_bar,void create_progress_bar(char *message)
+0x001EAFA8,112,progress.c,,destroy_progress_bar,void destroy_progress_bar(void)
+0x001EB018,64,progress.c,,update_progress_bar_range,"void update_progress_bar_range(float min, float max)"
+0x001EB058,348,progress.c,static,_update_progress_bar_value,void _update_progress_bar_value(float value)
+0x001EB1B8,276,progress.c,,update_progress_bar_value,void update_progress_bar_value(float value)
+0x001EB2D0,56,progress.c,,update_progress_bar_scale_offs,"void update_progress_bar_scale_offs(float scale, float offset)"
+0x001EB308,80,progress.c,,update_progress_bar_sub_value,void update_progress_bar_sub_value(float value)
+0x001EB358,156,audiodec.c,static,changeMasterVolume,void changeMasterVolume(u_int val)
+0x001EB3F8,92,audiodec.c,static,changeInputVolume,void changeInputVolume(u_int val)
+0x001EB458,364,audiodec.c,static,iopGetArea,"void iopGetArea(int *pd0, int *d0, int *pd1, int *d1, AudioDec *ad, int pos)"
+0x001EB5C8,196,audiodec.c,static,sendToIOP,"int sendToIOP(int dst, u_char *src, int size)"
+0x001EB690,580,audiodec.c,static,sendToIOP2area,"int sendToIOP2area(int pd0, int d0, int pd1, int d1, u_char *ps0, int s0, u_char *ps1, int s1)"
+0x001EB8D8,360,audiodec.c,,audioDecCreate,"int audioDecCreate(AudioDec *ad, u_char *buff, int buffSize, int iopBuffSize)"
+0x001EBA40,100,audiodec.c,,audioDecDelete,int audioDecDelete(AudioDec *ad)
+0x001EBAA8,180,audiodec.c,,audioDecPause,void audioDecPause(AudioDec *ad)
+0x001EBB60,160,audiodec.c,,audioDecResume,void audioDecResume(AudioDec *ad)
+0x001EBC00,56,audiodec.c,,audioDecStart,void audioDecStart(AudioDec *ad)
+0x001EBC38,120,audiodec.c,,audioDecReset,void audioDecReset(AudioDec *ad)
+0x001EBCB0,392,audiodec.c,,audioDecBeginPut,"void audioDecBeginPut(AudioDec *ad, u_char **ptr0, int *len0, u_char **ptr1, int *len1)"
+0x001EBE38,268,audiodec.c,,audioDecEndPut,"void audioDecEndPut(AudioDec *ad, int size)"
+0x001EBF48,72,audiodec.c,,audioDecIsPreset,int audioDecIsPreset(AudioDec *ad)
+0x001EBF90,764,audiodec.c,,audioDecSendToIOP,int audioDecSendToIOP(AudioDec *ad)
+0x001EC290,296,videodec.c,,videoDecCreate,"int videoDecCreate(VideoDec *vd, u_char *mpegWork, int mpegWorkSize, u_long128 *data, u_long128 *tag, int tagSize, TimeStamp *pts, int n_pts)"
+0x001EC3B8,80,videodec.c,,videoDecSetDecodeMode,"void videoDecSetDecodeMode(VideoDec *vd, int ni, int np, int nb)"
+0x001EC408,100,videodec.c,,videoDecSetStream,"int videoDecSetStream(VideoDec *vd, int strType, int ch, sceMpegCallback cb, void *data)"
+0x001EC470,96,videodec.c,,videoDecBeginPut,"void videoDecBeginPut(VideoDec *vd, u_char **ptr0, int *len0, u_char **ptr1, int *len1)"
+0x001EC4D0,72,videodec.c,,videoDecEndPut,"void videoDecEndPut(VideoDec *vd, int size)"
+0x001EC518,44,videodec.c,,videoDecReset,void videoDecReset(VideoDec *vd)
+0x001EC548,88,videodec.c,,videoDecDelete,int videoDecDelete(VideoDec *vd)
+0x001EC5A0,48,videodec.c,,videoDecAbort,void videoDecAbort(VideoDec *vd)
+0x001EC5D0,56,videodec.c,,videoDecGetState,u_int videoDecGetState(VideoDec *vd)
+0x001EC608,80,videodec.c,,videoDecSetState,"u_int videoDecSetState(VideoDec *vd, u_int state)"
+0x001EC658,144,videodec.c,,videoDecPutTs,"int videoDecPutTs(VideoDec *vd, long pts_val, long dts_val, u_char *start, int len)"
+0x001EC6E8,80,videodec.c,,videoDecInputCount,int videoDecInputCount(VideoDec *vd)
+0x001EC738,104,videodec.c,,videoDecInputSpaceCount,int videoDecInputSpaceCount(VideoDec *vd)
+0x001EC7A0,300,videodec.c,,videoDecFlush,int videoDecFlush(VideoDec *vd)
+0x001EC8D0,112,videodec.c,,videoDecIsFlushed,int videoDecIsFlushed(VideoDec *vd)
+0x001EC940,144,videodec.c,,videoDecMain,void videoDecMain(VideoDec *vd)
+0x001EC9D0,592,videodec.c,,decBs0,int decBs0(VideoDec *vd)
+0x001ECC20,56,videodec.c,,mpegError,"int mpegError(sceMpeg *mp, sceMpegCbDataError *cberror, void *anyData)"
+0x001ECC58,88,videodec.c,,mpegNodata,"int mpegNodata(sceMpeg *mp, sceMpegCbData *cbdata, void *anyData)"
+0x001ECCB0,80,videodec.c,,mpegStopDMA,"int mpegStopDMA(sceMpeg *mp, sceMpegCbData *cbdata, void *anyData)"
+0x001ECD00,80,videodec.c,,mpegRestartDMA,"int mpegRestartDMA(sceMpeg *mp, sceMpegCbData *cbdata, void *anyData)"
+0x001ECD50,112,videodec.c,,mpegTS,"int mpegTS(sceMpeg *mp, sceMpegCbDataTimeStamp *cbts, void *anyData)"
+0x001ECDC0,488,videodec.c,static,cpy2area,"int cpy2area(u_char *pd0, int d0, u_char *pd1, int d1, u_char *ps0, int s0, u_char *ps1, int s1)"
+0x001ECFA8,92,movie.c,,init_FMV_system,void init_FMV_system(void)
+0x001ED008,60,movie.c,,DmaAddr,void *DmaAddr(void *val)
+0x001ED048,68,movie.c,,UncAddr,void *UncAddr(void *val)
+0x001ED090,524,movie.c,,PlayFMV,"void PlayFMV(char *name, int play_audio, int allow_exit_flag)"
+0x001ED2A0,108,movie.c,,playMovie,void playMovie(char *name)
+0x001ED310,788,movie.c,static,readMpeg,"int readMpeg(VideoDec *vd, ReadBuf *rb, StrFile *file)"
+0x001ED628,52,movie.c,,switchThread,void switchThread(void)
+0x001ED660,88,movie.c,static,isAudioOK,int isAudioOK(void)
+0x001ED6B8,808,movie.c,static,initAll,void initAll(char *bsfilename)
+0x001ED9E0,244,movie.c,static,termAll,void termAll(void)
+0x001EDAD8,80,movie.c,static,defMain,int defMain(void)
+0x001EDB28,36,movie.c,,ErrMessage,void ErrMessage(char *message)
+0x001EDB50,56,movie.c,,proceedAudio,void proceedAudio(void)
+0x001EDB88,400,movie.c,,videoCallback,"int videoCallback(sceMpeg *mp, sceMpegCbDataStr *str, void *data)"
+0x001EDD18,388,movie.c,,pcmCallback,"int pcmCallback(sceMpeg *mp, sceMpegCbDataStr *str, void *data)"
+0x001EDEA0,488,movie.c,static,copy2area,"int copy2area(u_char *pd0, int d0, u_char *pd1, int d1, u_char *ps0, int s0, u_char *ps1, int s1)"
+0x001EE088,188,vobuf.c,,voBufCreate,"void voBufCreate(VoBuf *f, VoData *data, VoTag *tag, int size)"
+0x001EE148,36,vobuf.c,,voBufDelete,void voBufDelete(VoBuf *f)
+0x001EE170,52,vobuf.c,,voBufReset,void voBufReset(VoBuf *f)
+0x001EE1A8,72,vobuf.c,,voBufIsFull,int voBufIsFull(VoBuf *f)
+0x001EE1F0,172,vobuf.c,,voBufIncCount,void voBufIncCount(VoBuf *f)
+0x001EE2A0,116,vobuf.c,,voBufGetData,VoData *voBufGetData(VoBuf *f)
+0x001EE318,64,vobuf.c,,voBufIsEmpty,int voBufIsEmpty(VoBuf *f)
+0x001EE358,168,vobuf.c,,voBufGetTag,VoTag *voBufGetTag(VoBuf *f)
+0x001EE400,76,vobuf.c,,voBufDecCount,void voBufDecCount(VoBuf *f)
+0x001EE450,100,vibuf.c,,IsPtsInRegion,"int IsPtsInRegion(int tgt, int pos, int len, int size)"
+0x001EE4B8,156,vibuf.c,,getFIFOindex,"int getFIFOindex(ViBuf *f, void *addr)"
+0x001EE558,124,vibuf.c,,setD3_CHCR,void setD3_CHCR(u_int val)
+0x001EE5D8,124,vibuf.c,,setD4_CHCR,void setD4_CHCR(u_int val)
+0x001EE658,84,vibuf.c,,scTag2,"void scTag2(QWORD *q, void *addr, u_int id, u_int qwc)"
+0x001EE6B0,224,vibuf.c,,viBufCreate,"int viBufCreate(ViBuf *f, u_long128 *data, u_long128 *tag, int size, TimeStamp *ts, int n_ts)"
+0x001EE790,564,vibuf.c,,viBufReset,int viBufReset(ViBuf *f)
+0x001EE9C8,416,vibuf.c,,viBufBeginPut,"void viBufBeginPut(ViBuf *f, u_char **ptr0, int *len0, u_char **ptr1, int *len1)"
+0x001EEB68,128,vibuf.c,,viBufEndPut,"void viBufEndPut(ViBuf *f, int size)"
+0x001EEBE8,928,vibuf.c,,viBufAddDMA,int viBufAddDMA(ViBuf *f)
+0x001EEF88,300,vibuf.c,,viBufStopDMA,int viBufStopDMA(ViBuf *f)
+0x001EF0B8,1440,vibuf.c,,viBufRestartDMA,int viBufRestartDMA(ViBuf *f)
+0x001EF658,108,vibuf.c,,viBufDelete,int viBufDelete(ViBuf *f)
+0x001EF6C8,104,vibuf.c,,viBufIsActive,int viBufIsActive(ViBuf *f)
+0x001EF730,124,vibuf.c,,viBufCount,int viBufCount(ViBuf *f)
+0x001EF7B0,124,vibuf.c,,viBufFlush,void viBufFlush(ViBuf *f)
+0x001EF830,612,vibuf.c,,viBufModifyPts,"int viBufModifyPts(ViBuf *f, TimeStamp *new_ts)"
+0x001EFA98,424,vibuf.c,,viBufPutTs,"int viBufPutTs(ViBuf *f, TimeStamp *ts)"
+0x001EFC40,732,vibuf.c,,viBufGetTs,"int viBufGetTs(ViBuf *f, TimeStamp *ts)"
+0x001EFF20,88,readbuf.c,,readBufCreate,void readBufCreate(ReadBuf *b)
+0x001EFF78,36,readbuf.c,,readBufDelete,void readBufDelete(ReadBuf *b)
+0x001EFFA0,140,readbuf.c,,readBufBeginPut,"int readBufBeginPut(ReadBuf *b, u_char **ptr)"
+0x001F0030,232,readbuf.c,,readBufEndPut,"int readBufEndPut(ReadBuf *b, int size)"
+0x001F0118,200,readbuf.c,,readBufBeginGet,"int readBufBeginGet(ReadBuf *b, u_char **ptr)"
+0x001F01E0,144,readbuf.c,,readBufEndGet,"int readBufEndGet(ReadBuf *b, int size)"
+0x001F0270,1000,strfile.c,,strFileOpen,"int strFileOpen(StrFile *file, char *filename)"
+0x001F0658,120,strfile.c,,strFileClose,int strFileClose(StrFile *file)
+0x001F06D0,172,strfile.c,,strFileRead,"int strFileRead(StrFile *file, void *buff, int size)"
+0x001F0780,1316,disp.c,,setImageTag,"void setImageTag(u_int *tags, void *image, int index, int image_w, int image_h)"
+0x001F0CA8,600,disp.c,,vblankHandler,int vblankHandler(int val)
+0x001F0F00,96,disp.c,,handler_endimage,int handler_endimage(int val)
+0x001F0F60,108,disp.c,,startDisplay,void startDisplay(int waitEven)
+0x001F0FD0,44,disp.c,,endDisplay,void endDisplay(void)
+0x001F1000,212,tutorial.c,,pointeroverbutton,int pointeroverbutton(BUTTON *btn)
+0x001F10D8,260,tutorial.c,,pointeroverbutton2,int pointeroverbutton2(BUTTON *btn)
+0x001F11E0,192,tutorial.c,,getbuttonxy,"void getbuttonxy(BUTTON *b, int *x, int *y)"
+0x001F12A0,240,tutorial.c,,getbuttonxy2,"void getbuttonxy2(BUTTON *b, int *x, int *y)"
+0x001F1390,60,tutorial.c,,stepinfo,void stepinfo(void)
+0x001F13D0,584,tutorial.c,,formatstring,"int formatstring(char *s, int nw)"
+0x001F1618,76,tutorial.c,,getstring,char *getstring(int val)
+0x001F1668,304,tutorial.c,,getgridpixel,"void getgridpixel(GRID *g, int *x, int *y, int gridx, int gridy)"
+0x001F1798,252,tutorial.c,,getkeyid,int getkeyid(int key)
+0x001F1898,212,tutorial.c,,goodmemcard,int goodmemcard(void)
+0x001F1970,248,tutorial.c,,getjoyicon,int getjoyicon(int id)
+0x001F1A68,1764,tutorial.c,,checkformat,"int checkformat(char **from, char **to, char *key, int id)"
+0x001F2150,7084,tutorial.c,,drawtutmessage,void drawtutmessage(void)
+0x001F3D00,120,tutorial.c,,addjoyicon,"void addjoyicon(int id, int x, int y)"
+0x001F3D78,184,tutorial.c,,drawjoyicon,void drawjoyicon(void)
+0x001F3E30,148,tutorial.c,,undrawjoyicon,void undrawjoyicon(void)
+0x001F3EC8,468,tutorial.c,,superprint,"void superprint(char *s, int x, int y)"
+0x001F40A0,2144,tutorial.c,,getbutton,BUTTON *getbutton(int id)
+0x001F4900,200,tutorial.c,,initstep,void initstep(void)
+0x001F49C8,124,tutorial.c,,laststep,void laststep(void)
+0x001F4A48,492,tutorial.c,,nextstep,void nextstep(void)
+0x001F4C38,168,tutorial.c,,tutbuttonaccept,int tutbuttonaccept(BUTTON *b)
+0x001F4CE0,808,tutorial.c,,tutbuttonok,int tutbuttonok(BUTTON *b)
+0x001F5008,652,tutorial.c,,tutbuttondown,void tutbuttondown(BUTTON *b)
+0x001F5298,788,tutorial.c,,loadlessongfx,void loadlessongfx(void)
+0x001F55B0,840,tutorial.c,,killlessongfx,void killlessongfx(void)
+0x001F58F8,100,tutorial.c,,zeroposition,void zeroposition(GRID *g)
+0x001F5960,200,tutorial.c,,tostartsong,void tostartsong(void)
+0x001F5A28,104,tutorial.c,,tostartriff,void tostartriff(void)
+0x001F5A90,316,tutorial.c,,sizebox,"void sizebox(int h, int *wout, int *hout)"
+0x001F5BD0,60,tutorial.c,,subbox,void subbox(void)
+0x001F5C10,3136,tutorial.c,,addbox,"void addbox(int xplot, int yplot, int h)"
+0x001F6850,68,tutorial.c,,killlanguage,void killlanguage(void)
+0x001F6898,476,tutorial.c,,makelanguage,void makelanguage(void)
+0x001F6A78,32,tutorial.c,,printvars,void printvars(void)
+0x001F6A98,268,tutorial.c,,startlesson,void startlesson(int j)
+0x001F6BA8,64,tutorial.c,,killlesson,void killlesson(void)
+0x001F6BE8,536,tutorial.c,,maskinput_superdj,"void maskinput_superdj(PADDATA *new, int mask)"
+0x001F6E00,620,tutorial.c,,maskinput_elsewhere,"void maskinput_elsewhere(PADDATA *new, int mask)"
+0x001F7070,620,tutorial.c,,getslider,int getslider(int whichone)
+0x001F72E0,472,tutorial.c,,pointeroversquare,int pointeroversquare(GRID *g)
+0x001F74B8,9960,tutorial.c,,tutinput,"int tutinput(PADDATA *new, int iport)"
+0x001F9BA0,1092,tutorial.c,,tutovergrid,"int tutovergrid(GRID *g, int x, int y)"
+0x001F9FE8,188,tutorial.c,,tutdonutenable,int tutdonutenable(int segment)
+0x001FA0A8,164,tutorial.c,,tutpastenote,void tutpastenote(void)
+0x001FA150,116,tutorial.c,,callback_graphbuttonrelease,void callback_graphbuttonrelease(void)
+0x001FA1C8,116,tutorial.c,,callback_songsaved,void callback_songsaved(void)
+0x001FA240,116,tutorial.c,,callback_songdeleted,void callback_songdeleted(void)
+0x001FA2B8,116,tutorial.c,,callback_startmix,void callback_startmix(void)
+0x001FA330,260,tutorial.c,,callback_endmix,"int callback_endmix(int x, int y)"
+0x001FA438,148,tutorial.c,,callback_startnote,void callback_startnote(void)
+0x001FA4D0,220,tutorial.c,,callback_endnote,"int callback_endnote(int id, int endnoteoffset)"
+0x001FA5B0,32,tutorial.c,,callback_continuenote,void callback_continuenote(void)
+0x001FA5D0,148,tutorial.c,,callback_pasteriffblock,void callback_pasteriffblock(void)
+0x001FA668,148,tutorial.c,,callback_pastetrackblock,void callback_pastetrackblock(void)
+0x001FA700,148,tutorial.c,,callback_demoriff,void callback_demoriff(void)
+0x001FA798,200,tutorial.c,,callback_demonote,void callback_demonote(void)
+0x001FA860,148,tutorial.c,,callback_deleteblock,void callback_deleteblock(void)
+0x001FA8F8,232,tutorial.c,,callback_deleteletter,void callback_deleteletter(void)
+0x001FA9E0,320,tutorial.c,,callback_jukebox_select,"int callback_jukebox_select(char *string, int j)"
+0x001FAB20,148,tutorial.c,,callback_songloaded,void callback_songloaded(void)
+0x001FABB8,156,tutorial.c,,callback_load_confirmed,void callback_load_confirmed(void)
+0x001FAC58,148,tutorial.c,,callback_startriff,void callback_startriff(void)
+0x001FACF0,148,tutorial.c,,callback_startvideoriff,void callback_startvideoriff(void)
+0x001FAD88,148,tutorial.c,,callback_exitresize,void callback_exitresize(void)
+0x001FAE20,148,tutorial.c,,callback_bookmark,void callback_bookmark(void)
+0x001FAEB8,148,tutorial.c,,callback_songlabel,void callback_songlabel(void)
+0x001FAF50,148,tutorial.c,,callback_gotobookmark,void callback_gotobookmark(void)
+0x001FAFE8,212,tutorial.c,,callback_playlist_select,int callback_playlist_select(int selection)
+0x001FB0C0,148,tutorial.c,,callback_jukebox_play,void callback_jukebox_play(void)
+0x001FB158,148,tutorial.c,,callback_jukebox_stop,void callback_jukebox_stop(void)
+0x001FB1F0,148,tutorial.c,,callback_endeditbpm,void callback_endeditbpm(void)
+0x001FB288,200,tutorial.c,,callback_bpmpasteokay,"int callback_bpmpasteokay(int row, int column)"
+0x001FB350,128,tutorial.c,,callback_startbpmpaste,void callback_startbpmpaste(void)
+0x001FB3D0,128,tutorial.c,,callback_editbpm,void callback_editbpm(void)
+0x001FB450,188,tutorial.c,,callback_ramp,int callback_ramp(int iramp)
+0x001FB510,32,tutorial.c,,callback_c_pitch,void callback_c_pitch(void)
+0x001FB530,148,tutorial.c,,callback_start_c_tone,void callback_start_c_tone(void)
+0x001FB5C8,148,tutorial.c,,callback_selectdelete,void callback_selectdelete(void)
+0x001FB660,108,tutorial.c,,callback_goodhumariff,void callback_goodhumariff(void)
+0x001FB6D0,120,tutorial.c,,callback_badhumariff,void callback_badhumariff(void)
+0x001FB748,164,tutorial.c,,callback_cancelformat,void callback_cancelformat(void)
+0x001FB7F0,328,tutorial.c,,callback_okaymessage,void callback_okaymessage(void)
+0x001FB938,156,tutorial.c,,callback_playriff,void callback_playriff(void)
+0x001FB9D8,156,tutorial.c,,callback_endv2m,void callback_endv2m(void)
+0x001FBA78,136,tutorial.c,,callback_exit,void callback_exit(void)
+0x001FBB00,168,tutorial.c,,callback_seplaynote,void callback_seplaynote(void)
+0x001FBBA8,208,tutorial.c,,callback_endmovept,void callback_endmovept(void)
+0x001FBC78,100,tutorial.c,,callback_movedpoint,void callback_movedpoint(void)
+0x001FBCE0,100,tutorial.c,,callback_startedcdrecord,void callback_startedcdrecord(void)
+0x001FBD48,32,tutorial.c,,callback_badcdrecord,void callback_badcdrecord(void)
+0x001FBD68,156,tutorial.c,,callback_goodsave,void callback_goodsave(void)
+0x001FBE08,212,tutorial.c,,callback_djtrack,int callback_djtrack(int x)
+0x001FBEE0,148,tutorial.c,,callback_enddjslider,void callback_enddjslider(void)
+0x001FBF78,276,tutorial.c,,callback_highlight,"int callback_highlight(int x, int y)"
+0x001FC090,188,tutorial.c,,callback_decktrack,int callback_decktrack(int track)
+0x001FC150,148,tutorial.c,,callback_lessonfinished,void callback_lessonfinished(void)
+0x001FC1E8,148,tutorial.c,,callback_editlayer,void callback_editlayer(void)
+0x001FC280,80,tutorial.c,,callback_nousb,void callback_nousb(void)
+0x001FC2D0,148,tutorial.c,,callback_endpreview,void callback_endpreview(void)
+0x001FC368,136,tutorial.c,,spidermanclick,void spidermanclick(struct _BUTTON_ *b)
+0x001FC3F0,36,tutorial.c,,spidermanrelease,void spidermanrelease(struct _BUTTON_ *b)
+0x001FC418,36,tutorial.c,,spidermanover,void spidermanover(struct _BUTTON_ *b)
+0x001FC440,36,tutorial.c,,spidermanpulloff,void spidermanpulloff(struct _BUTTON_ *b)
+0x001FC468,36,tutorial.c,,spidermanaccept,void spidermanaccept(struct _BUTTON_ *b)
+0x001FC490,44,tutorial.c,,launchclick,void launchclick(struct _BUTTON_ *b)
+0x001FC4C0,36,tutorial.c,,launchrelease,void launchrelease(struct _BUTTON_ *b)
+0x001FC4E8,36,tutorial.c,,launchover,void launchover(struct _BUTTON_ *b)
+0x001FC510,36,tutorial.c,,launchpulloff,void launchpulloff(struct _BUTTON_ *b)
+0x001FC538,36,tutorial.c,,launchaccept,void launchaccept(struct _BUTTON_ *b)
+0x001FC560,332,tutorial.c,,tutorials_mode_init,int tutorials_mode_init(void)
+0x001FC6B0,84,tutorial.c,,funkychicken,void funkychicken(void)
+0x001FC708,188,tutorial.c,,repeatdown,int repeatdown(int timedown)
+0x001FC7C8,144,tutorial.c,,textmiddle,"void textmiddle(char *s, int y, int z)"
+0x001FC858,176,tutorial.c,,unsettutoptions,void unsettutoptions(void)
+0x001FC908,300,tutorial.c,,settutoptions,void settutoptions(void)
+0x001FCA38,656,tutorial.c,,showTutorialScreen,void showTutorialScreen(char *screen)
+0x001FCCC8,2892,tutorial.c,,tutorials_loop,int tutorials_loop(void)
+0x001FD818,316,tutorial.c,,tutorials_close,int tutorials_close(void)
+0x001FD958,44,tutorial.c,,tutorials_canclose,int tutorials_canclose(void)
