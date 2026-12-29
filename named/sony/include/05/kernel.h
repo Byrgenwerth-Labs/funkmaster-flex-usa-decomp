@@ -19,6 +19,12 @@ static __inline__ u_int readEEReg(const u_int *addr)
     return value;
 }
 
+/* Write an EE hardware register through its register address. */
+static __inline__ void writeEEReg(u_int *addr, u_int value)
+{
+    __asm__("sw %z1,0(%2)" : "=m"(*addr) : "rJ"(value), "r"(addr));
+}
+
 void FlushCache(int mode);
 enum { WRITEBACK_DCACHE = 0, INVALIDATE_ICACHE = 2 };
 int Deci2Call(int request, u_int *args);
@@ -42,15 +48,19 @@ static __inline__ u_int interrupt_state(void)
     return stat;
 }
 
-/* The EE requires a pipeline sync and verification after DI. */
+/* Original EE CP0 assembly: disable interrupts, sync pipeline, and poll EIE. */
 static __inline__ void disable_interrupts(void)
 {
-    u_int stat;
-    do {
-        __asm__("di" ::: "memory");
-        __asm__("sync.p" ::: "memory");
-        __asm__("mfc0 %0,$12" : "=r"(stat) :: "memory");
-    } while (stat & STATUS_EIE);
+    u_int stat, mask;
+    __asm__(".set push\n\t.set noreorder\n"
+            "1:\tdi\n\t"
+            "sync.p\n\t"
+            "mfc0 %0,$12\n\t"
+            "lui %1,1\n\t"
+            "and %0,%0,%1\n\t"
+            "bnez %0,1b\n\t"
+            "nop\n\t.set pop"
+            : "=&r"(stat), "=&r"(mask) :: "memory");
 }
 
 /* Restore interrupts after an EE critical section. */

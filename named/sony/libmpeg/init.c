@@ -48,25 +48,25 @@ void _clearOnce(MpegSys *sys)
     sys->dmaIndex = 0;
 }
 
-/* Suspend the DMAC while stopping both IPU channels and the scratchpad input.
-   EE register stores use assembly to order the stop before the next enable read. */
+/* Suspend the DMAC while stopping both IPU channels and the scratchpad input,
+   then clear their transfer counts and reset the IPU using EE register I/O. */
 void _clearEach(MpegSys *sys)
 {
     int intr;
     sys->firstPicture = 1;
     sys->unknown1C8 = 0;
     intr = DIntr();
-    WRITE_DMA(D_ENABLEW, D_ENABLER | DMA_SUSPEND);
+    WRITE_DMA(D_ENABLEW, readEEReg(&D_ENABLER) | DMA_SUSPEND);
     WRITE_DMA(D3_CHCR, 0);
     WRITE_DMA(D4_CHCR, 0);
     WRITE_DMA(D9_CHCR, 0);
-    WRITE_DMA(D_ENABLEW, D_ENABLER & ~DMA_SUSPEND);
+    WRITE_DMA(D_ENABLEW, readEEReg(&D_ENABLER) & ~DMA_SUSPEND);
     if (intr)
         EIntr();
     WRITE_DMA(D3_QWC, 0);
     WRITE_DMA(D4_QWC, 0);
     WRITE_DMA(D9_QWC, 0);
-    WRITE_DMA(IPU_CTRL, IPU_RESET);
+    writeEEReg(&IPU_CTRL, IPU_RESET);
     sceIpuSync(0, 0);
 }
 

@@ -683,14 +683,14 @@ address,size,name,file,state,right
 0x0021CEC8,8,close,named/sony/libkernl/glue.c,match,
 0x0021CED0,8,ioctl,named/sony/libkernl/glue.c,match,
 0x0021CED8,8,lseek,named/sony/libkernl/glue.c,match,
-0x0021CEE0,172,sbrk,named/sony/libkernl/glue.c,differs,95.3
+0x0021CEE0,172,sbrk,named/sony/libkernl/glue.c,differs,51.2
 0x0021CF90,8,isatty,named/sony/libkernl/glue.c,match,
 0x0021CF98,20,fstat,named/sony/libkernl/glue.c,match,
 0x0021CFB0,8,getpid,named/sony/libkernl/glue.c,match,
 0x0021CFB8,40,kill,named/sony/libkernl/glue.c,match,
 0x0021CFE0,40,stat,named/sony/libkernl/glue.c,match,
 0x0021D008,40,unlink,named/sony/libkernl/glue.c,match,
-0x0021D030,232,sceGsPutDrawEnv,named/sony/libgraph/graphdev_4.c,differs,86.9
+0x0021D030,232,sceGsPutDrawEnv,named/sony/libgraph/drawenv.c,differs,87.9
 0x0021DC98,108,SetT2,named/sony/libkernl/timer.c,match,
 0x0021DD08,16,SetT2_COUNT,named/sony/libkernl/timer.c,match,
 0x0021DD18,16,SetT2_MODE,named/sony/libkernl/timer.c,match,
@@ -703,7 +703,7 @@ address,size,name,file,state,right
 0x0021E088,400,SetNextComp,named/sony/libkernl/timer.c,differs,87.0
 0x0021E218,132,InsertAlarm,named/sony/libkernl/timer.c,match,
 0x0021E2A0,56,UnlinkAlarm,named/sony/libkernl/timer.c,match,
-0x0021E2D8,672,cbTimerHandler,named/sony/libkernl/timer.c,differs,58.9
+0x0021E2D8,672,cbTimerHandler,named/sony/libkernl/timer.c,differs,62.5
 0x0021E578,72,iGetTimerSystemTime,named/sony/libkernl/timer.c,match,
 0x0021E5C8,124,GetTimerSystemTime,named/sony/libkernl/timer.c,match,
 0x0021E648,112,iAllocTimerCounter,named/sony/libkernl/timer.c,differs,78.6
@@ -771,7 +771,7 @@ address,size,name,file,state,right
 0x00220970,12,_initSeqAgain,named/sony/libmpeg/init.c,match,
 0x00220980,124,_lastFrame,named/sony/libmpeg/init.c,match,
 0x00220A00,96,_clearOnce,named/sony/libmpeg/init.c,match,
-0x00220A60,200,_clearEach,named/sony/libmpeg/init.c,differs,78.0
+0x00220A60,200,_clearEach,named/sony/libmpeg/init.c,differs,62.0
 0x00220B28,16,_ErrMessage,named/sony/libmpeg/init.c,match,
 0x00220B38,52,_Error1,named/sony/libmpeg/init.c,match,
 0x00220B70,84,_Error,named/sony/libmpeg/init.c,differs,76.2

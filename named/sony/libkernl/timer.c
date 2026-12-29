@@ -112,9 +112,8 @@ int InitTimer(u_int uiMode)
         return TIMER_NO_HANDLER;
     g_Timer.hid = hid;
     intr = DIntr();
-    mode = readT2Mode();
-    mode &= ~CLKS;
-    mode |= uiMode;
+    mode = readEEReg(&T2_MODE);
+    mode = (mode & ~CLKS) | uiMode;
     mode |= T_MODE_CMPE | OVFE;
     if (!(mode & CUE)) {
         mode |= CUE | EQUF | OVFF;
@@ -190,38 +189,45 @@ int StopTimerSystemTime(void)
     return 1;
 }
 
+/* Convert a bus-clock value into timer 2 ticks for the current prescaler. */
+static __inline__ u_int busClockToTimer(u_long ulClock, u_int uiPrescale)
+{
+    return ulClock >> (uiPrescale * 4);
+}
+
 /* Combine adjacent deadlines less than 200 microseconds apart.
-   Sample the EE mode and count registers in assembly to set the lead time. */
+   Sample EE timer 2 mode and count registers in assembly to set T2_COMP. */
 static void SetNextComp(u_long ulNowTime)
 {
-    u_long deadline, nextDeadline;
+    u_long ulDeadline, ulNextDeadline;
     long lDiff;
-    u_int mode;
+    u_int uiMode, uiPrescale;
     COUNTER *pCounter = g_Timer.pAlarm;
 
     if (g_Timer.cbcounterid >= 0)
         return;
-    mode = readT2Mode();
+    uiMode = readEEReg(&T2_MODE);
     if (!pCounter) {
         SetT2_COMP(0);
-        SetT2_MODE(mode & ~OVFF);
+        SetT2_MODE(uiMode & ~OVFF);
         return;
     }
-    deadline = ALARM_TIME(pCounter);
-    while ((pCounter = pCounter->pNext) != 0) {
-        nextDeadline = ALARM_TIME(pCounter);
-        if (nextDeadline >= deadline + MIN_COMPARE)
+    ulDeadline = ALARM_TIME(pCounter);
+    for (pCounter = pCounter->pNext; pCounter; pCounter = pCounter->pNext) {
+        ulNextDeadline = ALARM_TIME(pCounter);
+        if (ulNextDeadline >= ulDeadline + MIN_COMPARE)
             break;
-        deadline = nextDeadline;
+        ulDeadline = ulNextDeadline;
     }
-    lDiff = deadline - ulNowTime;
+    uiPrescale = uiMode & CLKS;
+    lDiff = ulDeadline - ulNowTime;
     if (lDiff < (long)MIN_COMPARE) {
-        SetT2_COMP(readEEReg(&T2_COUNT) + (MIN_COMPARE >> ((mode & CLKS) * 4)));
-        SetT2_MODE(mode & ~OVFF);
+        SetT2_COMP(readEEReg(&T2_COUNT) + busClockToTimer(MIN_COMPARE, uiPrescale));
+        SetT2_MODE(uiMode & ~OVFF);
         return;
     }
-    SetT2_MODE(mode & ~OVFF);
-    SetT2_COMP(deadline >> ((mode & CLKS) * 4));
+    SetT2_MODE(uiMode & ~OVFF);
+    SetT2_COMP(busClockToTimer(ulDeadline, uiPrescale));
 }
 
 /* Insert after all alarms with earlier or equal absolute deadlines. */
@@ -262,20 +268,18 @@ static COUNTER *UnlinkAlarm(COUNTER *pCounter)
     return pNext;
 }
 
-/* The interrupt handler samples COUNT immediately before MODE. A pending
-   overflow requires updating the high word and resampling the low word. */
-#define READ_IRQ_TIME(time) {                                            \
-    u_int low, mode;                                                     \
-    __asm__("lw %0,0(%2)\n\tlw %1,0(%3)"                                 \
-            : "=&r"(low), "=r"(mode)                                    \
-            : "r"(&T2_COUNT), "r"(&T2_MODE), "m"(T2_COUNT), "m"(T2_MODE) \
-            : "memory");                                                \
-    if (mode & OVFF) {                                                   \
-        g_Timer.ulHighCount++;                                           \
-        SetT2_MODE(mode & ~EQUF);                                        \
-        low = T2_COUNT;                                                  \
-    }                                                                    \
-    (time) = ((g_Timer.ulHighCount << 16) | low) << ((mode & CLKS) * 4);  \
+/* Sample timer 2 inside the interrupt handler using EE assembly register loads,
+   folding any pending overflow into the high counter and resampling the low word. */
+static __inline__ u_long readIrqTime(void)
+{
+    u_int low = readEEReg(&T2_COUNT);
+    u_int mode = readEEReg(&T2_MODE);
+    if (mode & OVFF) {
+        g_Timer.ulHighCount++;
+        SetT2_MODE(mode & ~EQUF);
+        low = T2_COUNT;
+    }
+    return ((g_Timer.ulHighCount << 16) | low) << ((mode & CLKS) * 4);
 }
 
 /* Dispatch due alarms, using the saved EE global pointer for each callback.
@@ -283,7 +287,7 @@ static COUNTER *UnlinkAlarm(COUNTER *pCounter)
 static int cbTimerHandler(int ca, void *arg, void *addr)
 {
     u_long ulAbsTime;
-    u_int mode = readT2Mode();
+    u_int mode = readEEReg(&T2_MODE);
     COUNTER *pCounter;
 
     if (mode & EQUF) {
@@ -293,12 +297,13 @@ static int cbTimerHandler(int ca, void *arg, void *addr)
             u_long ulTargetTime, ulNext;
             COUNTER *pNext;
 
-            READ_IRQ_TIME(ulAbsTime);
+            ulAbsTime = readIrqTime();
             if (ulAbsTime < ulTargetCompare)
                 break;
             pNext = UnlinkAlarm(pCounter);
             ulTargetTime = ulAbsTime + pCounter->ulBaseCount - pCounter->ulBaseTime;
             g_Timer.cbcounterid = COUNTER_ID(pCounter);
+            /* Restore the callback's saved EE global pointer register. */
             __asm__("lw $gp,%0" :: "m"(pCounter->gp_value));
             ulNext = pCounter->cbHandler(COUNTER_ID(pCounter), pCounter->ulSchedule,
                                          ulTargetTime, pCounter->arg, addr);
@@ -319,10 +324,10 @@ static int cbTimerHandler(int ca, void *arg, void *addr)
         }
     }
     g_Timer.cbcounterid = -1;
-    READ_IRQ_TIME(ulAbsTime);
-    SetNextComp(ulAbsTime);
+    SetNextComp(readIrqTime());
     /* Check again in case the count wrapped while rearming the comparator. */
-    READ_IRQ_TIME(ulAbsTime);
+    readIrqTime();
+    /* Synchronize pending writes before re-enabling interrupts. */
     __asm__("sync.l\n\tei" ::: "memory");
     return 0;
 }
@@ -439,10 +444,12 @@ int GetTimerUsedUnusedCounters(int *pnUsed, int *pnUnused)
 int iStartTimerCounter(int id)
 {
     u_long ulNowTime;
+    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    if (g_Timer.cbcounterid == id)
+    pTimer = &g_Timer;
+    if (pTimer->cbcounterid == id)
         return TIMER_BUSY;
     if (pCounter->uiMode & COUNTER_RUNNING)
         return 1;
@@ -470,10 +477,12 @@ int StartTimerCounter(int id)
 int iStopTimerCounter(int id)
 {
     u_long ulNowTime;
+    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    if (g_Timer.cbcounterid == id)
+    pTimer = &g_Timer;
+    if (pTimer->cbcounterid == id)
         return TIMER_BUSY;
     if (!(pCounter->uiMode & COUNTER_RUNNING))
         return 0;
@@ -502,10 +511,11 @@ u_long SetTimerCount(int id, u_long ulNewCount)
 {
     int intr;
     u_long ulOldCount;
+    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
 
     intr = DIntr();
-    if (INVALID_ID(id, pCounter) || g_Timer.cbcounterid == id) {
+    if (INVALID_ID(id, pCounter) || (pTimer = &g_Timer)->cbcounterid == id) {
         if (intr)
             EIntr();
         return -1;
@@ -513,8 +523,8 @@ u_long SetTimerCount(int id, u_long ulNewCount)
     ulOldCount = pCounter->ulBaseCount;
     if (pCounter->uiMode & COUNTER_RUNNING) {
         u_long ulNowTime = iGetTimerSystemTime();
-        ulOldCount += ulNowTime - pCounter->ulBaseTime;
         pCounter->ulBaseCount = ulNewCount;
+        ulOldCount += ulNowTime - pCounter->ulBaseTime;
         pCounter->ulBaseTime = ulNowTime;
     } else {
         pCounter->ulBaseCount = ulNewCount;
@@ -574,10 +584,12 @@ u_long GetTimerCount(int id)
 /* Replace the alarm and save the caller's gp in assembly for interrupt dispatch. */
 int iSetTimerHandler(int id, u_long ulSchedule, TimerCallback cbHandler, void *arg)
 {
+    TimerState *pTimer;
     COUNTER *pCounter = COUNTER_PTR(id);
     if (INVALID_ID(id, pCounter))
         return TIMER_BAD_ID;
-    if (g_Timer.cbcounterid == id)
+    pTimer = &g_Timer;
+    if (pTimer->cbcounterid == id)
         return TIMER_BUSY;
     if (pCounter->uiMode & COUNTER_ALARM)
         UnlinkAlarm(pCounter);

@@ -124,7 +124,7 @@
   },
   {
     "files": [
-      "named/sony/libgraph/graphdev_4.c",
+      "named/sony/libgraph/drawenv.c",
       "named/sony/libkernl/alarm.c",
       "named/sony/libkernl/cache.c",
       "named/sony/libkernl/deci2.c",

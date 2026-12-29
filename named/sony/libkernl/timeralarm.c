@@ -27,8 +27,9 @@ int _InitAlarm(void)
 /* Recycle a completed or unallocated alarm. */
 static __inline__ void recycle(ALARM *pAlarm)
 {
-    pAlarm->pNext = g_pFreeAlarm;
+    ALARM *pNext = g_pFreeAlarm;
     g_pFreeAlarm = pAlarm;
+    pAlarm->pNext = pNext;
     pAlarm->counterid = 0;
 }
 
