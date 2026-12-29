@@ -110,10 +110,12 @@ The map and the figures count the code that this project decompiles: 1,034,368 o
 
 | What | Functions | Bytes | |
 |---|---|---|---|
-| Libraries that come with the tools: Sony's, the C library, GCC's | 964 | 181,704 | part of every PS2 game |
+| Libraries that come with the tools: Sony's, the C library, GCC's | 136 | 49,472 | part of every PS2 game |
 | Without a name: the space between functions, and small pieces of the libraries |  | 6,092 |  |
 
 The programs for the vector units, 12,320 bytes, are here: 3 files in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLUS_207.85 vu` compares them with the original, and all are identical. The figures don't count them.
+
+More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: most of Sony's libraries. Of its 828 functions 692 match (82,780 bytes), with everything they refer to; 136 still differ. `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists each with its state. These are first versions; the names of types, members, parameters and of some files are ours. Some files are still in several pieces, with a number at the end of the name (`graphdev_2.c`). The figures don't count them.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
