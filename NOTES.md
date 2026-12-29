@@ -115,7 +115,7 @@ What this game shows about it:
 ## The program
 
 - SLUS-20785, *Funkmaster Flex: Digital Hitz Factory (USA)*, 2004. The records name the source folder `C:\source\MUSIC3~1\ee`: it is Music 3000.
-- 2,120 functions of the studio in 93 files (1,034,368 bytes), and lessons.c. vramview.c of Music 3000 isn't in it. The programs of the vector unit in `.vutext` (12,320 bytes) aren't counted.
+- 2,120 functions of the studio in 93 files (1,034,368 bytes), and lessons.c. vramview.c of Music 3000 isn't in it. The programs of the vector unit in `.vutext` (12,320 bytes) are in `vu/` and aren't counted.
 - 2,097 functions have a namesake in Music 3000. 23 are new, 13 of Music 3000 are gone. Nine have another prototype: ChangeEnvelopeProperties, new_instrument, memcardtext_save_failed_memory, resize_riff, prime_riffedit, VS_trim_video,
   Load_Video_Library_Riff, vfx_init, tutinput.
 - The 1,114 recorded names for numbers are the same, with the same values.
