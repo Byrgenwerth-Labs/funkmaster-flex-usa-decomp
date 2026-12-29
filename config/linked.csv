@@ -1,0 +1,94 @@
+file,bytes,linked,why
+asc2sjis.c,1412,yes,
+audiodec.c,3860,yes,
+autochord.c,3640,no,.text: 3 of 915 words differ
+autogen.c,6864,no,.text: 4 of 1722 words differ
+bmpfont.c,14408,yes,
+button.c,4668,no,.text: 3 of 1173 words differ
+cconfig.c,1008,no,.bss: overlaps another file; .text: 56 of 252 words differ
+comms.c,11188,no,.bss: overlaps another file; .text: 45 of 2804 words differ
+copybuffer.c,1120,yes,
+disp.c,2164,yes,
+dj_supermixer.c,32044,no,.text: 194 of 8034 words differ
+djsound.c,3068,yes,
+doughnut.c,6200,no,.text: 14 of 1552 words differ
+editorui.c,18564,no,.rodata: 16 of 472 words differ; .sdata: 1 of 116 words differ; .text: 38 of 4651 words differ
+envelope.c,2736,no,.sbss: overlaps another file
+envelopeedit.c,23728,no,.sbss: overlaps another file; .text: 54 of 5952 words differ
+fft.c,2476,yes,
+file.c,3152,no,.bss: overlaps another file; .text: 14 of 796 words differ
+gravity.c,2560,no,.bss: overlaps another file; .text: 2 of 640 words differ
+griddraw.c,9608,no,.text: 527 of 2409 words differ
+humatune.c,24256,no,.bss: overlaps another file; .data: 1 of 189 words differ; .text: 190 of 6100 words differ
+icon_control.c,13356,no,.bss: overlaps another file; .sbss: overlaps another file; .text: 33 of 3350 words differ
+instedit.c,13368,no,.bss: overlaps another file; .text: 48 of 3363 words differ
+instrument.c,4232,yes,
+intro.c,2932,no,.sbss: overlaps another file; .text: 6 of 737 words differ
+jml_core.c,272,yes,
+jml_load.c,1348,yes,
+language.c,956,yes,
+layers.c,11892,no,.text: 15 of 2982 words differ
+library.c,32216,no,.sdata: overlaps another file; .text: 25 of 8088 words differ
+listbox.c,9380,no,.text: 2 of 2358 words differ
+loadsave.c,24100,no,.sdata: overlaps another file; .text: 7 of 6036 words differ
+main.c,3068,no,.text: 34 of 774 words differ
+mem.c,80,yes,
+memcard.c,48912,no,.text: 29 of 12277 words differ
+memcardtext.c,12144,yes,
+message.c,9856,no,.text: 45 of 2470 words differ
+modecontrol.c,11696,no,.text: 21 of 2933 words differ
+movie.c,4280,no,.text: 4 of 1080 words differ
+newmem.c,5160,yes,
+note.c,1916,yes,
+noteovertime.c,10136,no,.text: 14 of 2546 words differ
+noteparams.c,13864,no,.text: 26 of 3474 words differ
+options.c,30408,no,.data: 44 of 645 words differ; .text: 44 of 7614 words differ
+pad.c,7684,no,.sbss: overlaps another file; .text: 4 of 1927 words differ
+palette.c,6748,yes,
+pointer.c,5016,no,.sbss: overlaps another file; .text: 10 of 1260 words differ
+progress.c,8328,yes,
+qwerty.c,8956,no,.text: 16 of 2254 words differ
+readbuf.c,840,yes,
+riff.c,8052,yes,
+riffedit.c,44124,no,.text: 53 of 11063 words differ
+sampedit.c,30732,no,.sbss: overlaps another file; .sdata: overlaps another file; .text: 294 of 7720 words differ
+sample.c,19112,no,.sdata: overlaps another file
+sampleariff.c,13632,no,.sbss: overlaps another file; .text: 31 of 3423 words differ
+sampledraw.c,3004,yes,
+sampler.c,944,no,.bss: overlaps another file; .text: 4 of 238 words differ
+samplerifffunc.c,4752,yes,
+scaler.c,5328,no,.text: 3 of 1337 words differ
+screen.c,5272,no,.bss: overlaps another file
+slider.c,14372,no,.text: 28 of 3600 words differ
+song.c,9760,no,.text: 1 of 2449 words differ
+songplay.c,1476,no,.text: 3 of 374 words differ
+sound.c,9444,no,.text: 4 of 2376 words differ
+soundconv.c,3816,yes,
+soundfx.c,9496,yes,
+soundlayer.c,4080,yes,
+soundplay.c,6768,yes,
+spectrum.c,8920,yes,
+sprite.c,7712,yes,
+strfile.c,1292,yes,
+system.c,2108,no,.text: 2 of 527 words differ
+texture.c,11624,yes,
+track.c,1528,yes,
+trackedit.c,70952,no,.text: 84 of 17797 words differ
+trackenv.c,4864,yes,
+tutorial.c,51268,no,.sdata: overlaps another file; .text: 186 of 12897 words differ
+undoredo.c,4416,yes,
+vecfont.c,5040,yes,
+vibuf.c,6816,yes,
+vid_effect.c,40760,no,.text: 40 of 10225 words differ
+vid_fxfunc.c,7372,yes,
+vid_fxproc.c,14720,yes,
+vid_text.c,5324,no,.text: 4 of 1337 words differ
+vid_track.c,23964,yes,
+video.c,14984,no,.data: 4 of 73 words differ; .text: 31 of 3769 words differ
+video_ed.c,47628,no,.text: 79 of 11939 words differ
+video_vu.c,7588,yes,
+videodec.c,3340,yes,
+vobuf.c,944,yes,
+vstills.c,2324,no,.text: 5 of 583 words differ
+vu1man.c,1488,yes,
+wadload.c,11360,yes,
