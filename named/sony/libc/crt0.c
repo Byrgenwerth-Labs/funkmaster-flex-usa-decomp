@@ -1,5 +1,8 @@
 /* crt0.s, handwritten EE startup assembly, before a C stack exists. */
 __asm__(
+    ".equ SYS_SetupThread,60\n"
+    ".equ SYS_SetupHeap,61\n"
+    ".equ SYS_ExitDeleteThread,35\n"
     ".bss\n"
     ".align 6\n"
     "_args: .space 384\n"
@@ -68,7 +71,7 @@ __asm__(
     "addiu $7,$7,%lo(_args)\n"
     "addiu $8,$8,%lo(_root)\n"
     "move $gp,$4\n"
-    "addiu $3,$0,60\n"
+    "addiu $3,$0,SYS_SetupThread\n"
     "syscall\n"
     "move $sp,$2\n"
     /* SetupHeap, initialize the runtime, then pass main's result to exit. */
@@ -76,7 +79,7 @@ __asm__(
     "lui $5,%hi(_heap_size)\n"
     "addiu $4,$4,%lo(_bss_orgend)\n"
     "addiu $5,$5,%lo(_heap_size)\n"
-    "addiu $3,$0,61\n"
+    "addiu $3,$0,SYS_SetupHeap\n"
     "syscall\n"
     "jal _InitSys\n"
     "nop\n"
@@ -103,13 +106,20 @@ __asm__(
     ".end _exit\n"
 );
 
-/* Assembly thread return handler: ExitDeleteThread. */
+/* Exit and delete the returning thread with an EE system call. */
 __asm__(
     ".ent _root\n"
     "_root:\n"
-    "addiu $3,$0,35\n"
+    "addiu $3,$0,SYS_ExitDeleteThread\n"
     "syscall\n"
     ".end _root\n"
     ".set at\n"
     ".set reorder\n"
+);
+
+/* This executable uses the EE defaults for both linker parameters.
+   Resolve their signed HI/LO pairs together after their uses. */
+__asm__(
+    ".equ _stack,-1\n"
+    ".equ _heap_size,-1\n"
 );

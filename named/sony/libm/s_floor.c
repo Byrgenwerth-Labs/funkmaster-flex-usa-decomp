@@ -1,24 +1,31 @@
 /* s_floor.c - filename ours, following the fdlibm naming convention. */
-#include "snmath.h"
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
 
-/* EE software double addition. A discarded C sum is optimized out.
- * Calling the runtime directly keeps the inexact operation. */
-double dpadd(double x, double y);
+#include "snabi.h"
+#include "snmath.h"
 
 static const double huge = 1.0e300;
 
 /* Round down by clearing fraction bits, carrying for negative x.
- * Adding huge requests an inexact exception when a fraction is discarded. */
+ * Call EE dpadd directly to request inexact when discarding a fraction.
+ * An unused C addition would be optimized out. */
+SN_ABI
 double sn_floor(double x)
 {
-    DoubleShape bits;
     int hi, exponent;
     unsigned int lo, mask, sum;
 
-    bits.value = x;
-    hi = bits.word.hi;
-    lo = bits.word.lo;
-    exponent = ((hi & EXP_MASK) >> HIGH_BITS) - EXP_BIAS;
+    extractWords(x, &hi, &lo);
+    exponent = ((hi >> HIGH_BITS) & (EXP_MASK >> HIGH_BITS)) - EXP_BIAS;
     if (exponent < HIGH_BITS) {
         if (exponent < 0) {
             dpadd(x, huge);
@@ -59,7 +66,5 @@ double sn_floor(double x)
         }
         lo &= ~mask;
     }
-    bits.word.hi = hi;
-    bits.word.lo = lo;
-    return bits.value;
+    return fromWords(hi, lo);
 }

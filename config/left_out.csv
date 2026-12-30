@@ -12,4 +12,3 @@ address,size,name,file,what
 0x0021D118,612,malloc_extend_top,,"Sony, C library, GCC"
 0x0021D380,1860,_malloc_r,,"Sony, C library, GCC"
 0x00220BC8,256,_sendDataToIPU,,"Sony, C library, GCC"
-0x002286D8,264,_vfwrite,,"Sony, C library, GCC"

@@ -1,4 +1,16 @@
 /* e_fmod.c - filename ours, following the fdlibm naming convention. */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+#include "snabi.h"
 #include "snmath.h"
 
 static const double Zero[] = { 0.0, -0.0 };
@@ -16,7 +28,7 @@ static inline int exponent(int high, unsigned int low)
         scan = low;
     } else {
         exp = MIN_EXP;
-        scan = high << (31 - HIGH_BITS);
+        scan = (unsigned int)high << (31 - HIGH_BITS);
     }
     while ((int)scan > 0) {
         scan <<= 1;
@@ -41,20 +53,17 @@ static inline void normalize(int *high, unsigned int *low, int exp)
 }
 
 /* Reduce the two-word significands by binary long division, retaining x's sign. */
+SN_ABI
 double sn_fmod(double x, double y)
 {
-    DoubleShape dividend, divisor;
     int hx, hy, difference, ex, ey, shift;
     unsigned int lx, ly, remainder, sign;
 
-    dividend.value = x;
-    divisor.value = y;
-    hx = dividend.word.hi;
-    lx = dividend.word.lo;
-    hy = divisor.word.hi & ABS_MASK;
-    ly = divisor.word.lo;
+    extractWords(x, &hx, &lx);
+    extractWords(y, &hy, &ly);
     sign = hx & SIGN_BIT;
     hx ^= sign;
+    hy &= ABS_MASK;
     /* Zero divisor, nonfinite dividend or NaN divisor raises invalid
      * or propagates the NaN via the product and quotient. */
     if (!(hy | ly) || hx >= EXP_MASK || (hy | ((ly | -ly) >> 31)) > EXP_MASK)
@@ -72,8 +81,10 @@ double sn_fmod(double x, double y)
     normalize(&hy, &ly, ey);
     shift = ex - ey;
     while (shift--) {
-        difference = hx - hy - (lx < ly);
+        difference = hx - hy;
         remainder = lx - ly;
+        if (lx < ly)
+            difference--;
         if (difference < 0) {
             hx = (hx << 1) + (lx >> 31);
             lx <<= 1;
@@ -84,8 +95,10 @@ double sn_fmod(double x, double y)
             lx = remainder << 1;
         }
     }
-    difference = hx - hy - (lx < ly);
+    difference = hx - hy;
     remainder = lx - ly;
+    if (lx < ly)
+        difference--;
     if (difference >= 0) {
         hx = difference;
         lx = remainder;
@@ -99,9 +112,9 @@ double sn_fmod(double x, double y)
         lx <<= 1;
         ey--;
     }
-    if (ey >= MIN_EXP)
+    if (ey >= MIN_EXP) {
         hx = (hx - HIDDEN_BIT) | ((ey + EXP_BIAS) << HIGH_BITS);
-    else {
+    } else {
         shift = MIN_EXP - ey;
         if (shift <= HIGH_BITS) {
             lx = (lx >> shift) | ((unsigned int)hx << (32 - shift));
@@ -115,7 +128,5 @@ double sn_fmod(double x, double y)
             hx = 0;
         }
     }
-    dividend.word.hi = hx | sign;
-    dividend.word.lo = lx;
-    return dividend.value;
+    return fromWords(hx | sign, lx);
 }

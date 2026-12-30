@@ -1,4 +1,5 @@
-/* csc.c - IPU colour conversion, from MPEG macroblocks to RGB32. */
+/* csc.c - IPU colour conversion, from MPEG macroblocks to RGB32.
+ * Hardware accesses use the EE register helpers in libmpeg.h. */
 #include "libmpeg.h"
 #include "kernel.h"
 
@@ -6,25 +7,17 @@ enum {
     FROM_IPU = 3, TO_IPU = 4, MAX_QWC = 0xffff, QWORD_BYTES = 16,
     INPUT_QWC = sizeof(sceIpuRAW8) / QWORD_BYTES,
     OUTPUT_QWC = sizeof(sceIpuRGB32) / QWORD_BYTES,
-    MAX_BLOCKS = MAX_QWC / OUTPUT_QWC
+    MAX_BLOCKS = MAX_QWC / (int)OUTPUT_QWC  /* signed block count */
 };
 #define IPU_CSC    0x70000000
 #define IPU_ECD    0x4000
 #define IPU_RESET  0x40000000
-#define IPU_BUSY   0x80000000U
 
-/* Read asynchronously updated words on each poll. Our helper keeps the
- * EE compiler from caching a status read across loop iterations. */
-static int readStatus(const int *status)
+/* The BUSY bit is the sign bit of IPU_CTRL. */
+static inline void waitIpuReady(void)
 {
-    return *status;
-}
-
-/* Our helper issues the start write after programming MADR and QWC. Keeping the
- * launch separate stops the scheduler moving it before either parameter. */
-static void startDma(int *control, int command)
-{
-    *control = command;
+    while ((int)readEEReg(IPU_CTRL) < 0)
+        ;
 }
 
 /* Convert a single DMA block and give the application background time. */
@@ -34,56 +27,56 @@ static void _doCSC(MpegDecoder *dec, sceIpuRGB32 *rgb, int blocks)
     int qwc = blocks * OUTPUT_QWC;
     int intr;
 
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    waitIpuReady();
     intr = DIntr();
-    D3_MADR = DMA_ADDR(rgb);
-    D3_QWC = qwc;
-    startDma(&D3_CHCR, DMA_START);
+    WRITE_EE_REG(D3_MADR, DMA_ADDR(rgb));
+    WRITE_EE_REG(D3_QWC, qwc);
+    WRITE_EE_REG(D3_CHCR, DMA_START);
     if (intr)
         EIntr();
     _sendIpuCommand(dec, IPU_CSC | blocks);
     cb.type = sceMpegCbBackground;
     _dispatchMpegCallback(dec->mp, &cb);
-    while (readStatus(&D3_CHCR) & DMA_START)
+    while ((readEEReg(D3_CHCR) >> DMA_START_BIT) & 1)
         ;
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    waitIpuReady();
 }
 
 /* Channel 3 interrupt: issue the next full or partial output transfer.
  * The original interrupt exits use the EE sync and ei instructions. */
 static int _ch3dmaCSC(int channel, CscOutput *out)
 {
-    D_STAT = 1 << FROM_IPU;
+    WRITE_EE_REG(D_STAT, 1 << FROM_IPU);
     out->completed++;
-    if (D3_QWC || (D3_CHCR & DMA_START)) {
+    if (readEEReg(D3_QWC) || (readEEReg(D3_CHCR) & DMA_START)) {
         out->error = 1;
-        __asm__("sync\n\tei");
+        ExitHandler();
         return 0;
     }
     if (out->completed < out->transfers - 1) {
-        D3_MADR = out->next;
-        D3_QWC = MAX_BLOCKS * OUTPUT_QWC;
-        startDma(&D3_CHCR, DMA_START);
-        IPU_CMD = IPU_CSC | MAX_BLOCKS;
+        WRITE_EE_REG(D3_MADR, out->next);
+        WRITE_EE_REG(D3_QWC, MAX_BLOCKS * OUTPUT_QWC);
+        WRITE_EE_REG(D3_CHCR, DMA_START);
+        WRITE_EE_REG(IPU_CMD, IPU_CSC | MAX_BLOCKS);
         out->next = DMA_ADDR(out->next + MAX_BLOCKS * OUTPUT_QWC * QWORD_BYTES);
     } else if (out->completed == out->transfers - 1) {
         out->blocks -= out->completed * MAX_BLOCKS;
-        D3_MADR = out->next;
-        D3_QWC = out->blocks * OUTPUT_QWC;
-        startDma(&D3_CHCR, DMA_START);
-        IPU_CMD = IPU_CSC | out->blocks;
+        WRITE_EE_REG(D3_MADR, out->next);
+        WRITE_EE_REG(D3_QWC, out->blocks * OUTPUT_QWC);
+        WRITE_EE_REG(D3_CHCR, DMA_START);
+        WRITE_EE_REG(IPU_CMD, IPU_CSC | out->blocks);
     }
-    __asm__("sync\n\tei");
+    ExitHandler();
     return 0;
 }
 
-/* Split a large image across successive channel 3 interrupts. */
+/* Split a large image across successive channel 3 interrupts.
+ * A compiler barrier makes the wait reload the interrupt count. */
 static void _doCSC2(MpegDecoder *dec, sceIpuRGB32 *rgb, int blocks)
 {
     sceMpegCbData cb;
     CscOutput out;
+    int transfers, error;
     int id, intr;
 
     out.blocks = blocks;
@@ -91,26 +84,28 @@ static void _doCSC2(MpegDecoder *dec, sceIpuRGB32 *rgb, int blocks)
     out.error = 0;
     out.completed = 0;
     out.transfers = blocks / MAX_BLOCKS + 1;
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    waitIpuReady();
     id = AddDmacHandler2(FROM_IPU, _ch3dmaCSC, 0, &out);
-    D_STAT = 1 << FROM_IPU;
+    WRITE_EE_REG(D_STAT, 1 << FROM_IPU);
     EnableDmac(FROM_IPU);
     intr = DIntr();
-    D3_MADR = DMA_ADDR(rgb);
-    D3_QWC = MAX_BLOCKS * OUTPUT_QWC;
-    startDma(&D3_CHCR, DMA_START);
+    WRITE_EE_REG(D3_MADR, DMA_ADDR(rgb));
+    WRITE_EE_REG(D3_QWC, MAX_BLOCKS * OUTPUT_QWC);
+    WRITE_EE_REG(D3_CHCR, DMA_START);
     if (intr)
         EIntr();
-    IPU_CMD = IPU_CSC | MAX_BLOCKS;
+    WRITE_EE_REG(IPU_CMD, IPU_CSC | MAX_BLOCKS);
     cb.type = sceMpegCbBackground;
     _dispatchMpegCallback(dec->mp, &cb);
-    while (readStatus(&out.completed) < out.transfers)
-        ;
-    if (out.error)
+    /* The EE code samples the error flag and goal after the callback.
+     * Only the completion count is read again while waiting. */
+    error = out.error;
+    transfers = out.transfers;
+    do {
+    } while (out.completed < transfers);
+    if (error)
         _Error(dec, "CSC handler error\n");
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    waitIpuReady();
     DisableDmac(FROM_IPU);
     RemoveDmacHandler(FROM_IPU, id);
 }
@@ -119,24 +114,24 @@ static void _doCSC2(MpegDecoder *dec, sceIpuRGB32 *rgb, int blocks)
  * Both interrupt exits have the original EE sync and ei instructions. */
 static int _ch4dma(int channel, CscInput *in)
 {
-    D_STAT = 1 << TO_IPU;
+    WRITE_EE_REG(D_STAT, 1 << TO_IPU);
     if (!in->remaining) {
-        __asm__("sync\n\tei");
+        ExitHandler();
         return 1;
     }
     if (in->remaining > MAX_QWC) {
-        D4_MADR = in->next;
-        D4_QWC = MAX_QWC;
-        startDma(&D4_CHCR, DMA_TO_IPU);
+        WRITE_EE_REG(D4_MADR, in->next);
+        WRITE_EE_REG(D4_QWC, MAX_QWC);
+        WRITE_EE_REG(D4_CHCR, DMA_TO_IPU);
         in->remaining -= MAX_QWC;
         in->next = DMA_ADDR(in->next + MAX_QWC * QWORD_BYTES);
     } else {
-        D4_MADR = in->next;
-        D4_QWC = in->remaining;
-        startDma(&D4_CHCR, DMA_TO_IPU);
+        WRITE_EE_REG(D4_MADR, in->next);
+        WRITE_EE_REG(D4_QWC, in->remaining);
+        WRITE_EE_REG(D4_CHCR, DMA_TO_IPU);
         in->remaining = 0;
     }
-    __asm__("sync\n\tei");
+    ExitHandler();
     return 0;
 }
 
@@ -150,24 +145,22 @@ void _csc_storeRefImage(MpegDecoder *dec, MpegRefImage *ref)
 
     cb.type = sceMpegCbStopDMA;
     _dispatchMpegCallback(dec->mp, &cb);
-    if (IPU_CTRL & IPU_ECD)
-        IPU_CTRL = IPU_RESET;
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    if (readEEReg(IPU_CTRL) & IPU_ECD)
+        WRITE_EE_REG(IPU_CTRL, IPU_RESET);
+    waitIpuReady();
     _sendIpuCommand(dec, IPU_BCLR);
-    while (readStatus(&IPU_CTRL) & IPU_BUSY)
-        ;
+    waitIpuReady();
 
     in.next = DMA_ADDR(ref->data);
     in.remaining = blocks * INPUT_QWC;
     if (in.remaining > MAX_QWC) {
         id = AddDmacHandler2(TO_IPU, _ch4dma, 0, &in);
-        D_STAT = 1 << TO_IPU;
+        WRITE_EE_REG(D_STAT, 1 << TO_IPU);
         EnableDmac(TO_IPU);
         intr = DIntr();
-        D4_MADR = in.next;
-        D4_QWC = MAX_QWC;
-        startDma(&D4_CHCR, DMA_TO_IPU);
+        WRITE_EE_REG(D4_MADR, in.next);
+        WRITE_EE_REG(D4_QWC, MAX_QWC);
+        WRITE_EE_REG(D4_CHCR, DMA_TO_IPU);
         if (intr)
             EIntr();
         in.next = DMA_ADDR(in.next + MAX_QWC * QWORD_BYTES);
@@ -180,9 +173,9 @@ void _csc_storeRefImage(MpegDecoder *dec, MpegRefImage *ref)
         RemoveDmacHandler(TO_IPU, id);
     } else {
         intr = DIntr();
-        D4_MADR = DMA_ADDR(ref->data);
-        D4_QWC = in.remaining;
-        startDma(&D4_CHCR, DMA_TO_IPU);
+        WRITE_EE_REG(D4_MADR, DMA_ADDR(ref->data));
+        WRITE_EE_REG(D4_QWC, in.remaining);
+        WRITE_EE_REG(D4_CHCR, DMA_TO_IPU);
         if (intr)
             EIntr();
         in.remaining = 0;

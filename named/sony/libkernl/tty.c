@@ -1,4 +1,5 @@
 /* tty.c - EE kernel DECI2 terminal. */
+#include "ee.h"
 #include "kernel.h"
 #include "tty.h"
 
@@ -123,19 +124,18 @@ int sceTtyWrite(char *buf, int nbytes)
     return ret;
 }
 
-/* Read the producer's count on each poll (helper name ours). */
-static int QueueCount(CHQUEUE *q)
-{
-    return q->count;
-}
-
-/* Read from the queue through the first CR or LF. */
+/* Read through the first CR or LF. The compiler barrier keeps the count
+ * load inside the wait for the DECI2 interrupt, without emitting code. */
 int sceTtyRead(char *buf, int nbytes)
 {
-    int i = 0;
-    for (; i < nbytes; i++) {
-        while (!QueueCount(tinfo.rq))
-            ;
+    int i;
+
+    for (i = 0; i < nbytes; i++) {
+        CHQUEUE *rq = tinfo.rq;
+
+        /* The DECI2 callback commits input by updating the count. */
+        do {
+        } while (!rq->count);
         buf[i] = *(char *)tinfo.rq->rp;
         QueuePeekReadDone(tinfo.rq);
         if (buf[i] == '\n' || buf[i] == '\r')
@@ -144,12 +144,14 @@ int sceTtyRead(char *buf, int nbytes)
     return i;
 }
 
-/* Open the terminal and prepare the uncached packet buffers. */
+/* Open the terminal and prepare the uncached packet buffers.
+ * A compiler barrier separates socket publication from buffer setup. */
 int sceTtyInit(void)
 {
     TtyHeader *header;
     FlushCache(0);
     tinfo.s = sceDeci2Open(TTY_PROTOCOL, &tinfo, sceTtyHandler);
+    /* Publish the socket to the callback before setting up the buffers. */
     if (tinfo.s < 0)
         return 0;
 

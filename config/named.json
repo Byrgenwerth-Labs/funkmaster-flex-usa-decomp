@@ -165,7 +165,6 @@
       "named/sony/libkernl/tlbtrap.c",
       "named/sony/libkernl/tty.c",
       "named/sony/libm/e_fmod.c",
-      "named/sony/libm/e_log.c",
       "named/sony/libm/e_log10.c",
       "named/sony/libm/s_floor.c",
       "named/sony/libmpeg/csc.c",
@@ -190,6 +189,18 @@
     "cc1": "ee-gcc2.9-990721/lib/gcc-lib/ee/2.9-ee-990721/cc1",
     "as": "ee-gcc2.9-991111-01-dtls13010/ee/bin/as",
     "cflags": "-O2 -G0",
+    "include": [
+      "named/sony/include/06"
+    ]
+  },
+  {
+    "files": [
+      "named/sony/libm/e_log.c"
+    ],
+    "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
+    "cc1": "ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1",
+    "as": "ee-gcc2.9-991111/ee/bin/as",
+    "cflags": "-O2 -G0 -fno-gcse",
     "include": [
       "named/sony/include/06"
     ]

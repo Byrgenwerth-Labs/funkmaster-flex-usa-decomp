@@ -1,4 +1,16 @@
 /* e_log.c - filename ours. The constant names and values survive in .rodata. */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+#include "snabi.h"
 #include "snmath.h"
 
 static const double ln2_hi = 0.6931471803691238;
@@ -20,32 +32,32 @@ static const double zero = 0.0;
 
 /* Reduce x to 2^k (1+f) and approximate log(1+f) about 1.
  * The SN code returns zero on negative inputs. */
+SN_ABI
 double sn_log(double x)
 {
-    DoubleShape bits;
-    int hi, k = 0, adjust, interval;
+    int hi, k = 0, adjust, interval, upper;
+    unsigned int lo;
     double f, dk, s, z, w, even, odd, r, half_square;
 
-    bits.value = x;
-    hi = bits.word.hi;
+    extractWords(x, &hi, &lo);
     if (hi < HIDDEN_BIT) {
-        if (((hi & ABS_MASK) | bits.word.lo) == 0)
+        if (((hi & ABS_MASK) | lo) == 0)
             return -two54 / zero;  /* IEEE pole, folded to -infinity on EE */
         if (hi < 0)
             return zero;
         k -= 54;
-        bits.value *= two54;
-        hi = bits.word.hi;
+        x *= two54;
+        hi = highWord(x);
     }
     if (hi >= EXP_MASK)
-        return bits.value + bits.value;
+        return x + x;
     k += (hi >> HIGH_BITS) - EXP_BIAS;
     hi &= FRACTION;
     /* Keep the significand between sqrt(1/2) and sqrt(2). */
     adjust = (hi + SQRT2_ADJUST) & HIDDEN_BIT;
-    bits.word.hi = hi | (adjust ^ ONE_HIGH);
+    x = withHighWord(x, hi | (adjust ^ ONE_HIGH));
     k += adjust >> HIGH_BITS;
-    f = bits.value - 1.0;
+    f = x - 1.0;
     if (((hi + 2) & FRACTION) < 3) {
         if (f == zero) {
             if (!k)
@@ -63,11 +75,13 @@ double sn_log(double x)
     s = f / (2.0 + f);
     dk = k;
     z = s * s;
+    /* Test both endpoints while computing the even and odd terms. */
+    interval = hi - INTERVAL_LO;
     w = z * z;
-    /* Select the reconstruction that avoids losing low bits near sqrt(2). */
-    interval = (hi - INTERVAL_LO) | (INTERVAL_HI - hi);
+    upper = INTERVAL_HI - hi;
     even = w * (Lg2 + w * (Lg4 + w * Lg6));
     odd = z * (Lg1 + w * (Lg3 + w * (Lg5 + w * Lg7)));
+    interval |= upper;
     r = odd + even;
     if (interval > 0) {
         half_square = 0.5 * f * f;
