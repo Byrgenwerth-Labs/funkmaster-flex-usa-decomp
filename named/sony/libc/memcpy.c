@@ -1,36 +1,70 @@
-/* File name ours. */
-#include "ee.h"
+/* newlib libc/machine/r5900/memcpy.S, identified by the identical SLES_501.82
+ * routine. Assembly wrapped in C for fm.py. */
 
-/* Copy aligned blocks two quadwords at a time, then doublewords and bytes. */
-void *memcpy(void *dest, const void *src, size_t length)
-{
-    u_char *out = dest;
-    const u_char *in = src;
-    int count = length;
-    if (count >= 2 * sizeof(u_long128) &&
-        !(((u_int)in | (u_int)out) & (sizeof(u_long128) - 1))) {
-        u_long128 *qd = (u_long128 *)out;
-        const u_long128 *qs = (const u_long128 *)in;
-        u_long *dd;
-        const u_long *ds;
-        do {
-            qd[0] = qs[0];
-            qd[1] = qs[1];
-            qd += 2;
-            qs += 2;
-            count -= 2 * sizeof(*qd);
-        } while (count >= 2 * sizeof(*qd));
-        dd = (u_long *)qd;
-        ds = (const u_long *)qs;
-        while (count >= sizeof(*dd)) {
-            *dd++ = *ds++;
-            count -= sizeof(*dd);
-        }
-        out = (u_char *)dd;
-        in = (const u_char *)ds;
-    }
-    while (count--) {
-        *out++ = *in++;
-    }
-    return dest;
-}
+/* Copy a2 bytes from a1 to a0. Keep the original destination in t0.
+ * Only use the wide path when both pointers are quadword aligned. */
+__asm__(
+".text\n"
+".set noreorder\n"
+".globl memcpy\n"
+".ent memcpy\n"
+"memcpy:\n"
+"    move    $8, $4\n"
+"    sltiu   $2, $6, 32\n"
+"    bnez    $2, $Lbytes\n"
+"     move   $3, $8\n"
+"    or      $2, $5, $8\n"
+"    andi    $2, $2, 15\n"
+"    bnel    $2, $0, $Ltail\n"
+"     addiu  $6, $6, -1\n"
+
+    /* Copy pairs of quadwords, advancing a3 and a1 after each one. */
+"    move    $7, $8\n"
+"$Lpairs:\n"
+"    lq      $3, 0($5)\n"
+"    addiu   $6, $6, -32\n"
+"    addiu   $5, $5, 16\n"
+"    sltiu   $4, $6, 32\n"
+"    sq      $3, 0($7)\n"
+"    addiu   $7, $7, 16\n"
+"    lq      $2, 0($5)\n"
+"    addiu   $5, $5, 16\n"
+"    sq      $2, 0($7)\n"
+"    beqz    $4, $Lpairs\n"
+"     addiu  $7, $7, 16\n"
+
+    /* Up to three doublewords remain before the byte tail. */
+"    sltiu   $2, $6, 8\n"
+"    bnez    $2, $Lbytes\n"
+"     move   $3, $7\n"
+"$Ldoubles:\n"
+"    ld      $3, 0($5)\n"
+"    addiu   $6, $6, -8\n"
+"    addiu   $5, $5, 8\n"
+"    sltiu   $2, $6, 8\n"
+"    sd      $3, 0($7)\n"
+"    beqz    $2, $Ldoubles\n"
+"     addiu  $7, $7, 8\n"
+"    move    $3, $7\n"
+
+    /* v1 is the byte destination. The count stops at -1 after predecrement. */
+"$Lbytes:\n"
+"    addiu   $6, $6, -1\n"
+"$Ltail:\n"
+"    li      $2, -1\n"
+"    beq     $6, $2, $Ldone\n"
+"     move   $4, $2\n"
+"$Lcopy:\n"
+"    lbu     $2, 0($5)\n"
+"    addiu   $6, $6, -1\n"
+"    addiu   $5, $5, 1\n"
+"    sb      $2, 0($3)\n"
+"    nop\n"
+"    bne     $6, $4, $Lcopy\n"
+"     addiu  $3, $3, 1\n"
+"$Ldone:\n"
+"    jr      $31\n"
+"     move   $2, $8\n"
+".end memcpy\n"
+".set reorder\n"
+);

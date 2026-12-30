@@ -1,16 +1,15 @@
-/* File name is ours. */
 #include "graph.h"
 #include "dma.h"
 
 #define D2_CHCR (*(u_int *)0x1000a000)
 #define D2_MADR (*(u_int *)0x1000a010)
 #define D2_QWC  (*(u_int *)0x1000a020)
-#define DMA_TIMEOUT 0x1000000U
-#define SCRATCHPAD_MASK 0x70000000U
-#define PHYSICAL_MASK 0x0fffffffU
-#define DMA_SPR_BIT 0x80000000U
+#define DMA_TIMEOUT 0x1000000
+#define DMA_ADDRESS 0x0fffffff
+#define DMA_SPR 0x80000000
+#define SPR_BASE 0x70000000
 
-/* Send a draw-environment GIF packet over DMA channel 2 after waiting for idle. */
+/* Poll the GIF channel and send the draw environment via EE DMA register assembly. */
 int sceGsPutDrawEnv(sceGifTag *giftag)
 {
     u_int count = 0;
@@ -24,12 +23,11 @@ int sceGsPutDrawEnv(sceGifTag *giftag)
             }
         } while (readEEReg(&D2_CHCR) & DMA_START);
     }
-
     WRITE_DMA(D2_QWC, giftag->NLOOP + 1);
-    if (((u_int)giftag & SCRATCHPAD_MASK) == SCRATCHPAD_MASK)
-        madr = ((u_int)giftag & PHYSICAL_MASK) | DMA_SPR_BIT;
+    if (((u_int)giftag & SPR_BASE) == SPR_BASE)
+        madr = ((u_int)giftag & DMA_ADDRESS) | DMA_SPR;
     else
-        madr = (u_int)giftag & PHYSICAL_MASK;
+        madr = (u_int)giftag & DMA_ADDRESS;
     WRITE_DMA(D2_MADR, madr);
     WRITE_DMA(D2_CHCR, DMA_FROM_MEM | DMA_START);
     return 0;

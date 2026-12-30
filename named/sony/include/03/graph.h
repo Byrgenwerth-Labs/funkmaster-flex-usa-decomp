@@ -180,7 +180,6 @@ enum { GS_NTSC = 2, GS_PAL = 3, GS_480P = 0x50, GS_INTERLACE = 1,
 #define DMA_SEND (DMA_STR | 1)
 #define SCRATCHPAD 0x70000000
 #define DMA_SPR 0x80000000
-#define DMA_PHYSICAL 0x0fffffff
 /* Program a DMA address register, preserving the scratchpad selection bit. */
 static __inline__ void setMadr(u_int *port, const void *p)
 {

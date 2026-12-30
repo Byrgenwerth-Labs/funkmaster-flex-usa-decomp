@@ -1,41 +1,97 @@
-/* File name ours. */
-#include "ee.h"
+/* Original newlib assembly, libc/machine/r5900/memmove.S in the
+   .mdebug of sony/08. Its instructions are identical in this build. */
 
-#define BLOCK_SIZE (2 * sizeof(u_long128))
+/* Move $6 bytes from $5 to $4. Keep the return value in $8, the running
+   destination in $3 (or $7 while copying aligned blocks). */
+__asm__(
+    ".text\n"
+    ".set push\n"
+    ".set noreorder\n"
+    ".globl memmove\n"
+    ".ent memmove\n"
+    "memmove:\n"
+    "    move   $8,$4\n"
+    "    sltu   $2,$5,$8\n"
+    "    beqz   $2,$Lforward\n"
+    "     move  $3,$8\n"
+    "    addu   $7,$5,$6\n"
+    "    sltu   $2,$8,$7\n"
+    "    beqz   $2,$Lforward\n"
+    "     li    $2,-1\n"
 
-/* Copy backwards on overlap. Copy aligned forward blocks two quadwords at a time. */
-void *memmove(void *dst, const void *src, size_t size)
-{
-    int n = size;
-    char *out = dst;
-    const char *in = src;
-    if (in < out && out < in + n) {
-        out += n;
-        in += n;
-        while (n--)
-            *--out = *--in;
-    } else {
-        if (n >= BLOCK_SIZE && !(((u_int)in | (u_int)out) & 15)) {
-            u_long128 *to = (u_long128 *)out;
-            const u_long128 *from = (const u_long128 *)in;
-            u_long *d;
-            const u_long *s;
-            while (n >= BLOCK_SIZE) {
-                *to++ = *from++;
-                *to++ = *from++;
-                n -= BLOCK_SIZE;
-            }
-            d = (u_long *)to;
-            s = (const u_long *)from;
-            while (n >= sizeof(u_long)) {
-                *d++ = *s++;
-                n -= sizeof(u_long);
-            }
-            out = (char *)d;
-            in = (const char *)s;
-        }
-        while (n--)
-            *out++ = *in++;
-    }
-    return dst;
-}
+    /* Destination starts inside the source. Count down from the end,
+       stopping when the post-decremented count reaches -1. */
+    "    addu   $3,$8,$6\n"
+    "    addiu  $6,$6,-1\n"
+    "    beq    $6,$2,$Ldone\n"
+    "     move  $5,$7\n"
+    "    move   $4,$2\n"
+    "$Lbackward:\n"
+    "    addiu  $5,$5,-1\n"
+    "    addiu  $3,$3,-1\n"
+    "    lbu    $2,0($5)\n"
+    "    addiu  $6,$6,-1\n"
+    "    nop\n"
+    "    bne    $6,$4,$Lbackward\n"
+    "     sb    $2,0($3)\n"
+    "    jr     $31\n"
+    "     move  $2,$8\n"
+
+    /* Small or unaligned moves go straight to the byte loop. */
+    "$Lforward:\n"
+    "    sltiu  $2,$6,32\n"
+    "    bnel   $2,$0,$Lbytes\n"
+    "     addiu $6,$6,-1\n"
+    "    or     $2,$5,$3\n"
+    "    andi   $2,$2,15\n"
+    "    bnel   $2,$0,$Lbytes\n"
+    "     addiu $6,$6,-1\n"
+    "    move   $7,$3\n"
+
+    /* Two quadwords per pass, then any remaining doublewords. */
+    "$Lpairs:\n"
+    "    lq     $3,0($5)\n"
+    "    addiu  $6,$6,-32\n"
+    "    addiu  $5,$5,16\n"
+    "    sltiu  $4,$6,32\n"
+    "    sq     $3,0($7)\n"
+    "    addiu  $7,$7,16\n"
+    "    lq     $2,0($5)\n"
+    "    addiu  $5,$5,16\n"
+    "    sq     $2,0($7)\n"
+    "    beqz   $4,$Lpairs\n"
+    "     addiu $7,$7,16\n"
+    "    sltiu  $2,$6,8\n"
+    "    bnez   $2,$Ltail\n"
+    "     move  $3,$7\n"
+    "$Ldoublewords:\n"
+    "    ld     $3,0($5)\n"
+    "    addiu  $6,$6,-8\n"
+    "    addiu  $5,$5,8\n"
+    "    sltiu  $2,$6,8\n"
+    "    sd     $3,0($7)\n"
+    "    beqz   $2,$Ldoublewords\n"
+    "     addiu $7,$7,8\n"
+    "    move   $3,$7\n"
+
+    /* Copy the tail in increasing address order. */
+    "$Ltail:\n"
+    "    addiu  $6,$6,-1\n"
+    "$Lbytes:\n"
+    "    li     $2,-1\n"
+    "    beq    $6,$2,$Ldone\n"
+    "     move  $4,$2\n"
+    "$LbyteLoop:\n"
+    "    lbu    $2,0($5)\n"
+    "    addiu  $6,$6,-1\n"
+    "    addiu  $5,$5,1\n"
+    "    sb     $2,0($3)\n"
+    "    nop\n"
+    "    bne    $6,$4,$LbyteLoop\n"
+    "     addiu $3,$3,1\n"
+    "$Ldone:\n"
+    "    jr     $31\n"
+    "     move  $2,$8\n"
+    ".end memmove\n"
+    ".set pop\n"
+);

@@ -9,9 +9,10 @@ enum { ROM_DATE = 20010608, READ_ONLY = 1, TV_DOTS = 2560, EDTV_WIDTH = 720,
 #define NTSC_X 636UL
 #define PAL_X  656UL
 #define EDTV_X 232UL
+#define DISPLAY_ORIGIN_MASK 0xfff
 #define GS_SET_DISPLAY(dx,dy,mh,dw,dh) \
-    (((u_long)(mh) << 23) | ((u_long)(dw) << 32) | ((u_long)(dx) & 0xfff) | \
-     ((u_long)(dh) << 44) | (((u_long)(dy) & 0xfff) << 12))
+    (((u_long)(mh) << 23) | ((u_long)(dw) << 32) | \
+     (((u_long)(dx) & DISPLAY_ORIGIN_MASK) | ((u_long)(dh) << 44)) | (((u_long)(dy) & DISPLAY_ORIGIN_MASK) << 12))
 
 /* Check the ROM date suffix for support of per-model display offsets. */
 static int checkModelVersion(void)
@@ -49,31 +50,33 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
         offx = offy = offx2 = offy2 = 0;
     }
     *(u_long *)&disp->pmode = PMODE_CIRCUIT2;
-    if (!gp->sceGsInterMode)
+    if (gp->sceGsInterMode) {
+        if (gp->sceGsFFMode)
+            *(u_long *)&disp->smode2 = SMODE_INTERLACED_FRAME;
+        else
+            *(u_long *)&disp->smode2 = SMODE_INTERLACED_FIELD;
+    } else {
         *(u_long *)&disp->smode2 = SMODE_PROGRESSIVE;
-    else if (!gp->sceGsFFMode)
-        *(u_long *)&disp->smode2 = SMODE_INTERLACED_FIELD;
-    else
-        *(u_long *)&disp->smode2 = SMODE_INTERLACED_FRAME;
-    *(u_long *)&disp->dispfb = ((u_long)(((w + 63) >> 6) & 63) << 9) | ((u_long)(psm & 15) << 15);
+    }
+    *(u_long *)&disp->dispfb = ((u_long)(psm & 15) << 15) | ((u_long)(((w + 63) >> 6) & 63) << 9);
     if (gp->sceGsOutMode == GS_NTSC) {
         if (gp->sceGsInterMode == GS_INTERLACE) {
             mag = (TV_DOTS + w - 1) / w;
-            *(u_long *)&disp->display = GS_SET_DISPLAY(dx * mag + (offx + NTSC_X), dy + offy + NTSC_Y,
+            *(u_long *)&disp->display = GS_SET_DISPLAY(NTSC_X + offx + dx * mag, dy + offy + NTSC_Y,
                                                        mag - 1, mag * w - 1, gp->sceGsFFMode ? h * 2 - 1 : h - 1);
         } else {
             mag = (TV_DOTS + w - 1) / w;
-            *(u_long *)&disp->display = GS_SET_DISPLAY(dx * mag + (offx + NTSC_X), dy + offy + NTSC_Y / 2,
+            *(u_long *)&disp->display = GS_SET_DISPLAY(NTSC_X + offx + dx * mag, dy + offy + NTSC_Y / 2,
                                                        mag - 1, mag * w - 1, h - 1);
         }
     } else if (gp->sceGsOutMode == GS_PAL) {
         if (gp->sceGsInterMode == GS_INTERLACE) {
             mag = (TV_DOTS + w - 1) / w;
-            *(u_long *)&disp->display = GS_SET_DISPLAY(dx * mag + (offx + PAL_X), dy + offy + PAL_Y,
+            *(u_long *)&disp->display = GS_SET_DISPLAY(PAL_X + offx + dx * mag, dy + offy + PAL_Y,
                                                        mag - 1, mag * w - 1, gp->sceGsFFMode ? h * 2 - 1 : h - 1);
         } else {
             mag = (TV_DOTS + w - 1) / w;
-            *(u_long *)&disp->display = GS_SET_DISPLAY(dx * mag + (offx + PAL_X), dy + offy + PAL_Y / 2,
+            *(u_long *)&disp->display = GS_SET_DISPLAY(PAL_X + offx + dx * mag, dy + offy + PAL_Y / 2,
                                                        mag - 1, mag * w - 1, h - 1);
         }
     } else if (gp->sceGsOutMode == GS_480P) {

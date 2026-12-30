@@ -1,29 +1,60 @@
-/* File name ours. */
-#include "strscan.h"
+/* newlib libc/machine/r5900/memcmp.S, identified by the identical SLES_501.82
+ * routine. Assembly wrapped in C for fm.py. */
 
-/* Skip equal quadwords with EE packed XOR assembly, then compare unsigned bytes. */
-int memcmp(const void *left, const void *right, size_t count)
-{
-    const u_char *a = left;
-    const u_char *b = right;
-    if (count >= sizeof(u_long128) && ALIGNED_TO((u_int)a | (u_int)b, u_long128)) {
-        do {
-            u_long128 leftBlock = *(const u_long128 *)a;
-            u_long128 rightBlock = *(const u_long128 *)b;
-            if (any128(xor128(rightBlock, leftBlock))) {
-                break;
-            }
-            a += sizeof(leftBlock);
-            b += sizeof(rightBlock);
-            count -= sizeof(leftBlock);
-        } while (count >= sizeof(u_long128));
-    }
-    while (count--) {
-        if (*a != *b) {
-            return *a - *b;
-        }
-        a++;
-        b++;
-    }
-    return 0;
-}
+/* Compare a2 bytes at a0 and a1, returning the first unsigned byte difference. */
+__asm__(
+".text\n"
+".set noreorder\n"
+".globl memcmp\n"
+".ent memcmp\n"
+"memcmp:\n"
+"    sltiu   $2, $6, 16\n"
+"    bnez    $2, $Lbytes\n"
+"     or     $2, $4, $5\n"
+"    andi    $2, $2, 15\n"
+"    bnez    $2, $Lbytes\n"
+"     nop\n"
+
+    /* Fold the two halves of the XOR into t1. On mismatch undo the
+     * advance of a0 in the taken branch slot and leave a1 unchanged. */
+"$Lquads:\n"
+"    lq      $3, 0($4)\n"
+"    sltiu   $7, $6, 32\n"
+"    lq      $2, 0($5)\n"
+"    addiu   $4, $4, 16\n"
+"    pxor    $8, $2, $3\n"
+"    addiu   $2, $5, 16\n"
+"    pcpyud  $10, $8, $7\n"
+"    or      $9, $10, $8\n"
+"    movz    $5, $2, $9\n"
+"    bnel    $9, $0, $Lbytes\n"
+"     addiu  $4, $4, -16\n"
+"    beqz    $7, $Lquads\n"
+"     addiu  $6, $6, -16\n"
+
+    /* Check the remaining count against unsigned size_t underflow. */
+"$Lbytes:\n"
+"    lui     $2, 0xffff\n"
+"    addiu   $6, $6, -1\n"
+"    ori     $2, $2, 0xffff\n"
+"    beq     $6, $2, $Lequal\n"
+"     nop\n"
+"    lui     $7, 0xffff\n"
+"    ori     $7, $7, 0xffff\n"
+"$Lcompare:\n"
+"    lbu     $3, 0($4)\n"
+"    lbu     $2, 0($5)\n"
+"    beq     $3, $2, $Lnext\n"
+"     addiu  $4, $4, 1\n"
+"    jr      $31\n"
+"     subu   $2, $3, $2\n"
+"$Lnext:\n"
+"    addiu   $6, $6, -1\n"
+"    bne     $6, $7, $Lcompare\n"
+"     addiu  $5, $5, 1\n"
+"$Lequal:\n"
+"    jr      $31\n"
+"     move   $2, $0\n"
+".end memcmp\n"
+".set reorder\n"
+);

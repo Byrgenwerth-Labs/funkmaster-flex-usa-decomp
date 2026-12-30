@@ -32,8 +32,8 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
 {
     static u_int init_mp3[4] __attribute__((aligned(16))) = { VIF_MSKPATH3, 0, 0, 0 };
     int dma = 0, whole = 0, tail = 0, discard = 0;
-    int rows = 0, bytes, i, imr;
     u_int count = 0;
+    int rows = 0, bytes, i, imr;
     int w = sp->trxreg.RRW, h = sp->trxreg.RRH;
     QWORD last;
 
@@ -41,11 +41,11 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     case GS_PSMCT32:
     case GS_PSMZ32:
         bytes = w * h * 4;
-        dma = (bytes >> 4) & ~7;
+        dma = (bytes >> 4) & ~7U;
         whole = (bytes >> 4) & 7;
         tail = bytes & 15;
         if (tail) {
-            rows = (h + 3) & ~3;
+            rows = (h + 3) & ~3U;
             discard = (w * rows >> 2) - dma - whole - 1;
         } else {
             rows = h;
@@ -55,11 +55,11 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     case GS_PSMCT24:
     case GS_PSMZ24:
         bytes = w * h * 3;
-        dma = (bytes >> 4) & ~7;
+        dma = (bytes >> 4) & ~7U;
         whole = (bytes >> 4) & 7;
         tail = bytes & 15;
         if (tail) {
-            rows = (h + 15) & ~15;
+            rows = (h + 15) & ~15U;
             discard = (w * rows * 3 >> 4) - dma - whole - 1;
         } else {
             rows = h;
@@ -71,11 +71,11 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     case GS_PSMZ16:
     case GS_PSMZ16S:
         bytes = w * h * 2;
-        dma = (bytes >> 4) & ~7;
+        dma = (bytes >> 4) & ~7U;
         whole = (bytes >> 4) & 7;
         tail = bytes & 15;
         if (tail) {
-            rows = (h + 7) & ~7;
+            rows = (h + 7) & ~7U;
             discard = (w * rows >> 3) - dma - whole - 1;
         } else {
             rows = h;
@@ -85,11 +85,11 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     case GS_PSMT8:
     case GS_PSMT8H:
         bytes = w * h;
-        dma = (bytes >> 4) & ~7;
+        dma = (bytes >> 4) & ~7U;
         whole = (bytes >> 4) & 7;
         tail = bytes & 15;
         if (tail) {
-            rows = (h + 7) & ~7;
+            rows = (h + 7) & ~7U;
             discard = (w * rows >> 4) - dma - whole - 1;
         } else {
             rows = h;
@@ -100,11 +100,11 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     case GS_PSMT4HL:
     case GS_PSMT4HH:
         bytes = (w * h) >> 1;
-        dma = (bytes >> 4) & ~7;
+        dma = (bytes >> 4) & ~7U;
         whole = (bytes >> 4) & 7;
         tail = bytes & 15;
         if (tail) {
-            rows = (h + 7) & ~7;
+            rows = (h + 7) & ~7U;
             discard = (w * rows >> 5) - dma - whole - 1;
         } else {
             rows = h;
@@ -114,7 +114,7 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
     }
     if (tail) {
         u_long *trxreg = UNCACHED(&sp->trxreg);
-        *trxreg = ((u_long)rows << 32) | sp->trxreg.RRW;
+        *trxreg = sp->trxreg.RRW | ((u_long)rows << 32);
     }
 
     WAIT_VIF_DMA();
@@ -157,7 +157,8 @@ int sceGsExecStoreImage(sceGsStoreImage *sp, u_long128 *dstaddr)
             ((u_char *)&dstaddr[dma + whole])[i] = last.c[i];
         for (i = 0; i < discard; ++i) {
             WAIT_DATA();
-            DRAIN_Q(VIF1_FIFO);
+            /* Drain the padding rows through the same scratch quadword. */
+            last.q = POP_Q(VIF1_FIFO);
         }
     }
     WRITE_HW(VIF1_STAT, 0);
